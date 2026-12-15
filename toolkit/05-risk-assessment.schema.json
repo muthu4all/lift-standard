@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/lift-standard/toolkit/05-risk-assessment.schema.json",
+  "title": "Template 5: AI risk assessment",
+  "description": "The four-step classification from Sitting 8 on one page: base class from impact and likelihood, the modifiers, the floors, then the threats that apply and the controls that become mandatory.",
+  "type": "object",
+  "properties": {
+    "worst_outcome": {
+      "title": "Worst credible outcome",
+      "type": "string",
+      "description": "If the AI is wrong and nobody catches it (Mandatory)"
+    },
+    "impact": {
+      "title": "Impact",
+      "type": "string",
+      "enum": [
+        "1 Minor",
+        "2 Moderate",
+        "3 Significant",
+        "4 Severe"
+      ],
+      "description": "Sitting 8, R1 (Mandatory)"
+    },
+    "likelihood": {
+      "title": "Likelihood the error gets through",
+      "type": "string",
+      "enum": [
+        "1 Rare",
+        "2 Possible",
+        "3 Likely",
+        "4 Expected"
+      ],
+      "description": "Given the checks that exist today or are designed (Mandatory)"
+    },
+    "base_class": {
+      "title": "Base class",
+      "type": "string",
+      "enum": [
+        "Low",
+        "Medium",
+        "High",
+        "Critical"
+      ],
+      "description": "From the grid (Mandatory)"
+    },
+    "mod_data": {
+      "title": "Modifier · data D3 or D4",
+      "type": "boolean",
+      "description": "(Mandatory)"
+    },
+    "mod_autonomy": {
+      "title": "Modifier · autonomy A3 or A4",
+      "type": "boolean",
+      "description": "(Mandatory)"
+    },
+    "mod_people": {
+      "title": "Modifier · N1 in pay, access or service levels",
+      "type": "boolean",
+      "description": "(Mandatory)"
+    },
+    "mod_recovery": {
+      "title": "Modifier · can't be undone in the correction window",
+      "type": "boolean",
+      "description": "(Mandatory)"
+    },
+    "floors": {
+      "title": "Floors that apply",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "\"None\" is a valid answer (Mandatory)"
+    },
+    "final_class": {
+      "title": "Final class",
+      "type": "string",
+      "enum": [
+        "Low",
+        "Medium",
+        "High",
+        "Critical"
+      ],
+      "description": "(Mandatory)"
+    },
+    "legal_regimes": {
+      "title": "Legal regimes that apply",
+      "type": "string",
+      "description": "Recorded separately; the class never lowers a legal duty (Mandatory)"
+    },
+    "threats": {
+      "title": "Threats that apply",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "With OWASP LLM 2026 or Agentic IDs where they fit (Mandatory)"
+    },
+    "controls": {
+      "title": "Mandatory controls for the class",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "From the controls table in Sitting 8, R2 (Mandatory)"
+    },
+    "residual": {
+      "title": "Residual risk and who accepts it",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "assessors": {
+      "title": "Assessed by",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "SEC and DG roles, and the date (Mandatory)"
+    }
+  },
+  "required": [
+    "worst_outcome",
+    "impact",
+    "likelihood",
+    "base_class",
+    "mod_data",
+    "mod_autonomy",
+    "mod_people",
+    "mod_recovery",
+    "floors",
+    "final_class",
+    "legal_regimes",
+    "threats",
+    "controls",
+    "residual",
+    "assessors"
+  ],
+  "additionalProperties": false
+}

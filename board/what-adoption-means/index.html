@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sitting 4: what AI adoption means · LIFT</title>
+<meta name="description" content="One definition, one taxonomy built on two questions (where the AI sits and how much it may do), a maturity model rebuilt from the bottom, and six problem areas tested for whether AI, plain code or ordinary engineering is the better tool.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/board/what-adoption-means/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Sitting 4: what AI adoption means · LIFT">
+<meta property="og:description" content="One definition, one taxonomy built on two questions (where the AI sits and how much it may do), a maturity model rebuilt from the bottom, and six problem areas tested for whether AI, plain code or ordinary engineering is the better tool.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/board/what-adoption-means/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/">Standard</a></li>
+    <li><a class="link" href="../../board/" aria-current="page">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Board record</p><ol><li><a href="../../board/board-and-charter/">Sitting 1: the board and its charter</a></li><li><a href="../../board/first-deliberation/">Sitting 2: the first deliberation</a></li><li><a href="../../board/engineering-board/">Sitting 3: choosing the engineers</a></li><li><a href="../../board/what-adoption-means/" aria-current="page">Sitting 4: what AI adoption means</a></li><li><a href="../../board/reference-architecture/">Sitting 5: the reference architecture</a></li><li><a href="../../board/lifecycle/">Sitting 6: the lifecycle and its gates</a></li><li><a href="../../board/engineering-standard/">Sitting 7: AI in engineering</a></li><li><a href="../../board/quality-and-security/">Sitting 8: quality, security and risk</a></li><li><a href="../../board/cicd-and-operations/">Sitting 9: AI-aware CI/CD and operations</a></li><li><a href="../../board/economics/">Sitting 10: what AI really costs and returns</a></li><li><a href="../../board/operating-model/">Sitting 11: who does what</a></li><li><a href="../../board/toolkit/">Sitting 12: one standard, many technologies</a></li><li><a href="../../board/red-team/">Sitting 13: the red team</a></li><li><a href="../../board/final-decision/">Sitting 14: the final decision</a></li></ol><p class="k">On this page</p><ol><li><a href="#1-one-definition">1. One definition</a></li><li><a href="#2-one-framework-or-several">2. One framework or several?</a></li><li><a href="#3-the-taxonomy">3. The taxonomy</a></li><li><a href="#4-the-maturity-model">4. The maturity model</a></li><li><a href="#5-the-six-problem-areas">5. The six problem areas</a></li><li><a href="#6-decisions">6. Decisions</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../board/">Board record</a> / Part C</p>
+    <h1>Sitting 4: what AI adoption means</h1>
+    <p class="summary">One definition, one taxonomy built on two questions (where the AI sits and how much it may do), a maturity model rebuilt from the bottom, and six problem areas tested for whether AI, plain code or ordinary engineering is the better tool.</p>
+    <div class="md">
+<blockquote>
+<p><strong>About this record.</strong> The LIFT board is a <em>simulated</em> panel of constructed professional roles. This record is a structured argument, not the minutes of a real meeting. No number below comes from the board; where one is needed, the record says what to measure.</p>
+</blockquote>
+<p><strong>Quorum check.</strong> The expanded board was present: 12 business and governance members, plus the engineering core (EA, DEV, AIA, PLAT, APPSEC). AUD observed. No application was under decision. Specialists DATA, TEST and SRE attended as advisors at CH's invitation.</p>
+<h2 id="1-one-definition">1. One definition<a class="anchor" href="#1-one-definition" title="Permanent link">#</a></h2>
+<p>The first draft came from CH: <em>"AI adoption is the use of AI in our applications."</em> Every member found something wrong with it.</p>
+<ul>
+<li><strong>QA:</strong> "Use" covers an engineer pasting code into a chatbot at midnight. That's AI <em>use</em>. Adoption is when the organization decides to use AI and stands behind the decision.</li>
+<li><strong>FIN:</strong> Then a decision has to include what it costs and what it's for. Otherwise we're adopting a habit, not a capability.</li>
+<li><strong>OPS:</strong> And it has to include how to stop. A capability you can't switch off isn't adopted; it's installed.</li>
+<li><strong>AIA:</strong> Not only "in" the applications. Most early value will be <em>around</em> them: in how we build, test, document and run them.</li>
+<li><strong>DG:</strong> And the definition should cover predictive models too, not only language models. A fraud score bolted onto a legacy system raises the same questions.</li>
+</ul>
+<p><strong>Adopted definition (unanimous):</strong></p>
+<blockquote>
+<p><strong>AI adoption</strong> is the deliberate use of an AI capability in the lifecycle, function or operation of an existing application. Each adoption has a named owner, a measured baseline, a risk class, a cost ceiling and a way to switch it off that leaves the application working.</p>
+</blockquote>
+<p>"AI capability" covers generative models, predictive and classification models, retrieval systems and agents that combine them with tools. Use that lacks any of the five elements is <strong>unmanaged use</strong>. LIFT doesn't ban unmanaged use outright. It brings it into the register (see the maturity model, Level 0).</p>
+<h2 id="2-one-framework-or-several">2. One framework or several?<a class="anchor" href="#2-one-framework-or-several" title="Permanent link">#</a></h2>
+<p>The prompt listed eight kinds of AI adoption. The board asked whether each needs its own standard.</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Example in an existing application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI-assisted software engineering</td>
+<td>Coding assistants, AI code review, generated tests</td>
+</tr>
+<tr>
+<td>AI-enabled application functionality</td>
+<td>A summarize button in a claims screen; semantic search in a parts catalog</td>
+</tr>
+<tr>
+<td>AI-assisted business process automation</td>
+<td>Reading inbound documents and filling a work queue</td>
+</tr>
+<tr>
+<td>AI-supported application maintenance</td>
+<td>Explaining legacy code; drafting documentation; dependency upgrades</td>
+</tr>
+<tr>
+<td>AI-driven operations</td>
+<td>Log summarization, incident triage, runbook suggestions</td>
+</tr>
+<tr>
+<td>Agentic application workflows</td>
+<td>An agent that rebooks a shipment by calling three systems</td>
+</tr>
+<tr>
+<td>AI-based analytics and decision support</td>
+<td>A churn score shown to account managers</td>
+</tr>
+<tr>
+<td>AI-based application modernization</td>
+<td>AI-assisted code translation and refactoring</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The debate:</strong>
+- <strong>CTO:</strong> One framework. Eight standards means eight committees and eight ways to say the same thing about logging.
+- <strong>SEC:</strong> Agentic workflows aren't like the rest. They <em>act</em>. A summarize button that's wrong wastes a minute; an agent that's wrong moves money. They need their own standard.
+- <strong>AIA</strong> disagreed with SEC's framing: "agentic" isn't a kind of application, it's a degree of autonomy. A coding assistant that opens pull requests on its own is agentic too. Treat autonomy as a dial that applies to every kind.
+- <strong>QA:</strong> Then quality rules differ by where the AI sits, not by the eight labels. AI writing our code is checked by our pipelines. AI inside the product is checked by product tests and users. AI running operations is checked by incidents.
+- <strong>SF:</strong> And the platform matters as a third axis. But that's the technology-specific layer the board already agreed (Sitting 2, Q10), not a separate framework.</p>
+<p><strong>Decision C1:</strong> one common governance model, three implementation standards. <em>(17–0; SEC approves with conditions: the autonomy dial must raise the risk class automatically, see §3.)</em></p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Governance (common to all)</th>
+<th>Implementation standard</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Register, risk classes, gates, economics, the board, the off switch</td>
+<td><strong>E · AI in engineering</strong></td>
+<td>Assisted software engineering, maintenance support, modernization assistance</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>P · AI in the product</strong></td>
+<td>AI-enabled functionality, process automation, agentic workflows, analytics and decision support</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>O · AI in operations</strong></td>
+<td>AI-driven operations and production support</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-the-taxonomy">3. The taxonomy<a class="anchor" href="#3-the-taxonomy" title="Permanent link">#</a></h2>
+<p>Every use case in the LIFT register is described by four answers. The board kept the taxonomy short on purpose: four questions anyone can answer in a meeting.</p>
+<h3 id="31-where-does-the-ai-sit">3.1 Where does the AI sit?<a class="anchor" href="#31-where-does-the-ai-sit" title="Permanent link">#</a></h3>
+<p><strong>E</strong> engineering, <strong>P</strong> product, <strong>O</strong> operations (§2).</p>
+<h3 id="32-how-much-may-it-do-the-autonomy-dial">3.2 How much may it do? (the autonomy dial)<a class="anchor" href="#32-how-much-may-it-do-the-autonomy-dial" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>The AI…</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A0</strong></td>
+<td>Inform</td>
+<td>Answers questions; produces nothing that's used directly</td>
+<td>Explains what a COBOL paragraph does</td>
+</tr>
+<tr>
+<td><strong>A1</strong></td>
+<td>Suggest</td>
+<td>Proposes; a person decides and does the work</td>
+<td>Suggests the likely cause of an incident</td>
+</tr>
+<tr>
+<td><strong>A2</strong></td>
+<td>Draft</td>
+<td>Produces an artifact that a person reviews and approves before it takes effect</td>
+<td>Drafts a pull request, a test, a customer reply</td>
+</tr>
+<tr>
+<td><strong>A3</strong></td>
+<td>Act, bounded</td>
+<td>Acts without per-action approval, inside written limits, and every action can be undone</td>
+<td>Re-queues a failed batch job under a runbook; tags tickets</td>
+</tr>
+<tr>
+<td><strong>A4</strong></td>
+<td>Act, reviewed after</td>
+<td>Acts without per-action approval where some actions can't be easily undone; a person reviews afterward</td>
+<td>Rebooks a shipment within a cost limit</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>APPSEC</strong> pressed for a sixth level, "acts without limits". The board refused to define it, because defining it would imply it's allowed. <strong>LIFT doesn't permit AI to act without written limits.</strong> <em>(Unanimous.)</em></li>
+<li>How a use case earns a higher autonomy level from its track record is a separate question. LIFT points to the Atlas's <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a> framework as one way to do it, and requires only that the step up is evidence-based and approved at a gate.</li>
+</ul>
+<h3 id="33-what-data-does-it-touch">3.3 What data does it touch?<a class="anchor" href="#33-what-data-does-it-touch" title="Permanent link">#</a></h3>
+<p><strong>D0</strong> public; <strong>D1</strong> internal; <strong>D2</strong> confidential (including source code and security configuration); <strong>D3</strong> personal or regulated data; <strong>D4</strong> special-category or highly sensitive data (health, biometrics, financial credentials, data about children). DG noted that source code is classed <strong>D2</strong> by default. It holds secrets, security logic and business rules, and it often ends up in prompts.</p>
+<h3 id="34-does-its-output-affect-a-person">3.4 Does its output affect a person?<a class="anchor" href="#34-does-its-output-affect-a-person" title="Permanent link">#</a></h3>
+<p>The board resolved open question U1 from Sitting 2 here.
+- <strong>N0</strong> affects no individual directly.
+- <strong>N1</strong> <em>prioritizes or informs</em> work about a person, and a person makes every decision (lead scoring, ticket routing, a churn score shown to a manager).
+- <strong>N2</strong> <em>contributes to an outcome</em> for a person (a refund denied, an account blocked, an applicant screened out, a price set), even if a person signs it off.</p>
+<p><strong>SAL</strong> accepted this split, since lead scoring is N1. <strong>DG</strong> added a condition: N2 needs a named human decision-maker and a route for the affected person to contest the outcome. In some jurisdictions the law adds more. That legal check belongs in the risk assessment, not in the taxonomy. <em>(Decision C2: adopted 17–0, with SAL's earlier deferral withdrawn.)</em></p>
+<h3 id="35-from-the-four-answers-to-a-risk-class">3.5 From the four answers to a risk class<a class="anchor" href="#35-from-the-four-answers-to-a-risk-class" title="Permanent link">#</a></h3>
+<p>The taxonomy feeds the risk classes defined in Part G (Low, Medium, High, Critical). The board fixed three floors now so that no later scoring can argue past them:
+1. <strong>A3 or A4</strong> with <strong>D3 or D4</strong> is at least <strong>High</strong>.
+2. <strong>N2</strong> is at least <strong>High</strong>.
+3. <strong>A4</strong> in production on a system of record is <strong>Critical</strong> unless every action is reversible within the business's normal correction window.</p>
+<h2 id="4-the-maturity-model">4. The maturity model<a class="anchor" href="#4-the-maturity-model" title="Permanent link">#</a></h2>
+<h3 id="41-the-argument-against-the-draft">4.1 The argument against the draft<a class="anchor" href="#41-the-argument-against-the-draft" title="Permanent link">#</a></h3>
+<p>The prompt's draft ran from "Level 0: no AI" to "Level 5: optimized". The board rebuilt it after four objections.
+- <strong>SEC:</strong> Level 0 isn't "no AI" anywhere I know. It's AI used without anyone knowing. The bottom rung must be <em>unmanaged</em>, because that's the riskiest state, not the safest.
+- <strong>QA:</strong> Levels become a race. An organization at Level 2 with honest numbers is in a better place than one claiming Level 4 without them. The model must reward evidence, not the volume of AI in use.
+- <strong>FIN:</strong> Every level needs a test that can be failed. "AI integrated across multiple activities" can't be failed; "a benefit measured against a baseline and reported" can.
+- <strong>CTO:</strong> Maturity belongs to the organization, but applications differ. A stable payroll system may rightly stay at Level 1 forever.</p>
+<h3 id="42-the-lift-maturity-model">4.2 The LIFT maturity model<a class="anchor" href="#42-the-lift-maturity-model" title="Permanent link">#</a></h3>
+<figure class="figure"><div class="canvas"><svg viewBox="0 0 900 600" role="img" aria-label="The LIFT maturity model: six levels from 0 Unmanaged to 5 Self-correcting, each with the evidence needed to claim it" xmlns="http://www.w3.org/2000/svg"><text x="20" y="34" font-size="24" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Maturity rewards evidence,</text><text x="20" y="64" font-size="24" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">not the amount of AI in use.</text><rect x="20" y="300" width="132" height="240" rx="10" style="fill:var(--red-soft);stroke:var(--red)" stroke-width="2"/><text x="34" y="346" font-size="40" font-weight="700" text-anchor="start" style="fill:var(--red);font-family:var(--f-serif)">0</text><text x="34" y="380" font-size="21" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Unmanaged</text><text x="34" y="420" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">AI in use,</text><text x="34" y="444" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">nobody knows</text><text x="34" y="468" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">where</text><rect x="164" y="254" width="132" height="286" rx="10" style="fill:var(--gray-soft);stroke:var(--gray)" stroke-width="2"/><text x="178" y="300" font-size="40" font-weight="700" text-anchor="start" style="fill:var(--gray);font-family:var(--f-serif)">1</text><text x="178" y="334" font-size="21" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Sanctioned</text><text x="178" y="374" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">approved</text><text x="178" y="398" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">tools, data</text><text x="178" y="422" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">rules, a</text><text x="178" y="446" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">register</text><rect x="308" y="208" width="132" height="332" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="322" y="254" font-size="40" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">2</text><text x="322" y="288" font-size="21" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Measured</text><text x="322" y="328" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">one use case</text><text x="322" y="352" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">measured</text><text x="322" y="376" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">against its</text><text x="322" y="400" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">baseline</text><rect x="452" y="162" width="132" height="378" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="466" y="208" font-size="40" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">3</text><text x="466" y="242" font-size="21" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Repeatable</text><text x="466" y="282" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">shared control</text><text x="466" y="306" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">plane and</text><text x="466" y="330" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">CI/CD gates</text><rect x="596" y="116" width="132" height="424" rx="10" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="610" y="162" font-size="40" font-weight="700" text-anchor="start" style="fill:var(--amber);font-family:var(--f-serif)">4</text><text x="610" y="196" font-size="21" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Governed</text><text x="610" y="222" font-size="21" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">autonomy</text><text x="610" y="262" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">off switch and</text><text x="610" y="286" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">reviewers</text><text x="610" y="310" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">tested</text><rect x="740" y="70" width="132" height="470" rx="10" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="754" y="116" font-size="40" font-weight="700" text-anchor="start" style="fill:var(--amber);font-family:var(--f-serif)">5</text><text x="754" y="150" font-size="21" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Self-</text><text x="754" y="176" font-size="21" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">correcting</text><text x="754" y="216" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">re-evaluation</text><text x="754" y="240" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">and stop rules</text><text x="754" y="264" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">run</text><text x="20" y="580" font-size="19" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">Claimed only with evidence. An organization can fall back a rung.</text></svg></div><figcaption>The LIFT maturity model. Amber marks the levels where AI acts on its own under tested controls.</figcaption></figure>
+<p>Each level's <strong>exit criteria</strong> are the next level's <strong>entry criteria</strong>. Every criterion is evidence that exists or doesn't. None is a target number; the organization sets its own targets from its baselines (Sitting 2, D2).</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>What's true</th>
+<th>Entry criteria</th>
+<th>Exit criteria (evidence)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong></td>
+<td>Unmanaged</td>
+<td>AI is used, or may be, without inventory, rules or owners</td>
+<td>None</td>
+<td>1. An inventory of AI tools and features in use, from a survey of every team and a review of expense and network records. 2. A named executive sponsor. 3. The board chartered.</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>Sanctioned</td>
+<td>People use approved AI tools under written rules</td>
+<td>Level 0 exits met</td>
+<td>1. An approved tools list with a named owner (resolves U2). 2. Data rules saying which data classes may go to which tool. 3. Training completed by the people using the tools, recorded. 4. A register of AI use cases, even if it holds only tool use.</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Measured</td>
+<td>At least one use case has gone through the LIFT gates and its result was measured against a baseline</td>
+<td>Level 1 exits met</td>
+<td>1. At least one use case through stage 10 with a benefit report against its baseline, positive or negative. 2. At least one use case stopped or redesigned by a stop rule, or a record that none has yet hit one. 3. Cost per successful task reported for each production use case.</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Repeatable</td>
+<td>AI is used in several lifecycle activities across several applications, on shared foundations</td>
+<td>Level 2 exits met</td>
+<td>1. A shared control plane (gateway or equivalent) in use for production AI. 2. CI/CD gates for prompts, models, tools and permissions (Part H) in at least the applications with production AI. 3. Reusable evaluation suites. 4. The Lite path used for Low-risk cases.</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>Governed autonomy</td>
+<td>AI acts (A3 and above) where justified, under controls that have been tested</td>
+<td>Level 3 exits met</td>
+<td>1. Every A3/A4 use case has a tested off switch: tested in production-like conditions, with the result recorded. 2. Human review controls tested with real reviewers (Sitting 3, E8). 3. Twice-yearly benefit and incident report to the sponsor. 4. An AI incident handled end to end under the incident procedure.</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>Self-correcting</td>
+<td>The portfolio is managed by evidence, and the standard improves from it</td>
+<td>Level 4 exits met</td>
+<td>(Ongoing) 1. Model, prompt or permission changes trigger re-evaluation automatically. 2. Stop rules are exercised and their decisions recorded. 3. The standard has been revised from incident and pilot findings at least once. 4. Exit costs for main AI suppliers have been estimated and reviewed within the year.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rules for using the model</strong> <em>(decision C3, unanimous)</em>:
+1. Maturity is assessed for the <strong>organization</strong>. Each application has a <strong>target autonomy</strong> (A0–A4), not a target maturity level.
+2. The board sets <strong>no level target</strong> as a goal in itself. Levels describe capability, and moving up is justified by use cases that need it.
+3. A level is claimed only with its evidence. AUD may test any claim.
+4. An organization can <strong>fall back</strong> a level. For example, if the off switch fails its test, Level 4 is lost until it's fixed.</p>
+<p><strong>Recorded dissent:</strong> CH wanted Level 3 as a stated two-year ambition, "or nobody will fund the platform." FIN and QA opposed it as exactly the race the model is meant to avoid. CH accepted the rule but asked that the twice-yearly report show the level, so that progress is visible. That was adopted.</p>
+<h2 id="5-the-six-problem-areas">5. The six problem areas<a class="anchor" href="#5-the-six-problem-areas" title="Permanent link">#</a></h2>
+<p>For each area, the board asked of every candidate the same three questions. <strong>Is AI the best tool?</strong> Or would deterministic automation (rules, scripts, static analysis) do better, or ordinary engineering, or a mix? <strong>What must stay with a person?</strong> And <strong>how would we know it worked?</strong> No benefit size is claimed; each row names what to measure.</p>
+<p><strong>Key:</strong> AI = an AI capability; Det = deterministic automation (rules, scripts, static analysis, existing tools); Eng = conventional engineering or process change.</p>
+<h3 id="5a-cost-reduction">5.A Cost reduction<a class="anchor" href="#5a-cost-reduction" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Best tool</th>
+<th>Stays with a person</th>
+<th>Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Development effort</td>
+<td>AI (drafting) + Eng</td>
+<td>Design decisions, review of every change</td>
+<td>Lead time for changes; review time; rework rate</td>
+</tr>
+<tr>
+<td>Bug-fixing effort</td>
+<td>AI (triage, cause suggestions) + Det (static analysis)</td>
+<td>Accepting a fix</td>
+<td>Time to fix by severity; reopen rate</td>
+</tr>
+<tr>
+<td>Testing spend / manual regression</td>
+<td>Det (automation) first, AI to draft tests</td>
+<td>Which requirements matter; accepting tests as evidence</td>
+<td>Regression cycle time; escaped defects</td>
+</tr>
+<tr>
+<td>Production support</td>
+<td>AI (summaries, knowledge retrieval) + Det (routing rules)</td>
+<td>Any change to production</td>
+<td>Time to diagnose; tickets per user; repeat incidents</td>
+</tr>
+<tr>
+<td>Documentation and knowledge transfer</td>
+<td>AI (drafts)</td>
+<td>Accuracy sign-off by a knowledge holder</td>
+<td>Onboarding time; reviewer correction rate</td>
+</tr>
+<tr>
+<td>Technical debt</td>
+<td>Det (analysis) + AI (refactoring drafts)</td>
+<td>Prioritization; acceptance</td>
+<td>Debt indicators chosen per stack; change failure rate</td>
+</tr>
+<tr>
+<td>Repetitive operational tasks</td>
+<td>Det (scripts, runbooks) first; AI only where inputs vary</td>
+<td>Approval of the runbook</td>
+<td>Toil hours; error rate</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>FIN's warning, adopted into the record:</strong> AI can raise cost through usage fees, review time, evaluation, rework of plausible-but-wrong output, and the platform to run it all. Every cost row must be netted against these (Part I).</p>
+<h3 id="5b-software-quality">5.B Software quality<a class="anchor" href="#5b-software-quality" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>AI helps</strong> with: spotting defect patterns in review, drafting tests for untested code, finding inconsistencies in requirements, summarizing regression risk from a change, and root-cause suggestions.</li>
+<li><strong>Det does better</strong> at: known vulnerability scanning, linting, type checking, dependency checks and coverage measurement. These are repeatable and cheap, and AI shouldn't replace them.</li>
+<li><strong>Stays with a person (QA, decision C4):</strong></li>
+<li>accepting a test as evidence;</li>
+<li>approving a release;</li>
+<li>accepting a security finding as resolved;</li>
+<li>judging whether documentation is correct.</li>
+<li><strong>QA's rule:</strong> a test written by the same AI that wrote the code it tests isn't independent evidence. It counts only after a person has checked it against the requirement, or if it was derived from the requirement separately.</li>
+</ul>
+<h3 id="5c-engineering-productivity">5.C Engineering productivity<a class="anchor" href="#5c-engineering-productivity" title="Permanent link">#</a></h3>
+<ul>
+<li>Coding assistants, code explanation, pull request summaries, review assistance, documentation drafts and requirements analysis are all <strong>AI-appropriate at A1–A2</strong>.</li>
+<li><strong>Automated debugging</strong> and <strong>automated refactoring</strong> are A2 at most: they are drafts for review.</li>
+<li><strong>The risk the board spent longest on:</strong> accepting AI-generated code without enough verification.</li>
+<li><strong>DEV:</strong> review fatigue is real. A reviewer who sees ten plausible changes a day stops reading the eleventh.</li>
+<li><strong>APPSEC:</strong> generated code repeats insecure patterns from its training data and suggests packages that don't exist or aren't vetted.</li>
+<li><strong>Agreed controls (details in Part F):</strong><ul>
+<li>the same review standard for AI-generated and human-written changes;</li>
+<li>a disclosure flag on AI-assisted changes, so sampling and measurement are possible;</li>
+<li>dependency allow-lists;</li>
+<li>static analysis on every change;</li>
+<li>periodic sampling of approved reviews to catch rubber-stamping.</li>
+</ul>
+</li>
+</ul>
+<h3 id="5d-legacy-modernization">5.D Legacy modernization<a class="anchor" href="#5d-legacy-modernization" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Where AI is practical</th>
+<th>Where conventional methods remain better</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Undocumented applications</td>
+<td>Explaining code, drafting documentation, mapping call chains, with a knowledge holder checking</td>
+<td>Interviews with the people who run it; reading production behavior</td>
+</tr>
+<tr>
+<td>Old languages (COBOL, RPG, PL/I…)</td>
+<td>Understanding and documenting; drafting tests that capture current behavior</td>
+<td>Bulk translation: proven conversion tools and incremental replacement give more predictable results. AI translation only with behavior-equivalence tests run against the original.</td>
+</tr>
+<tr>
+<td>Outdated frameworks</td>
+<td>Drafting upgrade changes; explaining breaking changes</td>
+<td>Vendor upgrade guides and tools; dependency managers</td>
+</tr>
+<tr>
+<td>Missing tests</td>
+<td>Drafting characterization tests that pin current behavior</td>
+<td>Coverage tools; production traffic replay where allowed</td>
+</tr>
+<tr>
+<td>Monoliths</td>
+<td>Suggesting seams and boundaries</td>
+<td>Incremental replacement (the strangler-fig approach), domain modeling with the business</td>
+</tr>
+<tr>
+<td>Dependency problems</td>
+<td>Explaining and proposing upgrades</td>
+<td>Software composition analysis tools</td>
+</tr>
+<tr>
+<td>Database constraints</td>
+<td>Explaining schemas and queries</td>
+<td>DBA-led change; never AI-generated changes to production schemas without the normal process</td>
+</tr>
+<tr>
+<td>Integration limits</td>
+<td>Drafting adapters</td>
+<td>Existing integration platforms</td>
+</tr>
+<tr>
+<td>Few experienced developers</td>
+<td>Faster onboarding and code understanding</td>
+<td>Pairing, documentation ownership, succession planning</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>CTO's summary, adopted:</strong> AI makes old systems easier to <em>understand</em>, <em>test</em> and <em>change safely</em>. It doesn't make it safe to <em>replace them in one go</em>.</li>
+<li><strong>EA added:</strong> every modernization proposal is compared with <em>keep and maintain</em> at the same level of detail (Sitting 2, Q7).</li>
+<li>The Atlas's <a href="https://muthu4all.github.io/load-bearing/">Load-Bearing</a> Survey is one way to assess an application before deciding.</li>
+</ul>
+<h3 id="5e-operations-and-maintenance">5.E Operations and maintenance<a class="anchor" href="#5e-operations-and-maintenance" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>AI-appropriate:</strong> log summarization, incident classification, cause suggestions, knowledge retrieval from runbooks and past incidents, ticket analysis, and trend detection for predictive maintenance where the data supports it.</li>
+<li><strong>The board drew one line, recommendation versus execution (decision C5), with four action levels for production:</strong></li>
+</ul>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What the AI may do in production</th>
+<th>Approval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R0</strong></td>
+<td>Read-only investigation: read logs, metrics, tickets, runbooks</td>
+<td>Access approved once, by role; logged</td>
+</tr>
+<tr>
+<td><strong>R1</strong></td>
+<td>Suggest an action, with its reason and runbook reference</td>
+<td>None for the suggestion; the person acting follows normal change rules</td>
+</tr>
+<tr>
+<td><strong>R2</strong></td>
+<td>Execute a low-risk, reversible action that's named in an approved runbook (restart a service, re-queue a job, scale within limits)</td>
+<td>The runbook is approved under change management; each execution is logged and announced; automatic rollback if the health check fails</td>
+</tr>
+<tr>
+<td><strong>R3</strong></td>
+<td>Execute anything else: configuration, data, schema, security settings, deployments</td>
+<td><strong>Not permitted to AI alone.</strong> A person executes, or approves each action under normal change control</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>OPS insisted:</strong> the R2 list is short, named and reviewed. "Low-risk" isn't a judgment the AI makes at run time.</li>
+<li>Details are in Part H.</li>
+</ul>
+<h3 id="5f-business-value">5.F Business value<a class="anchor" href="#5f-business-value" title="Permanent link">#</a></h3>
+<p>Each candidate must name a business outcome and its measure before it enters the register.</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Business outcome to measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intelligent search</td>
+<td>Time to find; search abandonment; tickets avoided</td>
+</tr>
+<tr>
+<td>Business insights and decision support</td>
+<td>Decision speed; the outcome of decisions made with the insight against a comparison group</td>
+</tr>
+<tr>
+<td>Workflow optimization</td>
+<td>Cycle time; handoffs; error rate</td>
+</tr>
+<tr>
+<td>Customer support</td>
+<td>Resolution time; repeat contacts; customer satisfaction; escalations</td>
+</tr>
+<tr>
+<td>Sales intelligence</td>
+<td>Win rate or cycle time against a comparison group (SAL agreed to a comparison group, which FIN required)</td>
+</tr>
+<tr>
+<td>Marketing intelligence</td>
+<td>Campaign cycle time; conversion against a holdout; complaints and opt-outs (MKT added those two)</td>
+</tr>
+<tr>
+<td>Predictive analytics</td>
+<td>Precision and recall against outcomes; the value of acting on a correct prediction minus the cost of acting on a wrong one</td>
+</tr>
+<tr>
+<td>Knowledge management</td>
+<td>Time to answer; answer accuracy on a test set</td>
+</tr>
+<tr>
+<td>Process automation</td>
+<td>Throughput; exception rate; cost per transaction</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>BPO's rule, adopted:</strong> if the outcome can't be measured, the candidate stays out of the register until it can. This isn't a ban; it's a deferral.</p>
+<h2 id="6-decisions">6. Decisions<a class="anchor" href="#6-decisions" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Vote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>One governance model, three implementation standards (E, P, O)</td>
+<td>17–0 (SEC with conditions, met in C2 and §3.5)</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>The taxonomy: placement, autonomy A0–A4, data D0–D4, people N0–N2; no level beyond A4; three risk floors</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>The maturity model (Levels 0–5) and its four rules of use</td>
+<td>17–0 (CH approve with conditions: level shown in the twice-yearly report; met)</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Acceptance of tests, releases, security closures and documentation stays with people</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>Production action levels R0–R3; AI never executes at R3 alone</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>No candidate enters the register without a measurable outcome</td>
+<td>16–1 (SAL deferred: worried about early-stage ideas; answered by allowing an "idea" status outside the register)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Open for the next sitting: the reference architecture (U5, U6).</p>
+    </div>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../board/engineering-board/"><span class="k">&#8592; Previous</span>Sitting 3: choosing the engineers</a><a class="next" href="../../board/reference-architecture/"><span class="k">Next &#8594;</span>Sitting 5: the reference architecture</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

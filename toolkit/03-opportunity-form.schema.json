@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/lift-standard/toolkit/03-opportunity-form.schema.json",
+  "title": "Template 3: AI opportunity identification form",
+  "description": "One page per idea: the problem in business terms, why AI and not a rule or a script, what the AI would do and how far on its own, and what success would look like in numbers that already have a baseline.",
+  "type": "object",
+  "properties": {
+    "title": {
+      "title": "Title",
+      "type": "string",
+      "description": "What changes, in plain words (Mandatory)"
+    },
+    "app_id": {
+      "title": "Application(s)",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "From Template 1 (Mandatory)"
+    },
+    "problem": {
+      "title": "Problem",
+      "type": "string",
+      "description": "In business terms, with the baseline numbers from Template 2 (Mandatory)"
+    },
+    "placement": {
+      "title": "Placement",
+      "type": "string",
+      "enum": [
+        "E",
+        "P",
+        "O"
+      ],
+      "description": "Engineering, product or operations (Sitting 4) (Mandatory)"
+    },
+    "ai_role": {
+      "title": "What the AI would do",
+      "type": "string",
+      "description": "Concretely: which inputs, which outputs, who sees them (Mandatory)"
+    },
+    "autonomy": {
+      "title": "Proposed autonomy",
+      "type": "string",
+      "enum": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "description": "Start low; step-ups come later (Mandatory)"
+    },
+    "people_impact": {
+      "title": "People impact",
+      "type": "string",
+      "enum": [
+        "N0",
+        "N1",
+        "N2"
+      ],
+      "description": "(Mandatory)"
+    },
+    "data_classes": {
+      "title": "Data classes touched",
+      "type": "string",
+      "enum": [
+        "D0",
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "description": "(Mandatory)"
+    },
+    "why_ai": {
+      "title": "Why AI and not a rule, search or script",
+      "type": "string",
+      "description": "Name the deterministic alternative and why it falls short (Mandatory)"
+    },
+    "success_metrics": {
+      "title": "Success metrics",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Each one must have a baseline in Template 2 (Mandatory)"
+    },
+    "benefit_kind": {
+      "title": "Expected kind of benefit",
+      "type": "string",
+      "enum": [
+        "cash",
+        "converted capacity",
+        "released capacity",
+        "quality",
+        "mixed"
+      ],
+      "description": "Sitting 10, I1 (Mandatory)"
+    },
+    "users_affected": {
+      "title": "People who would use or be affected by it",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "workforce_effect": {
+      "title": "Effect on roles or workload",
+      "type": "string",
+      "description": "Mandatory if anyone's job, workload or measures change; brings in PPL (Conditional)"
+    },
+    "proposer": {
+      "title": "Proposed by",
+      "type": "string",
+      "description": "(Mandatory)"
+    }
+  },
+  "required": [
+    "title",
+    "app_id",
+    "problem",
+    "placement",
+    "ai_role",
+    "autonomy",
+    "people_impact",
+    "data_classes",
+    "why_ai",
+    "success_metrics",
+    "benefit_kind",
+    "users_affected",
+    "proposer"
+  ],
+  "additionalProperties": false
+}

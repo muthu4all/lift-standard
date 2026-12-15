@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sitting 6: the lifecycle and its gates · LIFT</title>
+<meta name="description" content="Eleven stages from discovery to retirement, each with the same eleven fields, so a team can use it as an operating procedure. Six gates, who approves each by risk class, and the Lite path for small, low-risk use cases.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/board/lifecycle/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Sitting 6: the lifecycle and its gates · LIFT">
+<meta property="og:description" content="Eleven stages from discovery to retirement, each with the same eleven fields, so a team can use it as an operating procedure. Six gates, who approves each by risk class, and the Lite path for small, low-risk use cases.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/board/lifecycle/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/">Standard</a></li>
+    <li><a class="link" href="../../board/" aria-current="page">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Board record</p><ol><li><a href="../../board/board-and-charter/">Sitting 1: the board and its charter</a></li><li><a href="../../board/first-deliberation/">Sitting 2: the first deliberation</a></li><li><a href="../../board/engineering-board/">Sitting 3: choosing the engineers</a></li><li><a href="../../board/what-adoption-means/">Sitting 4: what AI adoption means</a></li><li><a href="../../board/reference-architecture/">Sitting 5: the reference architecture</a></li><li><a href="../../board/lifecycle/" aria-current="page">Sitting 6: the lifecycle and its gates</a></li><li><a href="../../board/engineering-standard/">Sitting 7: AI in engineering</a></li><li><a href="../../board/quality-and-security/">Sitting 8: quality, security and risk</a></li><li><a href="../../board/cicd-and-operations/">Sitting 9: AI-aware CI/CD and operations</a></li><li><a href="../../board/economics/">Sitting 10: what AI really costs and returns</a></li><li><a href="../../board/operating-model/">Sitting 11: who does what</a></li><li><a href="../../board/toolkit/">Sitting 12: one standard, many technologies</a></li><li><a href="../../board/red-team/">Sitting 13: the red team</a></li><li><a href="../../board/final-decision/">Sitting 14: the final decision</a></li></ol><p class="k">On this page</p><ol><li><a href="#1-what-changed-from-the-draft">1. What changed from the draft</a></li><li><a href="#2-the-gates">2. The gates</a></li><li><a href="#3-the-lite-path">3. The Lite path</a></li><li><a href="#4-the-stages">4. The stages</a></li><li><a href="#5-decisions">5. Decisions</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../board/">Board record</a> / Part E</p>
+    <h1>Sitting 6: the lifecycle and its gates</h1>
+    <p class="summary">Eleven stages from discovery to retirement, each with the same eleven fields, so a team can use it as an operating procedure. Six gates, who approves each by risk class, and the Lite path for small, low-risk use cases.</p>
+    <div class="md">
+<blockquote>
+<p><strong>About this record.</strong> The LIFT board is a <em>simulated</em> panel of constructed professional roles. This record is a structured argument, not the minutes of a real meeting.</p>
+</blockquote>
+<p><strong>Quorum check.</strong> 17 voting members present. Technical quorum met. Specialists TEST, SRE, DATA, HF and FinOps attended as advisors. AUD observed.</p>
+<h2 id="1-what-changed-from-the-draft">1. What changed from the draft<a class="anchor" href="#1-what-changed-from-the-draft" title="Permanent link">#</a></h2>
+<p>The prompt proposed ten stages. The board debated them and made five changes.</p>
+<ol>
+<li><strong>Retirement added as stage 11</strong> <em>(OPS, FIN)</em>. An AI feature with no defined end keeps costing money and keeps its access. Every use case needs a way out: a decision to retire, data deletion, credential revocation and the legacy path confirmed working.</li>
+<li><strong>Stages 8 and 9 kept separate</strong> <em>(OPS, against CTO's proposal to merge them)</em>. Readiness is a decision; deployment is an event. Merging them lets "we're deploying Friday" overrule "we're not ready".</li>
+<li><strong>Stages 3 and 4 kept separate, but merged on the Lite path</strong> <em>(BPO, QA)</em>.</li>
+<li><strong>Gates named and placed</strong> (§2). Not every stage ends in a board gate, because that would be the bureaucracy Sitting 2 warned about.</li>
+<li><strong>A Lite path defined</strong> (§3), so that the weight of the process follows risk.</li>
+</ol>
+<p>Roles used below:
+- <strong>UCO</strong> is the use-case owner, a business owner named by BPO.
+- <strong>AO</strong> is the application owner.
+- <strong>The delivery team</strong> is the engineers who build the use case.
+- All other codes are board roles (Sittings 1 and 3).</p>
+<h2 id="2-the-gates">2. The gates<a class="anchor" href="#2-the-gates" title="Permanent link">#</a></h2>
+<figure class="figure"><div class="canvas"><svg viewBox="0 0 900 560" role="img" aria-label="The LIFT lifecycle: eleven stages in four phase rows, Look, Identify, Fit and Tend, with gates G1 to G5 between them and a periodic gate G6 that sends a use case back to design or on to retirement" xmlns="http://www.w3.org/2000/svg"><text x="20" y="34" font-size="24" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Eleven stages. Six gates. Weight follows risk.</text><text x="20" y="120" font-size="44" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">L</text><rect x="84" y="70" width="164" height="76" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="98" y="100" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">1</text><text x="98" y="130" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Discovery</text><path d="M250 108 L279 108" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M279 108 L268.2 113.2 L268.2 102.8 Z" style="fill:var(--ink-2)"/><rect x="282" y="70" width="164" height="76" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="296" y="100" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">2</text><text x="296" y="130" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Baseline</text><path d="M448 108 L458 108" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M476 91 L493 108 L476 125 L459 108 Z" style="fill:var(--amber);stroke:var(--amber-ink)" stroke-width="1.5"/><text x="476" y="85" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--amber-ink);font-family:var(--f-mono)">G1</text><path d="M476 125 L476 167 L124 167 L124 184" fill="none" style="stroke:var(--ink-2)" stroke-width="2.5"/><path d="M124 172 L124 186" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M124 186 L118.8 175.2 L129.2 175.2 Z" style="fill:var(--ink-2)"/><text x="20" y="238" font-size="44" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">I</text><rect x="84" y="188" width="164" height="76" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="98" y="218" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">3</text><text x="98" y="248" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Opportunities</text><path d="M250 226 L279 226" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M279 226 L268.2 231.2 L268.2 220.8 Z" style="fill:var(--ink-2)"/><rect x="282" y="188" width="164" height="76" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="296" y="218" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">4</text><text x="296" y="248" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Prioritize</text><path d="M448 226 L458 226" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M476 209 L493 226 L476 243 L459 226 Z" style="fill:var(--amber);stroke:var(--amber-ink)" stroke-width="1.5"/><text x="476" y="203" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--amber-ink);font-family:var(--f-mono)">G2</text><path d="M476 243 L476 285 L124 285 L124 302" fill="none" style="stroke:var(--ink-2)" stroke-width="2.5"/><path d="M124 290 L124 304" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M124 304 L118.8 293.2 L129.2 293.2 Z" style="fill:var(--ink-2)"/><text x="20" y="356" font-size="44" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">F</text><rect x="84" y="306" width="164" height="76" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="98" y="336" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">5</text><text x="98" y="366" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Design</text><path d="M250 344 L279 344" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M279 344 L268.2 349.2 L268.2 338.8 Z" style="fill:var(--ink-2)"/><rect x="282" y="306" width="164" height="76" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="296" y="336" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">6</text><text x="296" y="366" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Proof</text><path d="M463.0 327 L480.0 344 L463.0 361 L446.0 344 Z" style="fill:var(--amber);stroke:var(--amber-ink)" stroke-width="1.5"/><text x="463.0" y="321" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--amber-ink);font-family:var(--f-mono)">G3</text><rect x="480" y="306" width="164" height="76" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="494" y="336" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">7</text><text x="494" y="366" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Pilot</text><path d="M646 344 L656 344" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M674 327 L691 344 L674 361 L657 344 Z" style="fill:var(--amber);stroke:var(--amber-ink)" stroke-width="1.5"/><text x="674" y="321" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--amber-ink);font-family:var(--f-mono)">G4</text><path d="M674 361 L674 403 L124 403 L124 420" fill="none" style="stroke:var(--ink-2)" stroke-width="2.5"/><path d="M124 408 L124 422" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M124 422 L118.8 411.2 L129.2 411.2 Z" style="fill:var(--ink-2)"/><text x="20" y="474" font-size="44" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">T</text><rect x="84" y="424" width="164" height="76" rx="10" style="fill:var(--sheet);stroke:var(--acc)" stroke-width="2"/><text x="98" y="454" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">8</text><text x="98" y="484" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Readiness</text><path d="M265.0 445 L282.0 462 L265.0 479 L248.0 462 Z" style="fill:var(--amber);stroke:var(--amber-ink)" stroke-width="1.5"/><text x="265.0" y="439" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--amber-ink);font-family:var(--f-mono)">G5</text><rect x="282" y="424" width="164" height="76" rx="10" style="fill:var(--sheet);stroke:var(--acc)" stroke-width="2"/><text x="296" y="454" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">9</text><text x="296" y="484" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Deploy</text><path d="M448 462 L477 462" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M477 462 L466.2 467.2 L466.2 456.8 Z" style="fill:var(--ink-2)"/><rect x="480" y="424" width="164" height="76" rx="10" style="fill:var(--sheet);stroke:var(--acc)" stroke-width="2"/><text x="494" y="454" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">10</text><text x="494" y="484" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Monitor</text><path d="M646 462 L675 462" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M675 462 L664.2 467.2 L664.2 456.8 Z" style="fill:var(--ink-2)"/><rect x="678" y="424" width="164" height="76" rx="10" style="fill:var(--sheet);stroke:var(--acc)" stroke-width="2"/><text x="692" y="454" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">11</text><text x="692" y="484" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Retire</text><path d="M562 502 L562 528" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M562 528 L556.8 517.2 L567.2 517.2 Z" style="fill:var(--ink-2)"/><path d="M562 531 L579 548 L562 565 L545 548 Z" style="fill:var(--amber);stroke:var(--amber-ink)" stroke-width="1.5"/><text x="562" y="525" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--amber-ink);font-family:var(--f-mono)"></text><text x="538" y="555" font-size="17" font-weight="700" text-anchor="end" style="fill:var(--amber-ink);font-family:var(--f-mono)">G6</text><text x="590" y="544" font-size="18" font-weight="650" text-anchor="start" style="fill:var(--amber-ink);font-family:var(--f-sans)">at every review:</text><text x="590" y="566" font-size="18" font-weight="650" text-anchor="start" style="fill:var(--amber-ink);font-family:var(--f-sans)">keep · back to 5 · suspend · 11</text></svg></div><figcaption>The LIFT lifecycle. Amber diamonds are gates; who approves each depends on the risk class.</figcaption></figure>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>After stage</th>
+<th>The question</th>
+<th>Low risk</th>
+<th>Medium</th>
+<th>High</th>
+<th>Critical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>G1</strong></td>
+<td>2</td>
+<td>Do we know this application and its numbers well enough to change it?</td>
+<td>AO</td>
+<td>AO + QA</td>
+<td>AO + QA</td>
+<td>AO + QA</td>
+</tr>
+<tr>
+<td><strong>G2</strong></td>
+<td>4</td>
+<td>Is this use case worth doing, and is its risk class right?</td>
+<td>Standing approver</td>
+<td>Board (majority)</td>
+<td>Board (two-thirds, no hold)</td>
+<td>Board (two-thirds, no hold) + sponsor</td>
+</tr>
+<tr>
+<td><strong>G3</strong></td>
+<td>6</td>
+<td>Did the proof meet its acceptance criteria within its cost ceiling?</td>
+<td>UCO + QA</td>
+<td>UCO + QA + AIA</td>
+<td>Board (two-thirds)</td>
+<td>Board (two-thirds) + sponsor</td>
+</tr>
+<tr>
+<td><strong>G4</strong></td>
+<td>7</td>
+<td>Did the pilot show real benefit, acceptable failure modes and acceptance by users?</td>
+<td>UCO + QA</td>
+<td>Board (majority)</td>
+<td>Board (two-thirds, no hold)</td>
+<td>Board (two-thirds, no hold) + sponsor</td>
+</tr>
+<tr>
+<td><strong>G5</strong></td>
+<td>8</td>
+<td>Is it ready for production, and will OPS run it?</td>
+<td>Checklist + OPS</td>
+<td>OPS + QA + APPSEC</td>
+<td>Board (two-thirds) + OPS acceptance</td>
+<td>Board (two-thirds) + OPS acceptance + sponsor</td>
+</tr>
+<tr>
+<td><strong>G6</strong></td>
+<td>10 (every review)</td>
+<td>Keep, modify, suspend or retire?</td>
+<td>UCO</td>
+<td>UCO + FIN</td>
+<td>Board</td>
+<td>Board + sponsor</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rules for every gate:
+- OPS acceptance and BPO's business acceptance can't be outvoted (charter §3.4).
+- SEC and DG may place a risk hold at any gate.
+- Every gate decision goes in the decision log with its evidence (charter §3.9).
+- A use case may move <strong>down</strong> a gate at any time, for example back to stage 5 after a failed proof.</p>
+<h2 id="3-the-lite-path">3. The Lite path<a class="anchor" href="#3-the-lite-path" title="Permanent link">#</a></h2>
+<p>A use case takes the Lite path only if <strong>all six</strong> of these hold:
+1. risk class <strong>Low</strong>;
+2. autonomy <strong>A0–A2</strong>;
+3. data <strong>D0–D2</strong>;
+4. people impact <strong>N0</strong>;
+5. it uses an <strong>approved tool or pre-approved pattern</strong>;
+6. it <strong>writes nothing</strong> to a system of record.</p>
+<p>On the Lite path:
+- stages 1–2 are a one-page discovery and baseline;
+- stages 3–4 are one form;
+- stage 5 picks a pre-approved pattern;
+- stage 6 is skipped, because the pilot is the proof;
+- stage 7 is a time-boxed pilot with a measurement;
+- stages 8–9 are a checklist;
+- stage 10 is a monthly look at usage, cost and one quality signal.</p>
+<p><strong>The checks don't change. Only the paperwork does</strong> (Sitting 2, D3). If any of the six conditions stops holding, the use case leaves the Lite path at the next gate.</p>
+<p><strong>Recorded dissent:</strong> SEC asked that D2 data (which includes source code) be excluded from the Lite path. The board kept D2 in, because coding assistants are the most common Lite case and excluding them would push them into unmanaged use. It added a condition: the approved tool's terms must exclude training on the organization's data and must state where data is held. SEC accepted with that condition.</p>
+<h2 id="4-the-stages">4. The stages<a class="anchor" href="#4-the-stages" title="Permanent link">#</a></h2>
+<p>Each stage has the same eleven fields:
+1. objective;
+2. entry criteria;
+3. activities;
+4. responsible roles;
+5. tools and technology categories;
+6. required inputs;
+7. required outputs;
+8. acceptance criteria;
+9. risks;
+10. approval authority;
+11. exit criteria.</p>
+<h3 id="stage-1-application-discovery-look">Stage 1 · Application discovery (Look)<a class="anchor" href="#stage-1-application-discovery-look" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Objective</strong></td>
+<td>Know what the application does, who owns it, what it's built from, what it depends on and what it costs to keep alive</td>
+</tr>
+<tr>
+<td><strong>Entry criteria</strong></td>
+<td>An application is nominated for AI adoption, by its owner or from the portfolio review</td>
+</tr>
+<tr>
+<td><strong>Activities</strong></td>
+<td>Interview AO, UCO and support; collect architecture, stack, languages, databases, integrations, deployment model, documentation; record criticality and support model; collect the total maintenance spend across teams and contracts (FIN); identify knowledge holders</td>
+</tr>
+<tr>
+<td><strong>Responsible</strong></td>
+<td>AO (accountable); delivery team (does); EA, OPS, FIN (contribute); Legacy Knowledge Holder (advises)</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>Architecture repositories, CMDB, repository and dependency scanners, cost reports. One option: the Atlas's <a href="https://muthu4all.github.io/load-bearing/">Load-Bearing</a> scanner and Survey for the technical half.</td>
+</tr>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>Application inventory entry, existing documentation, cost records</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td><strong>Application Discovery Report</strong> (template 1) and <strong>Legacy Application Assessment</strong> (template 2)</td>
+</tr>
+<tr>
+<td><strong>Acceptance</strong></td>
+<td>Every section filled or marked "unknown" with a reason; owner, criticality and total maintenance spend stated</td>
+</tr>
+<tr>
+<td><strong>Risks</strong></td>
+<td>Documentation is wrong; spend is hidden in other budgets; the knowledge holder is unavailable</td>
+</tr>
+<tr>
+<td><strong>Approval</strong></td>
+<td>AO</td>
+</tr>
+<tr>
+<td><strong>Exit</strong></td>
+<td>Report accepted by AO; unknowns logged as risks</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="stage-2-current-state-baseline-look">Stage 2 · Current-state baseline (Look)<a class="anchor" href="#stage-2-current-state-baseline-look" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Objective</strong></td>
+<td>Measure today, the same way the "after" will be measured</td>
+</tr>
+<tr>
+<td><strong>Entry criteria</strong></td>
+<td>Stage 1 exit</td>
+</tr>
+<tr>
+<td><strong>Activities</strong></td>
+<td>Choose the metrics that matter for this application (FIN, QA, OPS); collect at least one full business cycle where possible: development effort, bug-fix effort, defect rate, incidents, time to restore, release frequency, change failure rate, deployment rework, test coverage, maintenance cost, ticket volume, technical debt indicators; record how each was measured</td>
+</tr>
+<tr>
+<td><strong>Responsible</strong></td>
+<td>AO (accountable); QA, OPS, FIN (measure); delivery team</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>Delivery metrics from source control and CI/CD (the five DORA software delivery metrics are a useful core), ticketing and incident systems, test coverage tools, cost reports</td>
+</tr>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>Discovery report; system data</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td><strong>Current-State Baseline Report</strong>, with each metric's definition, source, period and value</td>
+</tr>
+<tr>
+<td><strong>Acceptance</strong></td>
+<td>Each metric reproducible by someone else from its definition; the period stated; known distortions noted (a release freeze, a holiday peak)</td>
+</tr>
+<tr>
+<td><strong>Risks</strong></td>
+<td>Too short a period; metrics chosen because they'll flatter AI; data that can't be measured again the same way</td>
+</tr>
+<tr>
+<td><strong>Approval</strong></td>
+<td>AO + QA (<strong>Gate G1</strong>)</td>
+</tr>
+<tr>
+<td><strong>Exit</strong></td>
+<td>G1 passed</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="stage-3-ai-opportunity-identification-identify">Stage 3 · AI opportunity identification (Identify)<a class="anchor" href="#stage-3-ai-opportunity-identification-identify" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Objective</strong></td>
+<td>List the places where AI might help, starting from measured problems</td>
+</tr>
+<tr>
+<td><strong>Entry criteria</strong></td>
+<td>G1 passed</td>
+</tr>
+<tr>
+<td><strong>Activities</strong></td>
+<td>Workshop with UCO, AO, delivery team, OPS and users; start from the baseline's worst numbers and the bottlenecks users name; for each candidate, record: problem, current process, proposed AI intervention, the non-AI alternative, expected benefit and its measure, complexity, data needed, security risk, human involvement, estimated cost, time to value; place it in the taxonomy (E/P/O, A0–A4, D0–D4, N0–N2)</td>
+</tr>
+<tr>
+<td><strong>Responsible</strong></td>
+<td>UCO (accountable); BPO, AO, AIA, delivery team; PPL if roles change</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>The opportunity form; the taxonomy</td>
+</tr>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>Baseline report; user and support input</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td><strong>AI Opportunity Register</strong> entries (template 3)</td>
+</tr>
+<tr>
+<td><strong>Acceptance</strong></td>
+<td>Every candidate names a measurable outcome (Sitting 4, C6) and a non-AI alternative</td>
+</tr>
+<tr>
+<td><strong>Risks</strong></td>
+<td>Technology-first ideas; hidden people impact; double-counting the same benefit across candidates</td>
+</tr>
+<tr>
+<td><strong>Approval</strong></td>
+<td>UCO</td>
+</tr>
+<tr>
+<td><strong>Exit</strong></td>
+<td>Register entries complete</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="stage-4-prioritization-identify">Stage 4 · Prioritization (Identify)<a class="anchor" href="#stage-4-prioritization-identify" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Objective</strong></td>
+<td>Pick what to do first, with risk gates that a large promised saving can't buy past</td>
+</tr>
+<tr>
+<td><strong>Entry criteria</strong></td>
+<td>At least one complete register entry</td>
+</tr>
+<tr>
+<td><strong>Activities</strong></td>
+<td>Classify risk (SEC + DG, from the taxonomy floors and the risk assessment, template 5); assess data readiness (template 7); score value, savings, productivity, quality, feasibility, data readiness, operational complexity, integration effort, expected return (template 4); <strong>apply the mandatory risk gates before ranking</strong>; draft a roadmap</td>
+</tr>
+<tr>
+<td><strong>Responsible</strong></td>
+<td>UCO (accountable); SEC, DG (risk class); FIN (value); EA, AIA (feasibility); DATA (data readiness)</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>Prioritization matrix, risk assessment, data readiness assessment</td>
+</tr>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>Register entries; baseline</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td><strong>Prioritized AI Adoption Roadmap</strong>; a risk class for each candidate</td>
+</tr>
+<tr>
+<td><strong>Acceptance</strong></td>
+<td>Each selected candidate has a risk class, a cost ceiling for stages 5–7 and a named UCO</td>
+</tr>
+<tr>
+<td><strong>Risks</strong></td>
+<td>Scores gamed toward a favored idea; risk class set low to take the Lite path</td>
+</tr>
+<tr>
+<td><strong>Approval</strong></td>
+<td><strong>Gate G2</strong>, by risk class (§2)</td>
+</tr>
+<tr>
+<td><strong>Exit</strong></td>
+<td>G2 passed for each selected use case</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The mandatory risk gates in prioritization</strong> <em>(decision P1, 17–0)</em>. A candidate can't be ranked until it passes these gates:
+1. <strong>No owner:</strong> without a named UCO, it can't be ranked.
+2. <strong>Data not allowed:</strong> without DG approval for its data class, it can't be ranked.
+3. <strong>Above appetite:</strong> if its risk class exceeds the organization's appetite for this application, it can't be ranked.
+4. <strong>A floor applies:</strong> if one of the taxonomy floors applies (Sitting 4, §3.5), the floor sets the class, whatever the score.
+5. <strong>Non-AI wins:</strong> if a non-AI alternative gives most of the benefit for much less cost or risk, that alternative is ranked instead.</p>
+<p>Only candidates that pass all five are scored. The score orders them; it never lifts one past a gate.</p>
+<h3 id="stage-5-architecture-and-solution-design-fit">Stage 5 · Architecture and solution design (Fit)<a class="anchor" href="#stage-5-architecture-and-solution-design-fit" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Objective</strong></td>
+<td>Choose the simplest design that meets the need, often not a model</td>
+</tr>
+<tr>
+<td><strong>Entry criteria</strong></td>
+<td>G2 passed</td>
+</tr>
+<tr>
+<td><strong>Activities</strong></td>
+<td>Answer the "is AI the right tool?" check first (rules, search, a script or a fixed program generated once may do better; one option for that last case is the Atlas's <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once Enterprise</a>); choose an integration pattern (Sitting 5, §4); choose hosted or self-hosted, commercial or open models from the approved catalog; decide on retrieval, agents and tools; design human approvals; define the fallback when AI is unavailable; write the vendor exit plan; write an architecture decision record (template 6)</td>
+</tr>
+<tr>
+<td><strong>Responsible</strong></td>
+<td>EA (accountable for design); AIA; INT and DATA by trigger; APPSEC (threat model); HF by trigger; procurement for any new vendor</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>Architecture decision records; threat modeling; the approved model and tool catalog</td>
+</tr>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>Roadmap entry; risk assessment; discovery report</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td><strong>AI Solution Architecture Document</strong> and its decision records; a threat model; an updated cost estimate</td>
+</tr>
+<tr>
+<td><strong>Acceptance</strong></td>
+<td>The non-AI option was considered and the reason for rejecting it recorded; fallback and exit plans exist; every tool the AI can call is listed with its permission</td>
+</tr>
+<tr>
+<td><strong>Risks</strong></td>
+<td>Over-engineering; a design that depends on one vendor's unique feature without an exit; missing fallback</td>
+</tr>
+<tr>
+<td><strong>Approval</strong></td>
+<td>EA for Low and Medium; board for High and Critical</td>
+</tr>
+<tr>
+<td><strong>Exit</strong></td>
+<td>Design approved</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="stage-6-proof-of-concept-fit">Stage 6 · Proof of concept (Fit)<a class="anchor" href="#stage-6-proof-of-concept-fit" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Objective</strong></td>
+<td>Test the riskiest assumption cheaply, on representative data, against the baseline</td>
+</tr>
+<tr>
+<td><strong>Entry criteria</strong></td>
+<td>Design approved; cost ceiling set</td>
+</tr>
+<tr>
+<td><strong>Activities</strong></td>
+<td>Write the hypothesis, scope, dataset, baseline comparison, evaluation method, acceptance criteria, cost ceiling, security boundaries and success and failure conditions <strong>before</strong> starting; build narrowly; evaluate on a held-out test set that the builders didn't tune against. When choosing between vendors, run the same evaluation for each (one option: the Atlas's <a href="https://muthu4all.github.io/proof-before-price/">Proof Before Price</a>).</td>
+</tr>
+<tr>
+<td><strong>Responsible</strong></td>
+<td>UCO (accountable); delivery team; AIA; TEST for the evaluation; independent evaluator for High and Critical vendor choices</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>Evaluation harness; sandbox with synthetic or masked data; cost metering</td>
+</tr>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>Design; test data approved by DG</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td><strong>Proof of Concept Evaluation Report</strong> (template 8)</td>
+</tr>
+<tr>
+<td><strong>Acceptance</strong></td>
+<td>Results against the pre-written criteria, including failures; cost within ceiling; no production data outside DG's approval</td>
+</tr>
+<tr>
+<td><strong>Risks</strong></td>
+<td>Criteria moved after the results; testing on the data the system was tuned on; a demo mistaken for evidence</td>
+</tr>
+<tr>
+<td><strong>Approval</strong></td>
+<td><strong>Gate G3</strong>, by risk class</td>
+</tr>
+<tr>
+<td><strong>Exit</strong></td>
+<td>G3 passed, or the use case is redesigned or stopped</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="stage-7-controlled-pilot-fit">Stage 7 · Controlled pilot (Fit)<a class="anchor" href="#stage-7-controlled-pilot-fit" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Objective</strong></td>
+<td>Measure real use, with real users, in a limited and reversible setting</td>
+</tr>
+<tr>
+<td><strong>Entry criteria</strong></td>
+<td>G3 passed (or, on the Lite path, G2)</td>
+</tr>
+<tr>
+<td><strong>Activities</strong></td>
+<td>Choose a limited user group or non-critical workflow; for P and O use cases, run in shadow first where possible; measure accuracy, reliability, user acceptance, time saved, cost (cost per successful task), security events, failure modes, human intervention and override rate, operational impact; collect user feedback; PPL runs the change plan if roles change</td>
+</tr>
+<tr>
+<td><strong>Responsible</strong></td>
+<td>UCO (accountable); delivery team; OPS; QA; FinOps; HF by trigger; PPL by trigger</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>Feature flags; monitoring; feedback capture; pilot approval checklist (template 9)</td>
+</tr>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>Proof report; pilot plan with its own stop conditions</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td><strong>Pilot Validation Report</strong> with benefit against baseline</td>
+</tr>
+<tr>
+<td><strong>Acceptance</strong></td>
+<td>Benefit measured against the baseline with the same definitions; failure modes listed with their handling; users' acceptance recorded, not assumed</td>
+</tr>
+<tr>
+<td><strong>Risks</strong></td>
+<td>Too short to get past the learning curve; enthusiastic pilot users who aren't representative; the novelty effect</td>
+</tr>
+<tr>
+<td><strong>Approval</strong></td>
+<td><strong>Gate G4</strong>, by risk class</td>
+</tr>
+<tr>
+<td><strong>Exit</strong></td>
+<td>G4 passed, or redesign, or stop</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="stage-8-production-readiness-tend">Stage 8 · Production readiness (Tend)<a class="anchor" href="#stage-8-production-readiness-tend" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Objective</strong></td>
+<td>Decide, separately from scheduling, whether it's safe and supportable to run</td>
+</tr>
+<tr>
+<td><strong>Entry criteria</strong></td>
+<td>G4 passed</td>
+</tr>
+<tr>
+<td><strong>Activities</strong></td>
+<td>Check quality, security (including adversarial testing for High and Critical), performance, scalability, cost limits and alerts, monitoring (including quality drift), incident response, rollback and kill switch <strong>tested</strong>, human approvals tested with real reviewers, documentation and runbooks, compliance, operational ownership</td>
+</tr>
+<tr>
+<td><strong>Responsible</strong></td>
+<td>AO (accountable); OPS (acceptance); SRE; QA; APPSEC; DG; PLAT</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>AI production readiness checklist (template 10); test and evaluation strategy (template 11); CI/CD governance checklist (template 12)</td>
+</tr>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>Pilot report; runbooks; monitoring design</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td><strong>AI Production Readiness Assessment</strong></td>
+</tr>
+<tr>
+<td><strong>Acceptance</strong></td>
+<td>Every checklist item passed or waived with a named owner and date; the kill switch test recorded; OPS has accepted operational ownership in writing</td>
+</tr>
+<tr>
+<td><strong>Risks</strong></td>
+<td>Readiness signed under schedule pressure; a kill switch that was never actually tried</td>
+</tr>
+<tr>
+<td><strong>Approval</strong></td>
+<td><strong>Gate G5</strong>, by risk class</td>
+</tr>
+<tr>
+<td><strong>Exit</strong></td>
+<td>G5 passed</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="stage-9-production-deployment-tend">Stage 9 · Production deployment (Tend)<a class="anchor" href="#stage-9-production-deployment-tend" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Objective</strong></td>
+<td>Release through the existing pipelines, gradually and reversibly</td>
+</tr>
+<tr>
+<td><strong>Entry criteria</strong></td>
+<td>G5 passed</td>
+</tr>
+<tr>
+<td><strong>Activities</strong></td>
+<td>Deploy through CI/CD with evaluation gates; version and record the application code, prompts, model configuration, tool definitions and permission manifest (Part H); promote through environments; canary or staged rollout behind feature flags; confirm rollback; write audit records</td>
+</tr>
+<tr>
+<td><strong>Responsible</strong></td>
+<td>PLAT (accountable for the release); AO; OPS; QA</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>CI/CD; feature flags; release management; audit logging</td>
+</tr>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>Readiness assessment; release plan</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td><strong>Production Deployment Record</strong>: what versions of every artifact went live, when, to whom, and with which approvals</td>
+</tr>
+<tr>
+<td><strong>Acceptance</strong></td>
+<td>Staged rollout completed without breaching the stop conditions; rollback path still available</td>
+</tr>
+<tr>
+<td><strong>Risks</strong></td>
+<td>A prompt or model change slipping in outside the release; a rollout that skips stages under pressure</td>
+</tr>
+<tr>
+<td><strong>Approval</strong></td>
+<td>Release approval under existing change management, plus the G5 decision</td>
+</tr>
+<tr>
+<td><strong>Exit</strong></td>
+<td>Full rollout, or rollback</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="stage-10-continuous-monitoring-and-optimization-tend">Stage 10 · Continuous monitoring and optimization (Tend)<a class="anchor" href="#stage-10-continuous-monitoring-and-optimization-tend" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Objective</strong></td>
+<td>Keep it good, keep it affordable, and prove the benefit</td>
+</tr>
+<tr>
+<td><strong>Entry criteria</strong></td>
+<td>Deployed</td>
+</tr>
+<tr>
+<td><strong>Activities</strong></td>
+<td>Monitor quality, model performance, cost, latency, reliability, security events, user feedback, data changes, drift where applicable, AI-generated errors and business outcomes; re-evaluate on any model, prompt, tool or permission change; report benefit against baseline at each review; tune cost (routing, caching, smaller models) without dropping below the quality bar</td>
+</tr>
+<tr>
+<td><strong>Responsible</strong></td>
+<td>AO (accountable); OPS; SRE; FinOps; UCO for outcomes</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>Monitoring checklist (template 14); dashboards; incident and rollback procedure (template 15); continuous improvement review (template 16)</td>
+</tr>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>Deployment record; baseline; service objectives</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td><strong>AI Operations and Optimization Report</strong> at each review</td>
+</tr>
+<tr>
+<td><strong>Acceptance</strong></td>
+<td>Reviews on schedule (monthly for Lite, quarterly otherwise, plus after any incident)</td>
+</tr>
+<tr>
+<td><strong>Risks</strong></td>
+<td>Slow quality decline unnoticed; costs creeping up; reviewers trusting the AI more over time (Sitting 2, Q6)</td>
+</tr>
+<tr>
+<td><strong>Approval</strong></td>
+<td><strong>Gate G6</strong> at each review</td>
+</tr>
+<tr>
+<td><strong>Exit</strong></td>
+<td>Continue, modify (back to stage 5), suspend, or retire (stage 11)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>When the AI must be modified, suspended or rolled back</strong> <em>(decision P2, 17–0)</em>:</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A quality measure falls below its acceptance threshold set at G4</td>
+<td>Modify; suspend if it doesn't recover by the date set at the review</td>
+</tr>
+<tr>
+<td>A security event involving the AI component</td>
+<td>Suspend at once (any of SEC, OPS or AO may do so); board review within 5 working days</td>
+</tr>
+<tr>
+<td>Cost per successful task exceeds the ceiling set at G4</td>
+<td>Modify; FIN decides whether to suspend</td>
+</tr>
+<tr>
+<td>A model, prompt, tool or permission change fails re-evaluation</td>
+<td>Roll back to the last passing version</td>
+</tr>
+<tr>
+<td>Measured benefit absent at the checkpoint set at G4</td>
+<td>The stop rule: redesign or retire</td>
+</tr>
+<tr>
+<td>An outcome affecting a person (N2) is overturned on contest more often than the rate set at G4</td>
+<td>Suspend the autonomy step; return to A2 or lower</td>
+</tr>
+<tr>
+<td>Provider discontinues or materially changes a model</td>
+<td>Re-evaluate on the replacement; fall back if it fails</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="stage-11-retire-or-replace-tend">Stage 11 · Retire or replace (Tend)<a class="anchor" href="#stage-11-retire-or-replace-tend" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Objective</strong></td>
+<td>End the AI use case cleanly, leaving the application working and nothing behind</td>
+</tr>
+<tr>
+<td><strong>Entry criteria</strong></td>
+<td>A G6 decision to retire; or the application itself is being retired</td>
+</tr>
+<tr>
+<td><strong>Activities</strong></td>
+<td>Notify users and give them a date; switch off by flag; confirm the legacy path works; revoke credentials and tool permissions; delete or archive prompts, logs, indexes and evaluation data under retention rules; end contracts under their exit terms; record final cost and benefit; write the lessons learned</td>
+</tr>
+<tr>
+<td><strong>Responsible</strong></td>
+<td>AO (accountable); OPS; DG (data); SEC (credentials); FIN (contracts); PPL if roles change back</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>Retirement checklist (part of template 15)</td>
+</tr>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>G6 decision; register entry; contracts</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td><strong>Retirement Record</strong>: what was switched off, deleted, revoked and ended, and the final cost-benefit</td>
+</tr>
+<tr>
+<td><strong>Acceptance</strong></td>
+<td>No live credentials or data stores remain without an owner; the legacy path verified</td>
+</tr>
+<tr>
+<td><strong>Risks</strong></td>
+<td>Orphaned indexes and logs holding sensitive data; credentials left active; users unaware</td>
+</tr>
+<tr>
+<td><strong>Approval</strong></td>
+<td>AO + DG + SEC; board for High and Critical</td>
+</tr>
+<tr>
+<td><strong>Exit</strong></td>
+<td>Register entry closed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-decisions">5. Decisions<a class="anchor" href="#5-decisions" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Vote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Five mandatory risk gates before any candidate is scored</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Triggers for modifying, suspending or rolling back</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Eleven stages with the eleven fields above as the standard operating procedure</td>
+<td>16–1 (CTO approve with conditions: review stage weight after the first year; SAL deferred: "check the Lite path is truly light in practice", sent to the red team)</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Six gates with approvers by risk class</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>The Lite path and its six conditions, including D2 with the approved-tool terms</td>
+<td>16–1 (SEC approve with conditions; QA deferred pending a sample of Lite-path cases to audit, sent to the red team)</td>
+</tr>
+</tbody>
+</table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../board/reference-architecture/"><span class="k">&#8592; Previous</span>Sitting 5: the reference architecture</a><a class="next" href="../../board/engineering-standard/"><span class="k">Next &#8594;</span>Sitting 7: AI in engineering</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

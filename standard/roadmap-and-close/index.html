@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roadmap, improvement and the board&#x27;s recommendation · LIFT</title>
+<meta name="description" content="A first-year roadmap as planning horizons scaled to the organization, the continuous improvement process with versioning and event-triggered reviews, the board&#x27;s final recommendation with its dissent, and the conclusion.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/standard/roadmap-and-close/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Roadmap, improvement and the board&#x27;s recommendation · LIFT">
+<meta property="og:description" content="A first-year roadmap as planning horizons scaled to the organization, the continuous improvement process with versioning and event-triggered reviews, the board&#x27;s final recommendation with its dissent, and the conclusion.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/standard/roadmap-and-close/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/" aria-current="page">Standard</a></li>
+    <li><a class="link" href="../../board/">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Standard</p><ol><li><a href="../../standard/foundations/">Foundations</a></li><li><a href="../../standard/taxonomy/">Definitions and taxonomy</a></li><li><a href="../../standard/governance/">Governance</a></li><li><a href="../../standard/maturity-and-assessment/">Maturity, assessment and prioritization</a></li><li><a href="../../standard/architecture/">Reference architecture and integration patterns</a></li><li><a href="../../standard/lifecycle/">The adoption lifecycle</a></li><li><a href="../../standard/engineering-quality-security/">Engineering, quality and security</a></li><li><a href="../../standard/delivery-and-operations/">Delivery and operations</a></li><li><a href="../../standard/economics-and-organization/">Economics and organization</a></li><li><a href="../../standard/roadmap-and-close/" aria-current="page">Roadmap, improvement and the board&#x27;s recommendation</a></li><li><a href="../../standard/appendices/">Appendices</a></li></ol><p class="k">On this page</p><ol><li><a href="#28-implementation-roadmap">28. Implementation roadmap</a></li><li><a href="#29-continuous-improvement-process">29. Continuous improvement process</a></li><li><a href="#30-final-board-recommendations">30. Final board recommendations</a></li><li><a href="#31-conclusion">31. Conclusion</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../standard/">Standard</a> / §28–31</p>
+    <h1>Roadmap, improvement and the board&#x27;s recommendation</h1>
+    <p class="summary">A first-year roadmap as planning horizons scaled to the organization, the continuous improvement process with versioning and event-triggered reviews, the board&#x27;s final recommendation with its dissent, and the conclusion.</p>
+    <div class="md">
+<h2 id="28-implementation-roadmap">28. Implementation roadmap<a class="anchor" href="#28-implementation-roadmap" title="Permanent link">#</a></h2>
+<p>These are <strong>planning horizons, not delivery dates</strong>. Adapt them to size, complexity and risk.</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Horizon</th>
+<th>Focus</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>First 30 days</strong></td>
+<td>Establish governance; assess applications; collect baselines</td>
+<td>Board or Starter group seated with charter and quorum; amnesty opened; approved tools list and data rules published; register started; two or three candidate applications through discovery; baselines being collected</td>
+</tr>
+<tr>
+<td><strong>Days 31–60</strong></td>
+<td>Prioritize; establish the architecture; pick pilots</td>
+<td>Opportunities scored after the five risk gates; risk classes set; build-order steps 1–2 in place; one or two pilot candidates through G2 with cost ceilings</td>
+</tr>
+<tr>
+<td><strong>Days 61–90</strong></td>
+<td>Implement and evaluate the first pilots</td>
+<td>Proofs evaluated against pre-written criteria (G3); pilots running with comparison groups; off switch tested; first Lite-path cases flowing with the service target measured</td>
+</tr>
+<tr>
+<td><strong>Months 4–6</strong></td>
+<td>Roll out validated use cases</td>
+<td>First G4 and G5 decisions; staged rollouts; monitoring and G6 cadence live; the first FIN-signed benefit report (Level 2 where evidence exists); first quarterly Lite-path audit</td>
+</tr>
+<tr>
+<td><strong>Months 7–12</strong></td>
+<td>Expand, standardize, optimize</td>
+<td>Build-order steps 3–5 as use cases need them; technology layers for the stacks in use; cost of running LIFT reported; first annual review with AUD's data and the dissent list</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Organization</th>
+<th>Adjust</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small, or one business unit</td>
+<td>LIFT Starter; one application; mostly Lite path; horizons may stretch</td>
+</tr>
+<tr>
+<td>Mid-sized</td>
+<td>Full board monthly; two or three applications; one shared platform step at a time</td>
+</tr>
+<tr>
+<td>Large or regulated</td>
+<td>Full board plus sub-group; layer 3 first with counsel; independent red team for any Critical case; horizons apply per division</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Start with one application and one Low or Medium use case per unit,</strong> not a program of many.</p>
+<h2 id="29-continuous-improvement-process">29. Continuous improvement process<a class="anchor" href="#29-continuous-improvement-process" title="Permanent link">#</a></h2>
+<figure class="figure"><div class="canvas"><svg viewBox="0 0 900 520" role="img" aria-label="Continuous improvement loop: monitoring feeds a G6 review, which keeps the use case, modifies it through design and the pipeline, suspends it with the off switch, or retires it" xmlns="http://www.w3.org/2000/svg"><text x="20" y="34" font-size="24" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Every live use case earns its place again.</text><rect x="210" y="226" width="180" height="88" rx="44" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2.5"/><text x="300" y="266" font-size="22" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-serif)">G6 review</text><text x="300" y="292" font-size="16" font-weight="500" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-sans)">results vs case</text><rect x="40" y="80" width="200" height="70" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="140" y="110" font-size="20" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Monitor</text><text x="140" y="134" font-size="15" font-weight="500" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-sans)">samples · cost · incidents</text><path d="M150 152 L238 224" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M238 224 L226.3 221.2 L232.9 213.1 Z" style="fill:var(--ink-2)"/><rect x="520" y="50" width="360" height="74" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="540" y="82" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">keep</text><text x="540" y="108" font-size="16" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">back to monitoring</text><path d="M392 270 L516 86" style="stroke:var(--ink-2)" stroke-width="2.2" fill="none"/><path d="M516 86 L514.3 97.9 L505.6 92.0 Z" style="fill:var(--ink-2)"/><rect x="520" y="160" width="360" height="74" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="540" y="192" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">modify</text><text x="540" y="218" font-size="16" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">stage 5 → pipeline → release</text><path d="M392 270 L516 196" style="stroke:var(--ink-2)" stroke-width="2.2" fill="none"/><path d="M516 196 L509.4 206.0 L504.0 197.1 Z" style="fill:var(--ink-2)"/><rect x="520" y="270" width="360" height="74" rx="10" style="fill:var(--red-soft);stroke:var(--red)" stroke-width="2"/><text x="540" y="302" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">suspend</text><text x="540" y="328" font-size="16" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">off switch → fix → re-enable decision</text><path d="M392 270 L516 306" style="stroke:var(--ink-2)" stroke-width="2.2" fill="none"/><path d="M516 306 L504.2 308.0 L507.1 298.0 Z" style="fill:var(--ink-2)"/><rect x="520" y="380" width="360" height="74" rx="10" style="fill:var(--gray-soft);stroke:var(--gray)" stroke-width="2"/><text x="540" y="412" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">retire</text><text x="540" y="438" font-size="16" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">stage 11: delete data, revoke access</text><path d="M392 270 L516 416" style="stroke:var(--ink-2)" stroke-width="2.2" fill="none"/><path d="M516 416 L505.0 411.1 L513.0 404.4 Z" style="fill:var(--ink-2)"/><path d="M520 70 C 440 30, 300 40, 242 92" fill="none" style="stroke:var(--acc)" stroke-width="2.4" stroke-dasharray="7 6"/><path d="M252 86 L242 93" style="stroke:var(--acc)" stroke-width="2.4" fill="none"/><path d="M242 93 L247.9 82.5 L253.8 91.1 Z" style="fill:var(--acc)"/><text x="40" y="498" font-size="18" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">Improvement sometimes means less AI: a rule can take over part of the work.</text></svg></div><figcaption>The G6 review keeps, modifies, suspends or retires each live use case.</figcaption></figure>
+<ul>
+<li><strong>Use cases</strong> are reviewed at G6 at the cadence for their class: keep, modify (back to stage 5 and through the pipeline), suspend (off switch, fix, logged re-enable) or retire (stage 11). Reviews consider replacing part of the AI with something simpler.</li>
+<li><strong>The standard</strong> is reviewed quarterly in its first year, then every six months. <span class="label l-mandatory">Mandatory</span></li>
+<li><strong>Event-triggered review</strong> within a set period when a cited source is revised (for example, NIST's draft successor to the AI RMF, out for comment until February 2027), an applicable law changes, or a new class of incident appears. <span class="label l-mandatory">Mandatory</span> <em>(RT10.)</em></li>
+<li><strong>Versioning.</strong> Major versions change mandatory rules; minor versions clarify. Each version lists what changed and why, so audit can judge practice against the version in force. <span class="label l-mandatory">Mandatory</span></li>
+<li><strong>The first annual review</strong> takes up every recorded dissent with the evidence collected (§30.3).</li>
+</ul>
+<h2 id="30-final-board-recommendations">30. Final board recommendations<a class="anchor" href="#30-final-board-recommendations" title="Permanent link">#</a></h2>
+<h3 id="301-decision">30.1 Decision<a class="anchor" href="#301-decision" title="Permanent link">#</a></h3>
+<p>The simulated board adopted LIFT 1.0 on 15 December 2026: <strong>16 approve</strong> (5 approve, 11 approve with conditions), <strong>1 defers pending evidence</strong> (SAL), <strong>0 reject</strong>. The members' conditions are part of the decision. Each member's position, reasons and conditions are in <a href="../../board/final-decision/">Sitting 14</a>.</p>
+<h3 id="302-areas-of-agreement">30.2 Areas of agreement<a class="anchor" href="#302-areas-of-agreement" title="Permanent link">#</a></h3>
+<ol>
+<li>No benefit is claimed without a baseline.</li>
+<li>Weight scales with risk; mandatory checks never disappear.</li>
+<li>AI never merges, approves, deploys or makes R3 changes alone.</li>
+<li>The legacy path survives switching AI off.</li>
+<li>Released capacity is never savings.</li>
+<li>Dissent stays in the record until evidence settles it.</li>
+</ol>
+<h3 id="303-unresolved-disagreements">30.3 Unresolved disagreements<a class="anchor" href="#303-unresolved-disagreements" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Disagreement</th>
+<th>Revisited</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Speed of the sanctioned route (SAL)</td>
+<td>After two quarters of service data</td>
+</tr>
+<tr>
+<td>Two-thirds for High (SAL)</td>
+<td>First annual review</td>
+</tr>
+<tr>
+<td>Waivers on Critical (SEC)</td>
+<td>First annual review</td>
+</tr>
+<tr>
+<td>Source code on the Lite path (SEC)</td>
+<td>First annual review</td>
+</tr>
+<tr>
+<td>Level 5 and a Level 3 date (CH, QA)</td>
+<td>First annual review</td>
+</tr>
+<tr>
+<td>Number of templates (DEV)</td>
+<td>First annual review, with AUD's data</td>
+</tr>
+<tr>
+<td>Do-not-proceed list (SAL)</td>
+<td>AUD's annual report</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="304-outstanding-risks-and-required-improvements">30.4 Outstanding risks and required improvements<a class="anchor" href="#304-outstanding-risks-and-required-improvements" title="Permanent link">#</a></h3>
+<p><strong>Risks:</strong> prompt injection only partly solvable; platform capacity; stale evaluation sets; law changing faster than layer 3; unsanctioned use if the sanctioned route is slow; workforce effects hidden in capacity language; a board approving its own standard.</p>
+<p><strong>Improvements for the next version:</strong> multi-agent coordination; technology layers with owners; first-year data on gate time, Lite-path service, template use and governance cost; an independent review of 1.0; an update when NIST's AI RMF successor is final.</p>
+<h2 id="31-conclusion">31. Conclusion<a class="anchor" href="#31-conclusion" title="Permanent link">#</a></h2>
+<p>LIFT asks an organization to do fewer things than its ambition suggests and to prove each one. Look at the application before changing it. Identify the uses worth the risk and the cost. Fit each one with controls that match what could go wrong. Tend it with the same evidence that justified it, and retire it when the evidence stops.</p>
+<p>The standard is meant to be argued with. Its board disagreed in public, kept the disagreements, and named the evidence that would settle them. An organization adopting LIFT should do the same: start with one application, measure honestly, and change the standard where its own evidence says it's wrong.</p>
+    </div>
+    <div class="downloads"><b>The whole standard in one file</b><a href="../../LIFT-standard-1.0.md" download>Markdown, LIFT 1.0</a></div><nav class="pager" aria-label="Previous and next"><a class="prev" href="../../standard/economics-and-organization/"><span class="k">&#8592; Previous</span>Economics and organization</a><a class="next" href="../../standard/appendices/"><span class="k">Next &#8594;</span>Appendices</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

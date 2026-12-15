@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reference architecture and integration patterns · LIFT</title>
+<meta name="description" content="Six layers and three planes, the minimum set for small use cases, a six-step build order that never changes the legacy application, a map of functions to tools most organizations already have, and three ways to plug AI in, with pattern 1 as the default.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/standard/architecture/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Reference architecture and integration patterns · LIFT">
+<meta property="og:description" content="Six layers and three planes, the minimum set for small use cases, a six-step build order that never changes the legacy application, a map of functions to tools most organizations already have, and three ways to plug AI in, with pattern 1 as the default.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/standard/architecture/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/" aria-current="page">Standard</a></li>
+    <li><a class="link" href="../../board/">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Standard</p><ol><li><a href="../../standard/foundations/">Foundations</a></li><li><a href="../../standard/taxonomy/">Definitions and taxonomy</a></li><li><a href="../../standard/governance/">Governance</a></li><li><a href="../../standard/maturity-and-assessment/">Maturity, assessment and prioritization</a></li><li><a href="../../standard/architecture/" aria-current="page">Reference architecture and integration patterns</a></li><li><a href="../../standard/lifecycle/">The adoption lifecycle</a></li><li><a href="../../standard/engineering-quality-security/">Engineering, quality and security</a></li><li><a href="../../standard/delivery-and-operations/">Delivery and operations</a></li><li><a href="../../standard/economics-and-organization/">Economics and organization</a></li><li><a href="../../standard/roadmap-and-close/">Roadmap, improvement and the board&#x27;s recommendation</a></li><li><a href="../../standard/appendices/">Appendices</a></li></ol><p class="k">On this page</p><ol><li><a href="#15-reference-architecture">15. Reference architecture</a></li><li><a href="#16-architecture-integration-patterns">16. Architecture integration patterns</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../standard/">Standard</a> / §15–16</p>
+    <h1>Reference architecture and integration patterns</h1>
+    <p class="summary">Six layers and three planes, the minimum set for small use cases, a six-step build order that never changes the legacy application, a map of functions to tools most organizations already have, and three ways to plug AI in, with pattern 1 as the default.</p>
+    <div class="md">
+<h2 id="15-reference-architecture">15. Reference architecture<a class="anchor" href="#15-reference-architecture" title="Permanent link">#</a></h2>
+<figure class="figure"><div class="canvas"><svg viewBox="0 0 900 690" role="img" aria-label="The LIFT reference architecture: six layers from people down to existing applications, and three planes, security and governance, lifecycle and evaluation, observability and economics, across all of them" xmlns="http://www.w3.org/2000/svg"><text x="120" y="34" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">Six layers carry a request</text><text x="668" y="34" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--acc);font-family:var(--f-sans)">Three planes</text><rect x="20" y="56" width="84" height="520" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text transform="translate(70 380) rotate(-90)" font-size="22" font-weight="650" style="fill:var(--ink);font-family:var(--f-sans)">People</text><rect x="120" y="56" width="528" height="76" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="138" y="90" font-size="23" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">6 · Human oversight</text><text x="138" y="117" font-size="18" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">review · approve · override · contest</text><rect x="120" y="144" width="528" height="76" rx="10" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="138" y="178" font-size="23" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">5 · AI control plane</text><text x="138" y="205" font-size="18" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">identity · policy per call · kill switch</text><rect x="120" y="232" width="528" height="76" rx="10" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="138" y="266" font-size="23" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">4 · AI capabilities</text><text x="138" y="293" font-size="18" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">models · retrieval · agents · tools</text><rect x="120" y="320" width="528" height="76" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="138" y="354" font-size="23" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">3 · Data and knowledge</text><text x="138" y="381" font-size="18" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">indexes inherit source permissions</text><rect x="120" y="408" width="528" height="76" rx="10" style="fill:var(--gray-soft);stroke:var(--gray)" stroke-width="2"/><text x="138" y="442" font-size="23" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">2 · Integration</text><text x="138" y="469" font-size="18" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">APIs · events · replicas · batch</text><rect x="120" y="496" width="528" height="76" rx="10" style="fill:var(--gray-soft);stroke:var(--gray)" stroke-width="2"/><text x="138" y="530" font-size="23" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">1 · Existing applications</text><text x="138" y="557" font-size="18" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">systems of record, unchanged</text><path d="M104 94 L118 94" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M118 94 L107.2 99.2 L107.2 88.8 Z" style="fill:var(--ink-2)"/><path d="M62 576 L62 630 L384 630 L384 588" fill="none" style="stroke:var(--ink-2)" stroke-width="2.5" stroke-dasharray="7 6"/><path d="M384 596 L384 586" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M384 586 L389.2 596.8 L378.8 596.8 Z" style="fill:var(--ink-2)"/><text x="20" y="670" font-size="19" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">Switch the AI off: people still reach layer 1 the way they always did.</text><rect x="668" y="56" width="64" height="520" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text transform="translate(708 556) rotate(-90)" font-size="21" font-weight="650" style="fill:var(--ink);font-family:var(--f-serif)">A · Security and governance</text><rect x="742" y="56" width="64" height="520" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text transform="translate(782 556) rotate(-90)" font-size="21" font-weight="650" style="fill:var(--ink);font-family:var(--f-serif)">B · Lifecycle and evaluation</text><rect x="816" y="56" width="64" height="520" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text transform="translate(856 556) rotate(-90)" font-size="21" font-weight="650" style="fill:var(--ink);font-family:var(--f-serif)">C · Observability and economics</text></svg></div><figcaption>The improved reference architecture: six layers and three planes. Amber marks the new AI parts; gray marks what already exists.</figcaption></figure>
+<h3 id="151-six-layers">15.1 Six layers<a class="anchor" href="#151-six-layers" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Purpose</th>
+<th>Requirements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 · Existing applications</strong></td>
+<td>Systems of record, unchanged by default</td>
+<td>Unchanged unless pattern 3 applies</td>
+</tr>
+<tr>
+<td><strong>2 · Integration and connectivity</strong></td>
+<td>The only way AI reaches layer 1</td>
+<td>Existing APIs first <span class="label l-mandatory">Mandatory</span>; writes only through validated paths <span class="label l-mandatory">Mandatory</span>; open tool protocols for agents <span class="label l-conditional">Conditional</span> on A3+</td>
+</tr>
+<tr>
+<td><strong>3 · Data and knowledge</strong></td>
+<td>What the AI may know</td>
+<td>Every index inherits source permissions <span class="label l-mandatory">Mandatory</span>; lineage recorded <span class="label l-mandatory">Mandatory</span>; content reviewed before indexing <span class="label l-mandatory">Mandatory</span></td>
+</tr>
+<tr>
+<td><strong>4 · AI capabilities</strong></td>
+<td>Answers, drafts, scores or actions</td>
+<td>Models from the approved catalog with pinned versions <span class="label l-mandatory">Mandatory</span>; orchestration <span class="label l-conditional">Conditional</span> on A3+ or multi-step use</td>
+</tr>
+<tr>
+<td><strong>5 · AI control plane</strong></td>
+<td>The single enforcement point</td>
+<td>Identity, per-call policy, routing, limits, budgets, off switch per use case, audit events <span class="label l-mandatory">Mandatory</span> for Medium and above</td>
+</tr>
+<tr>
+<td><strong>6 · Human oversight</strong></td>
+<td>Where people check, approve, override and contest</td>
+<td><span class="label l-mandatory">Mandatory</span> for A2+ and N2; feedback <span class="label l-recommended">Recommended</span> for A0–A1</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="152-three-planes">15.2 Three planes<a class="anchor" href="#152-three-planes" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>A · Security and governance:</strong> identity, secrets, encryption, data classification, policies, the register, risk classes, a single-owner audit trail, retention. <span class="label l-mandatory">Mandatory</span></li>
+<li><strong>B · Lifecycle and evaluation:</strong> source control for code, prompts, tool definitions, model configurations, permission manifests and evaluation sets; CI/CD with evaluation gates; feature flags; release records. <span class="label l-mandatory">Mandatory</span> from the first production use case.</li>
+<li><strong>C · Observability and economics:</strong> usage, latency, errors, quality signals, security events, cost per call, per successful task and per use case, business outcomes. <span class="label l-mandatory">Mandatory</span> for production use.</li>
+</ul>
+<h3 id="153-gateway-and-logging-rules">15.3 Gateway and logging rules<a class="anchor" href="#153-gateway-and-logging-rules" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>A model gateway or equivalent abstraction</strong> is: <span class="label l-mandatory">Mandatory</span> when more than one model provider is in production use, when D3/D4 data reaches a model, or when any use case acts at A3 or above; <span class="label l-recommended">Recommended</span> otherwise once a second production use case exists; <span class="label l-optional">Optional</span> for a single Low-risk use case on an approved tool whose enterprise controls give identity, logging, data rules and an off switch. A platform's own trust layer counts where it meets the same functions, checked feature by feature.</li>
+<li><strong>Logging.</strong> By default, log metadata, references and hashes. Full prompt and output text is logged only for evaluation datasets with DG approval, for incidents under investigation, or where law or contract requires it. Retention follows the source data's class; personal data in logs is minimized or masked; logs stay retrievable for legal hold within their retention. <span class="label l-mandatory">Mandatory</span></li>
+</ul>
+<h3 id="154-minimum-viable-set-and-build-order">15.4 Minimum viable set and build order<a class="anchor" href="#154-minimum-viable-set-and-build-order" title="Permanent link">#</a></h3>
+<p>For a Low-risk use case on an approved tool, six things suffice: organizational sign-in; data rules allowing the classes touched; usage and cost visible; switch-off per team without side effects; a register entry; no writes to a system of record. <span class="label l-mandatory">Mandatory</span> on the Lite path.</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Build</th>
+<th>Unlocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Register, approved tools list, data rules, identity on approved tools</td>
+<td>Level 1; Lite-path use cases</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Source control for prompts and evaluation sets; a basic evaluation harness; usage and cost dashboards</td>
+<td>The first measured use case (Level 2)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Control plane functions; off switch per use case; audit events</td>
+<td>P and O use cases at A0–A2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Retrieval with inherited permissions; lineage</td>
+<td>Knowledge use cases on internal data</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Permission manifests, short-lived credentials, second-key approvals, R2 runbooks</td>
+<td>A3 use cases; operations at R2</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Shared evaluation suites, automatic re-evaluation, portfolio economics</td>
+<td>Level 3 and beyond</td>
+</tr>
+</tbody>
+</table></div>
+<p>No step changes layer 1.</p>
+<h3 id="155-functions-not-products">15.5 Functions, not products<a class="anchor" href="#155-functions-not-products" title="Permanent link">#</a></h3>
+<p>LIFT never requires a product. Each function can usually be met with what an organization already runs; new tools are needed only when a function can't be met. <em>(RT8.)</em></p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Usually met by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity and on-behalf-of access</td>
+<td>The existing identity provider</td>
+</tr>
+<tr>
+<td>Per-call policy, limits, rate limits</td>
+<td>API gateway rules, or a platform's trust layer</td>
+</tr>
+<tr>
+<td>Budgets and cost tags</td>
+<td>Gateway metering plus the cloud or provider billing export</td>
+</tr>
+<tr>
+<td>Audit events</td>
+<td>The existing log pipeline and SIEM</td>
+</tr>
+<tr>
+<td>Off switch</td>
+<td>Feature flags, or a gateway route that can be disabled</td>
+</tr>
+<tr>
+<td>Evaluation harness</td>
+<td>Jobs in the existing CI, with test sets in source control</td>
+</tr>
+<tr>
+<td>Register</td>
+<td>An existing CMDB or service catalog; a spreadsheet at Level 1</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Why: <a href="../../board/reference-architecture/">Sitting 5</a>.</em></p>
+<h2 id="16-architecture-integration-patterns">16. Architecture integration patterns<a class="anchor" href="#16-architecture-integration-patterns" title="Permanent link">#</a></h2>
+<figure class="figure"><div class="canvas"><svg viewBox="0 0 900 470" role="img" aria-label="Three integration patterns: a read-only sidecar that helps a person, AI in the workflow writing back through validated APIs, and incremental modernization that replaces the legacy core one part at a time" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="284" height="450" rx="14" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="28" y="46" font-size="18" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">Pattern 1</text><text x="28" y="78" font-size="26" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Sidecar</text><text x="28" y="106" font-size="18" font-weight="600" text-anchor="start" style="fill:var(--acc);font-family:var(--f-sans)">the default</text><rect x="304" y="10" width="284" height="450" rx="14" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="322" y="46" font-size="18" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">Pattern 2</text><text x="322" y="78" font-size="26" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">APIs and events</text><text x="322" y="106" font-size="18" font-weight="600" text-anchor="start" style="fill:var(--acc);font-family:var(--f-sans)">after a measured result</text><rect x="598" y="10" width="284" height="450" rx="14" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="616" y="46" font-size="18" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">Pattern 3</text><text x="616" y="78" font-size="26" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Modernization</text><text x="616" y="106" font-size="18" font-weight="600" text-anchor="start" style="fill:var(--acc);font-family:var(--f-sans)">when legacy is the bottleneck</text><rect x="26" y="150" width="140" height="64" rx="10" style="fill:var(--gray-soft);stroke:var(--gray)" stroke-width="2"/><text x="96" y="189" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Legacy app</text><rect x="150" y="270" width="130" height="64" rx="10" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="215" y="309" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">AI beside it</text><path d="M150 214 L200 268" style="stroke:var(--ink-2)" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/><path d="M200 268 L188.8 263.6 L196.5 256.5 Z" style="fill:var(--ink-2)"/><text x="186" y="240" font-size="18" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">reads</text><rect x="26" y="380" width="140" height="60" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="96" y="416" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">A person</text><path d="M190 336 L150 378" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M150 378 L153.7 366.6 L161.2 373.8 Z" style="fill:var(--ink-2)"/><path d="M70 378 L70 218" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M70 218 L75.2 228.8 L64.8 228.8 Z" style="fill:var(--ink-2)"/><text x="80" y="262" font-size="18" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">acts in</text><text x="80" y="284" font-size="18" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">the app</text><rect x="320" y="150" width="140" height="64" rx="10" style="fill:var(--gray-soft);stroke:var(--gray)" stroke-width="2"/><text x="390" y="189" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Legacy app</text><rect x="420" y="330" width="150" height="64" rx="10" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="495" y="369" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">AI in the flow</text><path d="M440 214 L500 328" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M500 328 L490.3 320.9 L499.6 316.0 Z" style="fill:var(--ink-2)"/><text x="484" y="252" font-size="18" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">events</text><path d="M450 330 L368 218" style="stroke:var(--acc)" stroke-width="2.5" fill="none"/><path d="M368 218 L378.6 223.6 L370.2 229.8 Z" style="fill:var(--acc)"/><text x="310" y="300" font-size="18" font-weight="600" text-anchor="start" style="fill:var(--acc);font-family:var(--f-sans)">validated</text><text x="310" y="322" font-size="18" font-weight="600" text-anchor="start" style="fill:var(--acc);font-family:var(--f-sans)">API, behind</text><text x="310" y="344" font-size="18" font-weight="600" text-anchor="start" style="fill:var(--acc);font-family:var(--f-sans)">a flag</text><rect x="614" y="150" width="266" height="64" rx="10" style="fill:var(--gray-soft);stroke:var(--gray)" stroke-width="2"/><text x="747" y="189" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Legacy core, shrinking</text><rect x="620" y="290" width="120" height="64" rx="10" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="680" y="329" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">New part</text><path d="M680 288 L680 218" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M680 218 L685.2 228.8 L674.8 228.8 Z" style="fill:var(--ink-2)"/><rect x="756" y="290" width="120" height="64" rx="10" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="816" y="329" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">New part</text><path d="M816 288 L816 218" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M816 218 L821.2 228.8 L810.8 228.8 Z" style="fill:var(--ink-2)"/><text x="747" y="400" font-size="18" font-weight="500" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-sans)">one capability at a time;</text><text x="747" y="424" font-size="18" font-weight="500" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-sans)">old path kept until proven</text></svg></div><figcaption>Three ways to plug AI into an existing application. Pattern 1 is the default.</figcaption></figure>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th></th>
+<th>Pattern 1 · Sidecar</th>
+<th>Pattern 2 · APIs and events</th>
+<th>Pattern 3 · Deeper modernization</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>What</strong></td>
+<td>AI beside the application reads and helps a person, who acts in the normal screens</td>
+<td>AI takes part in the workflow and writes back through validated APIs behind flags</td>
+<td>Parts are rebuilt incrementally with AI designed in</td>
+</tr>
+<tr>
+<td><strong>Advantages</strong></td>
+<td>No legacy change; fastest; easy to switch off</td>
+<td>Real automation; business rules still validate writes</td>
+<td>Removes limits that truly block value</td>
+</tr>
+<tr>
+<td><strong>Disadvantages</strong></td>
+<td>Value capped at helping people</td>
+<td>Needs usable APIs or events; errors reach the system of record, validated</td>
+<td>Highest cost and risk; dual running</td>
+</tr>
+<tr>
+<td><strong>Security</strong></td>
+<td>Read-only, scoped; injection can mislead only the person</td>
+<td>Scoped short-lived service identities; per-call tool checks; second key for high impact; idempotency</td>
+<td>New surface during dual running; migration exposure</td>
+</tr>
+<tr>
+<td><strong>Migration</strong></td>
+<td>Start here</td>
+<td>Read-only first, then one write path at a time behind a flag with a shadow period</td>
+<td>Characterization tests first, one capability at a time, old path kept until proven</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Choosing a pattern:</strong> <span class="label l-mandatory">Mandatory</span>
+1. Default to <strong>pattern 1</strong>.
+2. <strong>Pattern 2</strong> needs a measured result from pattern 1 or a strong baseline case, a validated write path, and its class's controls in place. A team may start at pattern 2 when a pattern-1 phase adds nothing, for example when events already exist and the action is A1.
+3. <strong>Pattern 3</strong> needs an assessment showing the legacy constraint is the bottleneck, a like-for-like comparison with keep-and-maintain, and board approval at stage 5 as a High-risk item.</p>
+<p><em>Dissent: SAL holds that pattern 1 first delays seller-facing automation.</em></p>
+    </div>
+    <div class="downloads"><b>The whole standard in one file</b><a href="../../LIFT-standard-1.0.md" download>Markdown, LIFT 1.0</a></div><nav class="pager" aria-label="Previous and next"><a class="prev" href="../../standard/maturity-and-assessment/"><span class="k">&#8592; Previous</span>Maturity, assessment and prioritization</a><a class="next" href="../../standard/lifecycle/"><span class="k">Next &#8594;</span>The adoption lifecycle</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/lift-standard/toolkit/01-application-discovery.schema.json",
+  "title": "Template 1: Application discovery questionnaire",
+  "description": "Everything a team must know about an application before anyone proposes AI for it: what it does, who depends on it, how it's built and changed, and who still understands it.",
+  "type": "object",
+  "properties": {
+    "app_name": {
+      "title": "Application name",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "business_purpose": {
+      "title": "Business purpose",
+      "type": "string",
+      "description": "What the business would lose if it stopped for a day, in two or three sentences (Mandatory)"
+    },
+    "business_owner": {
+      "title": "Business process owner",
+      "type": "string",
+      "description": "A named role, not a team (Mandatory)"
+    },
+    "app_owner": {
+      "title": "Application owner",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "users": {
+      "title": "Users and volumes",
+      "type": "string",
+      "description": "Who uses it, how many, and peak periods (Mandatory)"
+    },
+    "technology": {
+      "title": "Technology stack",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Languages, platforms, databases, hosting (cloud or on-premises) (Mandatory)"
+    },
+    "age": {
+      "title": "Year first in production",
+      "type": "number",
+      "description": "(Optional)"
+    },
+    "interfaces": {
+      "title": "Inbound and outbound interfaces",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Every system that sends to or reads from it, including files and batch jobs (Mandatory)"
+    },
+    "batch_schedule": {
+      "title": "Batch and scheduled processing",
+      "type": "string",
+      "description": "Mandatory if any batch runs; include timing windows (Conditional)"
+    },
+    "data_classes": {
+      "title": "Data classes held",
+      "type": "string",
+      "enum": [
+        "D0",
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "description": "The highest class, per the LIFT taxonomy (Mandatory)"
+    },
+    "system_of_record": {
+      "title": "Is it a system of record?",
+      "type": "boolean",
+      "description": "Whether other systems treat its data as the truth (Mandatory)"
+    },
+    "change_process": {
+      "title": "How changes are made today",
+      "type": "string",
+      "description": "Source control, pipeline, test environments, release frequency (Mandatory)"
+    },
+    "documentation": {
+      "title": "State of documentation",
+      "type": "string",
+      "enum": [
+        "current",
+        "partial",
+        "outdated",
+        "none"
+      ],
+      "description": "(Mandatory)"
+    },
+    "knowledge_holders": {
+      "title": "Knowledge holders",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Named roles who understand the business rules, and whether they're near retirement or leaving (Mandatory)"
+    },
+    "known_pain": {
+      "title": "Known problems",
+      "type": "string",
+      "description": "Incidents, backlog, slow changes, costs; facts, not opinions (Mandatory)"
+    },
+    "regulatory": {
+      "title": "Regulatory scope",
+      "type": "string",
+      "description": "Mandatory if any law or regulator applies to the application or its data (Conditional)"
+    },
+    "salesforce": {
+      "title": "Salesforce involvement",
+      "type": "boolean",
+      "description": "Triggers the SF and SFTA roles (Mandatory)"
+    }
+  },
+  "required": [
+    "app_name",
+    "business_purpose",
+    "business_owner",
+    "app_owner",
+    "users",
+    "technology",
+    "interfaces",
+    "data_classes",
+    "system_of_record",
+    "change_process",
+    "documentation",
+    "knowledge_holders",
+    "known_pain",
+    "salesforce"
+  ],
+  "additionalProperties": false
+}

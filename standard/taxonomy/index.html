@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Definitions and taxonomy · LIFT</title>
+<meta name="description" content="The words LIFT uses and the four questions that describe any AI use case: where the AI sits, how much it may do, what data it touches and whether it affects a person, plus the three floors no score can argue past.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/standard/taxonomy/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Definitions and taxonomy · LIFT">
+<meta property="og:description" content="The words LIFT uses and the four questions that describe any AI use case: where the AI sits, how much it may do, what data it touches and whether it affects a person, plus the three floors no score can argue past.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/standard/taxonomy/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/" aria-current="page">Standard</a></li>
+    <li><a class="link" href="../../board/">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Standard</p><ol><li><a href="../../standard/foundations/">Foundations</a></li><li><a href="../../standard/taxonomy/" aria-current="page">Definitions and taxonomy</a></li><li><a href="../../standard/governance/">Governance</a></li><li><a href="../../standard/maturity-and-assessment/">Maturity, assessment and prioritization</a></li><li><a href="../../standard/architecture/">Reference architecture and integration patterns</a></li><li><a href="../../standard/lifecycle/">The adoption lifecycle</a></li><li><a href="../../standard/engineering-quality-security/">Engineering, quality and security</a></li><li><a href="../../standard/delivery-and-operations/">Delivery and operations</a></li><li><a href="../../standard/economics-and-organization/">Economics and organization</a></li><li><a href="../../standard/roadmap-and-close/">Roadmap, improvement and the board&#x27;s recommendation</a></li><li><a href="../../standard/appendices/">Appendices</a></li></ol><p class="k">On this page</p><ol><li><a href="#6-definitions-and-ai-adoption-taxonomy">6. Definitions and AI adoption taxonomy</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../standard/">Standard</a> / §6</p>
+    <h1>Definitions and taxonomy</h1>
+    <p class="summary">The words LIFT uses and the four questions that describe any AI use case: where the AI sits, how much it may do, what data it touches and whether it affects a person, plus the three floors no score can argue past.</p>
+    <div class="md">
+<h2 id="6-definitions-and-ai-adoption-taxonomy">6. Definitions and AI adoption taxonomy<a class="anchor" href="#6-definitions-and-ai-adoption-taxonomy" title="Permanent link">#</a></h2>
+<h3 id="61-requirement-labels">6.1 Requirement labels<a class="anchor" href="#61-requirement-labels" title="Permanent link">#</a></h3>
+<ul>
+<li><span class="label l-mandatory">Mandatory</span> must be met. A gap needs a waiver (§27.3).</li>
+<li><span class="label l-recommended">Recommended</span> should be met; a reason is recorded if it isn't.</li>
+<li><span class="label l-optional">Optional</span> may be used.</li>
+<li><span class="label l-conditional">Conditional</span> is mandatory when its stated condition holds.</li>
+</ul>
+<h3 id="62-definitions">6.2 Definitions<a class="anchor" href="#62-definitions" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning in LIFT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AI adoption</strong></td>
+<td>Deliberate use of AI in an existing application or its lifecycle, with a named owner, a measured baseline, a risk class, a cost ceiling and an off switch that leaves the application working. Use without these is <em>unmanaged use</em>.</td>
+</tr>
+<tr>
+<td><strong>Use case</strong></td>
+<td>One AI capability applied to one purpose in one or more applications, entered in the register.</td>
+</tr>
+<tr>
+<td><strong>Register</strong></td>
+<td>The organization's list of AI use cases with owner, stage, risk class, versions and off switch.</td>
+</tr>
+<tr>
+<td><strong>Use-case owner (UCO)</strong></td>
+<td>The business role accountable for a use case's outcomes, usually the business process owner.</td>
+</tr>
+<tr>
+<td><strong>Application owner (AO)</strong></td>
+<td>The role accountable for the application the AI is added to.</td>
+</tr>
+<tr>
+<td><strong>Legacy path</strong></td>
+<td>The way the application works without the AI.</td>
+</tr>
+<tr>
+<td><strong>Off switch</strong></td>
+<td>A control with three positions, off, degrade (suggest only) and on, operable without a deployment (§20.5).</td>
+</tr>
+<tr>
+<td><strong>Control plane</strong></td>
+<td>The functions that sit between anything that asks and any AI capability or tool: identity, per-call policy, routing, limits, budgets, the off switch and audit events (§15).</td>
+</tr>
+<tr>
+<td><strong>Held-out test set</strong></td>
+<td>A labeled set the builders never tuned on, used to decide gates.</td>
+</tr>
+<tr>
+<td><strong>Gate</strong></td>
+<td>A decision point between lifecycle stages, G1–G6 (§17).</td>
+</tr>
+<tr>
+<td><strong>Lite path</strong></td>
+<td>A lighter route through the lifecycle for use cases that meet six conditions (§17.3).</td>
+</tr>
+<tr>
+<td><strong>Cash benefit / converted capacity / released capacity</strong></td>
+<td>The three kinds of benefit (§24.1).</td>
+</tr>
+<tr>
+<td><strong>Waiver</strong></td>
+<td>A recorded, time-limited exception to a mandatory rule (§27.3).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="63-where-the-ai-sits">6.3 Where the AI sits<a class="anchor" href="#63-where-the-ai-sits" title="Permanent link">#</a></h3>
+<p><strong>E</strong> engineering, <strong>P</strong> product, <strong>O</strong> operations. One governance model covers all three, with an implementation standard for each (§18–23).</p>
+<h3 id="64-how-much-it-may-do-autonomy">6.4 How much it may do: autonomy<a class="anchor" href="#64-how-much-it-may-do-autonomy" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>The AI…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A0</strong></td>
+<td>Inform</td>
+<td>answers questions; produces nothing used directly</td>
+</tr>
+<tr>
+<td><strong>A1</strong></td>
+<td>Suggest</td>
+<td>proposes; a person decides and does the work</td>
+</tr>
+<tr>
+<td><strong>A2</strong></td>
+<td>Draft</td>
+<td>produces an artifact a person reviews and approves before it takes effect</td>
+</tr>
+<tr>
+<td><strong>A3</strong></td>
+<td>Act, bounded</td>
+<td>acts without per-action approval, inside written limits, where every action can be undone</td>
+</tr>
+<tr>
+<td><strong>A4</strong></td>
+<td>Act, reviewed after</td>
+<td>acts without per-action approval where some actions can't easily be undone; a person reviews afterward</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>LIFT doesn't permit AI to act without written limits.</strong> There is no level above A4. <span class="label l-mandatory">Mandatory</span> A step up in autonomy is approved at a gate on evidence from the use case's own record.</p>
+<h3 id="65-what-data-it-touches">6.5 What data it touches<a class="anchor" href="#65-what-data-it-touches" title="Permanent link">#</a></h3>
+<p><strong>D0</strong> public · <strong>D1</strong> internal · <strong>D2</strong> confidential, including source code and security configuration · <strong>D3</strong> personal or regulated · <strong>D4</strong> special-category or highly sensitive (health, biometrics, financial credentials, data about children).</p>
+<h3 id="66-whether-it-affects-a-person">6.6 Whether it affects a person<a class="anchor" href="#66-whether-it-affects-a-person" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>N0:</strong> affects no individual directly.</li>
+<li><strong>N1:</strong> prioritizes or informs work about a person; a person makes every decision.</li>
+<li><strong>N2:</strong> contributes to an outcome for a person, even if a person signs it off. N2 requires a named human decision-maker and a route to contest. <span class="label l-mandatory">Mandatory</span></li>
+</ul>
+<h3 id="67-floors">6.7 Floors<a class="anchor" href="#67-floors" title="Permanent link">#</a></h3>
+<p>These set a minimum risk class whatever the scoring says (§20.2). <span class="label l-mandatory">Mandatory</span>
+1. A3 or A4 with D3 or D4 → at least <strong>High</strong>.
+2. N2 → at least <strong>High</strong>.
+3. A4 in production on a system of record → <strong>Critical</strong>, unless every action is reversible within the normal correction window.</p>
+<p><em>Why: <a href="../../board/what-adoption-means/">Sitting 4</a>.</em></p>
+    </div>
+    <div class="downloads"><b>The whole standard in one file</b><a href="../../LIFT-standard-1.0.md" download>Markdown, LIFT 1.0</a></div><nav class="pager" aria-label="Previous and next"><a class="prev" href="../../standard/foundations/"><span class="k">&#8592; Previous</span>Foundations</a><a class="next" href="../../standard/governance/"><span class="k">Next &#8594;</span>Governance</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

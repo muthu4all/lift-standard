@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Appendices · LIFT</title>
+<meta name="description" content="The figures, an implementation checklist, how LIFT relates to NIST, ISO/IEC, OWASP and the EU AI Act, the sources checked with their versions and status, and the red-team change log.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/standard/appendices/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Appendices · LIFT">
+<meta property="og:description" content="The figures, an implementation checklist, how LIFT relates to NIST, ISO/IEC, OWASP and the EU AI Act, the sources checked with their versions and status, and the red-team change log.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/standard/appendices/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/" aria-current="page">Standard</a></li>
+    <li><a class="link" href="../../board/">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Standard</p><ol><li><a href="../../standard/foundations/">Foundations</a></li><li><a href="../../standard/taxonomy/">Definitions and taxonomy</a></li><li><a href="../../standard/governance/">Governance</a></li><li><a href="../../standard/maturity-and-assessment/">Maturity, assessment and prioritization</a></li><li><a href="../../standard/architecture/">Reference architecture and integration patterns</a></li><li><a href="../../standard/lifecycle/">The adoption lifecycle</a></li><li><a href="../../standard/engineering-quality-security/">Engineering, quality and security</a></li><li><a href="../../standard/delivery-and-operations/">Delivery and operations</a></li><li><a href="../../standard/economics-and-organization/">Economics and organization</a></li><li><a href="../../standard/roadmap-and-close/">Roadmap, improvement and the board&#x27;s recommendation</a></li><li><a href="../../standard/appendices/" aria-current="page">Appendices</a></li></ol><p class="k">On this page</p><ol><li><a href="#a-figures">A. Figures</a></li><li><a href="#b-implementation-checklist">B. Implementation checklist</a></li><li><a href="#c-relationship-to-other-frameworks">C. Relationship to other frameworks</a></li><li><a href="#d-sources">D. Sources</a></li><li><a href="#e-red-team-change-log">E. Red-team change log</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../standard/">Standard</a> / A–E</p>
+    <h1>Appendices</h1>
+    <p class="summary">The figures, an implementation checklist, how LIFT relates to NIST, ISO/IEC, OWASP and the EU AI Act, the sources checked with their versions and status, and the red-team change log.</p>
+    <div class="md">
+<h2 id="a-figures">A. Figures<a class="anchor" href="#a-figures" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Figure</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Board organization</td>
+<td>§9</td>
+</tr>
+<tr>
+<td>Lifecycle flowchart</td>
+<td>§17</td>
+</tr>
+<tr>
+<td>Reference architecture</td>
+<td>§15</td>
+</tr>
+<tr>
+<td>Integration patterns</td>
+<td>§16</td>
+</tr>
+<tr>
+<td>AI-aware CI/CD pipeline</td>
+<td>§21</td>
+</tr>
+<tr>
+<td>Maturity model</td>
+<td>§11</td>
+</tr>
+<tr>
+<td>Prioritization matrix</td>
+<td>§14</td>
+</tr>
+<tr>
+<td>Risk classification matrix</td>
+<td>§20</td>
+</tr>
+<tr>
+<td>RACI matrix</td>
+<td>§26</td>
+</tr>
+<tr>
+<td>Continuous improvement loop</td>
+<td>§29</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each figure has its Mermaid source in the Markdown files of this repository.</p>
+<h2 id="b-implementation-checklist">B. Implementation checklist<a class="anchor" href="#b-implementation-checklist" title="Permanent link">#</a></h2>
+<ol>
+<li>Executive sponsor named; board or Starter group seated; charter adopted.</li>
+<li>Amnesty opened; register started.</li>
+<li>Approved tools list and data rules published.</li>
+<li>Branch protection stops AI merges, approvals and pipeline edits.</li>
+<li>First applications through discovery and baseline (Templates 1, 2).</li>
+<li>Opportunities through the five risk gates, then scored (Templates 3, 4, 5, 13).</li>
+<li>Architecture decisions recorded with the off switch designed (Template 6).</li>
+<li>Test and evaluation strategy with thresholds recorded before testing (Template 11).</li>
+<li>Proof and pilot evaluated (Templates 8, 9); comparison group where possible.</li>
+<li>Readiness and pipeline checklists passed; OPS accepts (Templates 10, 12).</li>
+<li>Monitoring, incident procedure and G6 cadence live (Templates 14, 15, 16).</li>
+<li>First FIN-signed benefit report; cost of running LIFT reported.</li>
+<li>Quarterly Lite-path audit and waiver report.</li>
+<li>First annual review against the dissent list.</li>
+</ol>
+<h2 id="c-relationship-to-other-frameworks">C. Relationship to other frameworks<a class="anchor" href="#c-relationship-to-other-frameworks" title="Permanent link">#</a></h2>
+<p>LIFT doesn't certify anyone and isn't a substitute for any of these. It's built to sit beside them.</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Framework</th>
+<th>Kind</th>
+<th>How LIFT relates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NIST AI RMF 1.0 (AI 100-1)</td>
+<td>Voluntary guidance</td>
+<td>Govern → §7–10, §25; Map → §6, §12–14; Measure → §19, §24; Manage → §17, §20–23, §29</td>
+</tr>
+<tr>
+<td>NIST AI 600-1 Generative AI Profile</td>
+<td>Guidance</td>
+<td>Cross-checked against the risk list in §20.1</td>
+</tr>
+<tr>
+<td>NIST SP 800-218 SSDF and 800-218A</td>
+<td>Guidance</td>
+<td>Secure development practices behind §18 and §21</td>
+</tr>
+<tr>
+<td>ISO/IEC 42001:2023</td>
+<td>Certifiable management system</td>
+<td>LIFT's governance can feed an AI management system; LIFT certifies nothing</td>
+</tr>
+<tr>
+<td>ISO/IEC 23894:2023 and 42005:2025</td>
+<td>Guidance</td>
+<td>Risk process (§20) and impact on people (§6.6)</td>
+</tr>
+<tr>
+<td>ISO/IEC 27001:2022 (+ Amd 1:2024)</td>
+<td>Certifiable</td>
+<td>Security controls rely on an existing ISMS where there is one</td>
+</tr>
+<tr>
+<td>ISO/IEC 5338:2023 and ISO/IEC/IEEE 12207:2026</td>
+<td>Guidance</td>
+<td>The lifecycle in §17</td>
+</tr>
+<tr>
+<td>ISO/IEC 25010:2023 and 25059:2023</td>
+<td>Guidance</td>
+<td>Quality dimensions in §19</td>
+</tr>
+<tr>
+<td>OWASP Top 10 for LLM Applications 2026; OWASP Top 10 for Agentic Applications</td>
+<td>Community guidance</td>
+<td>Risk mapping in §20.1</td>
+</tr>
+<tr>
+<td>EU AI Act as amended by Reg. (EU) 2026/1744</td>
+<td>Law where it applies</td>
+<td>Recorded in layer 3; never lowered by the risk class (§20.3)</td>
+</tr>
+<tr>
+<td>DORA software delivery metrics</td>
+<td>Guidance</td>
+<td>Baseline measures in §12</td>
+</tr>
+<tr>
+<td>Salesforce Trust Layer and Well-Architected</td>
+<td>Vendor guidance</td>
+<td>Salesforce technology layer only</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="d-sources">D. Sources<a class="anchor" href="#d-sources" title="Permanent link">#</a></h2>
+<p>The sources were checked on 14 December 2026 against primary or official pages where they could be reached. The table gives each source's version, status and whether it's a requirement or guidance.</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Version and date</th>
+<th>Status</th>
+<th>Kind</th>
+<th>How LIFT uses it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NIST AI 100-1, AI Risk Management Framework (AI RMF 1.0)</td>
+<td>1.0, 26 Jan 2023</td>
+<td>Final, current</td>
+<td>Voluntary guidance</td>
+<td>Govern, Map, Measure and Manage functions mapped to the LIFT stages</td>
+</tr>
+<tr>
+<td>NIST SP 2400-101 ipd, "Super Intelligence Risk Management Framework (SI RMF 2.0)"</td>
+<td>Initial public draft, 9 Dec 2026; comments to 8 Feb 2027</td>
+<td>Draft</td>
+<td>Draft guidance; successor to AI RMF 1.0 with the same four functions</td>
+<td>Note as a pending revision only; don't cite as a requirement. There's no "AI RMF 1.1".</td>
+</tr>
+<tr>
+<td>NIST AI 600-1, Generative AI Profile</td>
+<td>26 Jul 2024</td>
+<td>Final</td>
+<td>Guidance</td>
+<td>Generative AI risk list, cross-checked against the risk template</td>
+</tr>
+<tr>
+<td>NIST SP 800-218, SSDF 1.1</td>
+<td>3 Feb 2022 (Rev. 1 / SSDF 1.2 in draft since 17 Dec 2025)</td>
+<td>Final</td>
+<td>Guidance (US federal suppliers self-attest)</td>
+<td>Secure development practices in the engineering standard</td>
+</tr>
+<tr>
+<td>NIST SP 800-218A, SSDF profile for generative AI and dual-use foundation models</td>
+<td>26 Jul 2024</td>
+<td>Final</td>
+<td>Guidance</td>
+<td>AI-specific secure development practices</td>
+</tr>
+<tr>
+<td>ISO/IEC 42001:2023, AI management system</td>
+<td>Edition 1, Dec 2023; adopted unchanged as EN ISO/IEC 42001:2026</td>
+<td>Published</td>
+<td>Certifiable (certification bodies accredited to ISO/IEC 17021-1 plus ISO/IEC 42006:2025)</td>
+<td>LIFT's governance can feed an AI management system; LIFT itself certifies nothing</td>
+</tr>
+<tr>
+<td>ISO/IEC 23894:2023, AI risk management guidance</td>
+<td>Feb 2023</td>
+<td>Published</td>
+<td>Guidance</td>
+<td>Risk process for the risk assessment</td>
+</tr>
+<tr>
+<td>ISO/IEC 42005:2025, AI system impact assessment</td>
+<td>May 2025</td>
+<td>Published</td>
+<td>Guidance</td>
+<td>Impact on people, in the risk assessment</td>
+</tr>
+<tr>
+<td>ISO/IEC 42006:2025, requirements for bodies certifying AI management systems</td>
+<td>Jul 2025</td>
+<td>Published</td>
+<td>Accreditation of certification bodies</td>
+<td>Background only</td>
+</tr>
+<tr>
+<td>ISO/IEC 27001:2022 + Amd 1:2024</td>
+<td>Oct 2022, amended 2024</td>
+<td>Published</td>
+<td>Certifiable</td>
+<td>Security controls rely on an existing ISMS where there is one</td>
+</tr>
+<tr>
+<td>ISO/IEC 27002:2022</td>
+<td>Feb 2022</td>
+<td>Published</td>
+<td>Guidance</td>
+<td>Control reference</td>
+</tr>
+<tr>
+<td>ISO/IEC 5338:2023, AI system life cycle processes</td>
+<td>Dec 2023</td>
+<td>Published</td>
+<td>Guidance</td>
+<td>Lifecycle stages</td>
+</tr>
+<tr>
+<td>ISO/IEC/IEEE 12207:2026, software life cycle processes</td>
+<td>Edition 2, 29 Apr 2026 (2017 edition withdrawn)</td>
+<td>Published</td>
+<td>Guidance</td>
+<td>Lifecycle stages; cite 2026, not 2017</td>
+</tr>
+<tr>
+<td>ISO/IEC 25010:2023, product quality model</td>
+<td>Nov 2023</td>
+<td>Published</td>
+<td>Guidance</td>
+<td>Quality characteristics</td>
+</tr>
+<tr>
+<td>ISO/IEC 25059:2023, quality model for AI systems</td>
+<td>Jun 2023; edition 2 at final draft since Jul 2026</td>
+<td>Published, revision pending</td>
+<td>Guidance</td>
+<td>AI quality characteristics; note the pending revision</td>
+</tr>
+<tr>
+<td>ISO/IEC 22989:2022, AI concepts and terminology</td>
+<td>Jul 2022; Amd 1 (generative AI) at final draft</td>
+<td>Published</td>
+<td>Guidance</td>
+<td>Terminology</td>
+</tr>
+<tr>
+<td>OWASP Top 10 for LLM Applications, 2026 edition</td>
+<td>August 2026</td>
+<td>Published</td>
+<td>Community guidance</td>
+<td>Security risk categories (LLM01–LLM10:2026)</td>
+</tr>
+<tr>
+<td>OWASP Top 10 for Agentic Applications ("2026")</td>
+<td>9 Dec 2025</td>
+<td>Published</td>
+<td>Community guidance</td>
+<td>Agent risk categories (ASI01–ASI10)</td>
+</tr>
+<tr>
+<td>OWASP Agent Control Standard</td>
+<td>v0.1 spec, announced Sep 2026</td>
+<td>Early draft</td>
+<td>Emerging spec</td>
+<td>Mention as emerging only</td>
+</tr>
+<tr>
+<td>EU AI Act, Regulation (EU) 2024/1689, as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI)</td>
+<td>Omnibus in force 27 Jul 2026</td>
+<td>Law</td>
+<td>Legal requirement where it applies</td>
+<td>Applies since 2 Aug 2026 for most provisions; Annex III high-risk duties from 2 Dec 2027, Annex I from 2 Aug 2028; prohibitions and AI literacy since 2 Feb 2025; a ninth prohibition since 2 Dec 2026. Dates checked on Commission and Parliament pages, not on EUR-Lex.</td>
+</tr>
+<tr>
+<td>Salesforce: Einstein Trust Layer; Agentforce on the Agentforce 360 Platform; Salesforce Well-Architected (five pillars: Trust, Reliability, Operational Excellence, Resource and Cost Optimization, Fairness)</td>
+<td>Current Dec 2026</td>
+<td>Vendor guidance</td>
+<td>Vendor guidance</td>
+<td>Salesforce-specific layer only. The data masking in the Trust Layer doesn't apply to agents (Salesforce architecture guide).</td>
+</tr>
+<tr>
+<td>The TOGAF Standard, 10th Edition</td>
+<td>2022, Corrigendum 1 May 2025</td>
+<td>Current</td>
+<td>Guidance</td>
+<td>Architecture decision records and governance vocabulary</td>
+</tr>
+<tr>
+<td>DORA software delivery metrics</td>
+<td>dora.dev guide, Jan 2026</td>
+<td>Current</td>
+<td>Guidance</td>
+<td>Five metrics: change lead time, deployment frequency, failed deployment recovery time, change fail rate, deployment rework rate</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Not confirmed on a primary source:</strong>
+- The CEN approval date of EN ISO/IEC 42001:2026, and whether it's cited as a harmonized standard under the AI Act (secondary sources say it isn't).
+- The exact EUR-Lex text of the Omnibus, including any change to the AI literacy duty (Art. 4).
+- The year DORA added deployment rework rate.
+- The contents of SSDF 1.2.</p>
+<h2 id="e-red-team-change-log">E. Red-team change log<a class="anchor" href="#e-red-team-change-log" title="Permanent link">#</a></h2>
+<p>The fourteen changes made after the red-team review (RT1–RT14), each with its reason, vote and the section where it landed, are in <a href="../../board/red-team/#4-the-change-log">Sitting 13</a>.</p>
+    </div>
+    <div class="downloads"><b>The whole standard in one file</b><a href="../../LIFT-standard-1.0.md" download>Markdown, LIFT 1.0</a></div><nav class="pager" aria-label="Previous and next"><a class="prev" href="../../standard/roadmap-and-close/"><span class="k">&#8592; Previous</span>Roadmap, improvement and the board&#x27;s recommendation</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

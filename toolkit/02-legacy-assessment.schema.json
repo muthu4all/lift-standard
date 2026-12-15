@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/lift-standard/toolkit/02-legacy-assessment.schema.json",
+  "title": "Template 2: Legacy application assessment checklist",
+  "description": "A checklist that turns discovery into a measured baseline: the numbers that any AI benefit will later be compared against, and the technical facts that decide which integration pattern is possible.",
+  "type": "object",
+  "properties": {
+    "baseline_period": {
+      "title": "Baseline period",
+      "type": "string",
+      "description": "Start and end dates; at least one full business cycle (Mandatory)"
+    },
+    "lead_time": {
+      "title": "Change lead time",
+      "type": "string",
+      "description": "Median and range, with how it was measured (Mandatory)"
+    },
+    "deploy_frequency": {
+      "title": "Deployment frequency",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "change_fail_rate": {
+      "title": "Change fail rate",
+      "type": "number",
+      "description": "(Mandatory)"
+    },
+    "recovery_time": {
+      "title": "Failed deployment recovery time",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "incidents": {
+      "title": "Production incidents in the period",
+      "type": "number",
+      "description": "With severity breakdown (Mandatory)"
+    },
+    "defects": {
+      "title": "Defects found in production",
+      "type": "number",
+      "description": "(Mandatory)"
+    },
+    "test_automation": {
+      "title": "Share of regression tests automated",
+      "type": "number",
+      "description": "\"None\" is a valid answer (Mandatory)"
+    },
+    "maintenance_cost": {
+      "title": "Annual maintenance cost",
+      "type": "number",
+      "description": "Formula 7, Sitting 10 (Mandatory)"
+    },
+    "apis_available": {
+      "title": "APIs or events available",
+      "type": "boolean",
+      "description": "If yes, list them (Mandatory)"
+    },
+    "replica_possible": {
+      "title": "Read replica or data feed possible",
+      "type": "boolean",
+      "description": "(Mandatory)"
+    },
+    "patterns_possible": {
+      "title": "Integration patterns possible",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Pattern 1, 2 or 3, each with a reason (Mandatory)"
+    },
+    "test_env": {
+      "title": "Test environment availability",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "obsolescence": {
+      "title": "Technical risks",
+      "type": "string",
+      "description": "Unsupported versions, skill scarcity, vendor end-of-life (Mandatory)"
+    },
+    "process_metrics": {
+      "title": "Business process metrics",
+      "type": "string",
+      "description": "Mandatory for product (P) or operations (O) use cases: cycle times, volumes, error rates of the business process (Conditional)"
+    },
+    "gaps": {
+      "title": "Metrics that couldn't be measured",
+      "type": "string",
+      "description": "And what will be done about it (Mandatory)"
+    }
+  },
+  "required": [
+    "baseline_period",
+    "lead_time",
+    "deploy_frequency",
+    "change_fail_rate",
+    "recovery_time",
+    "incidents",
+    "defects",
+    "test_automation",
+    "maintenance_cost",
+    "apis_available",
+    "replica_possible",
+    "patterns_possible",
+    "test_env",
+    "obsolescence",
+    "gaps"
+  ],
+  "additionalProperties": false
+}

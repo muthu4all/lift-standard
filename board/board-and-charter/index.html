@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sitting 1: the board and its charter · LIFT</title>
+<meta name="description" content="Who sits on the initial AI Transformation Board, what each member wants and fears, and the charter and quorum rules they agreed before discussing anything else.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/board/board-and-charter/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Sitting 1: the board and its charter · LIFT">
+<meta property="og:description" content="Who sits on the initial AI Transformation Board, what each member wants and fears, and the charter and quorum rules they agreed before discussing anything else.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/board/board-and-charter/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/">Standard</a></li>
+    <li><a class="link" href="../../board/" aria-current="page">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Board record</p><ol><li><a href="../../board/board-and-charter/" aria-current="page">Sitting 1: the board and its charter</a></li><li><a href="../../board/first-deliberation/">Sitting 2: the first deliberation</a></li><li><a href="../../board/engineering-board/">Sitting 3: choosing the engineers</a></li><li><a href="../../board/what-adoption-means/">Sitting 4: what AI adoption means</a></li><li><a href="../../board/reference-architecture/">Sitting 5: the reference architecture</a></li><li><a href="../../board/lifecycle/">Sitting 6: the lifecycle and its gates</a></li><li><a href="../../board/engineering-standard/">Sitting 7: AI in engineering</a></li><li><a href="../../board/quality-and-security/">Sitting 8: quality, security and risk</a></li><li><a href="../../board/cicd-and-operations/">Sitting 9: AI-aware CI/CD and operations</a></li><li><a href="../../board/economics/">Sitting 10: what AI really costs and returns</a></li><li><a href="../../board/operating-model/">Sitting 11: who does what</a></li><li><a href="../../board/toolkit/">Sitting 12: one standard, many technologies</a></li><li><a href="../../board/red-team/">Sitting 13: the red team</a></li><li><a href="../../board/final-decision/">Sitting 14: the final decision</a></li></ol><p class="k">On this page</p><ol><li><a href="#1-why-the-board-was-formed-first">1. Why the board was formed first</a></li><li><a href="#2-the-initial-board">2. The initial board</a></li><li><a href="#3-charter">3. Charter</a></li><li><a href="#4-quorum">4. Quorum</a></li><li><a href="#5-what-this-sitting-decided">5. What this sitting decided</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../board/">Board record</a> / Part A</p>
+    <h1>Sitting 1: the board and its charter</h1>
+    <p class="summary">Who sits on the initial AI Transformation Board, what each member wants and fears, and the charter and quorum rules they agreed before discussing anything else.</p>
+    <div class="md">
+<blockquote>
+<p><strong>About this record.</strong> The LIFT board is a <em>simulated</em> panel. Its members are constructed professional roles, not real people. Its meetings are a structured way of testing the standard from many points of view; they are not real consultations, and no person or organization has endorsed the result. Where members disagree, the disagreement is real to the argument and is kept in the record.</p>
+</blockquote>
+<h2 id="1-why-the-board-was-formed-first">1. Why the board was formed first<a class="anchor" href="#1-why-the-board-was-formed-first" title="Permanent link">#</a></h2>
+<p>An AI adoption standard written by engineers alone tends to answer the question "what can we automate?" An organization needs a different question answered first: "what should we change, at what cost and risk, and who decides?" So the first board has no engineering specialists. It holds the business, governance, quality, financial and operational viewpoints. It decides later, after its first deliberation, which engineers it needs (see <a href="../../board/engineering-board/">Sitting 3</a>).</p>
+<h2 id="2-the-initial-board">2. The initial board<a class="anchor" href="#2-the-initial-board" title="Permanent link">#</a></h2>
+<p>Eleven members were proposed. During its first deliberation (<a href="../../board/first-deliberation/">Sitting 2</a>) the board added one more voting member and one non-voting observer (see §2.3), so the initial board ends with twelve voting members and one observer. This record shows the charter as amended in Sitting 2.</p>
+<h3 id="21-members-at-a-glance">2.1 Members at a glance<a class="anchor" href="#21-members-at-a-glance" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Role</th>
+<th>Represents</th>
+<th>Holds a vote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CH</strong></td>
+<td>Board Chair, Enterprise AI Transformation Leader</td>
+<td>Enterprise outcomes, the standard itself</td>
+<td>Yes, plus the casting vote</td>
+</tr>
+<tr>
+<td><strong>CTO</strong></td>
+<td>CIO / CTO representative</td>
+<td>Technology strategy and the existing estate</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>QA</strong></td>
+<td>Head of Quality Assurance</td>
+<td>Software quality and release confidence</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>SF</strong></td>
+<td>Salesforce Platform representative</td>
+<td>Salesforce-based applications</td>
+<td>Yes, on Salesforce matters (§4.3)</td>
+</tr>
+<tr>
+<td><strong>SAL</strong></td>
+<td>Sales Leadership representative</td>
+<td>Revenue operations and CRM users</td>
+<td>Yes, when sales processes are affected</td>
+</tr>
+<tr>
+<td><strong>MKT</strong></td>
+<td>Marketing Leadership representative</td>
+<td>Campaigns, customer data use, brand</td>
+<td>Yes, when marketing processes are affected</td>
+</tr>
+<tr>
+<td><strong>FIN</strong></td>
+<td>Finance and Commercial representative</td>
+<td>Cost, return and contracts</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>SEC</strong></td>
+<td>Cybersecurity and Risk representative</td>
+<td>Security, privacy and operational risk</td>
+<td>Yes, plus a risk hold (§4.4)</td>
+</tr>
+<tr>
+<td><strong>DG</strong></td>
+<td>Data Governance and Compliance representative</td>
+<td>Data quality, lineage, regulation</td>
+<td>Yes, plus a risk hold (§4.4)</td>
+</tr>
+<tr>
+<td><strong>OPS</strong></td>
+<td>Application Operations and Support representative</td>
+<td>Production support and reliability</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>BPO</strong></td>
+<td>Business Process Owner / Product Management representative</td>
+<td>The workflow the application serves</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>PPL</strong></td>
+<td>People and Change Lead <em>(added in Sitting 2)</em></td>
+<td>The workforce, roles, skills and change</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>AUD</strong></td>
+<td>Internal Audit <em>(observer, added in Sitting 2)</em></td>
+<td>Independent assurance</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-member-profiles">2.2 Member profiles<a class="anchor" href="#22-member-profiles" title="Permanent link">#</a></h3>
+<p>Each profile gives the member's background, what they're responsible for on the board, the outcome they push for, what worries them, the authority they bring and where their own interests pull against the board's.</p>
+<h4 id="ch-board-chair-enterprise-ai-transformation-leader">CH · Board Chair, Enterprise AI Transformation Leader<a class="anchor" href="#ch-board-chair-enterprise-ai-transformation-leader" title="Permanent link">#</a></h4>
+<ul>
+<li><strong>Background:</strong> has run large change programs across business and IT and has seen at least one well-funded AI program stall after its pilots.</li>
+<li><strong>Responsible for:</strong> setting the board's vision and objectives, keeping discussion on enterprise outcomes, challenging assumptions, resolving conflicts, insisting on evidence, leading final approval.</li>
+<li><strong>Pushes for:</strong> a standard the whole organization can use, adopted fast enough to matter.</li>
+<li><strong>Worries about:</strong> a board that produces paper instead of decisions; a standard so heavy that teams route around it.</li>
+<li><strong>Authority:</strong> convenes the board, sets the agenda, casts the deciding vote on a tie, escalates to the executive sponsor.</li>
+<li><strong>Competing interest:</strong> the chair's program is judged on adoption, so the chair may lean toward speed over caution. The board asked the chair to state this whenever it matters.</li>
+</ul>
+<h4 id="cto-cio-cto-representative">CTO · CIO / CTO representative<a class="anchor" href="#cto-cio-cto-representative" title="Permanent link">#</a></h4>
+<ul>
+<li><strong>Background:</strong> owns the technology strategy and the budget for the existing application estate, much of it older than the people maintaining it.</li>
+<li><strong>Responsible for:</strong> fit with enterprise architecture, spotting modernization opportunities, technology sustainability, making sure standards scale across projects.</li>
+<li><strong>Pushes for:</strong> fewer platforms, reusable patterns, nothing that adds a new silo.</li>
+<li><strong>Worries about:</strong> every team picking its own AI tools; vendor lock-in; AI pilots that leave unowned code behind.</li>
+<li><strong>Authority:</strong> approves architecture standards and platform choices.</li>
+<li><strong>Competing interest:</strong> existing platform contracts and in-flight programs. A standard that favors one platform would ease the CTO's job but harm the standard's neutrality.</li>
+</ul>
+<h4 id="qa-head-of-quality-assurance">QA · Head of Quality Assurance<a class="anchor" href="#qa-head-of-quality-assurance" title="Permanent link">#</a></h4>
+<ul>
+<li><strong>Background:</strong> runs testing for applications with thin automated coverage and long manual regression cycles.</li>
+<li><strong>Responsible for:</strong> the impact of AI on quality; automated testing opportunities; defect prevention and detection; risks in AI-generated code; acceptance criteria, quality gates and quality metrics.</li>
+<li><strong>Pushes for:</strong> evidence before release, every time, whoever or whatever wrote the change.</li>
+<li><strong>Worries about:</strong> AI-generated tests that pass because they test the code rather than the requirement; reviewers approving AI-written changes they didn't read.</li>
+<li><strong>Authority:</strong> owns the quality gates; can block a stage gate on quality grounds.</li>
+<li><strong>Competing interest:</strong> AI test generation could shrink the manual testing headcount QA manages. QA declared this on day one.</li>
+</ul>
+<h4 id="sf-salesforce-platform-representative">SF · Salesforce Platform representative<a class="anchor" href="#sf-salesforce-platform-representative" title="Permanent link">#</a></h4>
+<ul>
+<li><strong>Background:</strong> runs a large Salesforce org with Apex, Lightning Web Components, Flows, managed packages and integrations to older back-office systems.</li>
+<li><strong>Responsible for:</strong> AI adoption in Salesforce-based applications, covering Apex, LWC, Flows, metadata, permissions, platform limits, testing and deployment, and for saying which Salesforce practices generalize and which don't.</li>
+<li><strong>Pushes for:</strong> using the platform's own trust and permission features before building around them.</li>
+<li><strong>Worries about:</strong> a generic standard that ignores governor limits, the metadata deployment model and the permission model; AI features switched on in production orgs without review.</li>
+<li><strong>Authority:</strong> owns Salesforce org standards and release approval for the platform.</li>
+<li><strong>Competing interest:</strong> familiarity with one vendor's AI roadmap may bias SF toward that vendor's tools. The board asked SF to separate "Salesforce-specific" from "universal" in every recommendation.</li>
+</ul>
+<h4 id="sal-sales-leadership-representative">SAL · Sales Leadership representative<a class="anchor" href="#sal-sales-leadership-representative" title="Permanent link">#</a></h4>
+<ul>
+<li><strong>Background:</strong> leads a sales organization that lives in the CRM and loses time to bad data, slow quotes and duplicate records.</li>
+<li><strong>Responsible for:</strong> sales operations improvements, CRM productivity, customer and revenue opportunities, the quality of AI-generated sales insight, and the revenue impact of unreliable software.</li>
+<li><strong>Pushes for:</strong> visible wins for sellers within a quarter.</li>
+<li><strong>Worries about:</strong> an AI insight that's confidently wrong in front of a customer; governance so slow that sellers adopt unapproved tools anyway.</li>
+<li><strong>Authority:</strong> business acceptance for sales processes.</li>
+<li><strong>Competing interest:</strong> sales targets reward speed, and a seller-facing tool that is "mostly right" may look good enough to SAL when it isn't to SEC or DG.</li>
+</ul>
+<h4 id="mkt-marketing-leadership-representative">MKT · Marketing Leadership representative<a class="anchor" href="#mkt-marketing-leadership-representative" title="Permanent link">#</a></h4>
+<ul>
+<li><strong>Background:</strong> runs campaign operations, marketing automation and the customer data used for segmentation and personalization.</li>
+<li><strong>Responsible for:</strong> marketing automation, campaign and engagement improvements, customer data use, personalization, analytics, and marketing-related AI risks.</li>
+<li><strong>Pushes for:</strong> faster campaign cycles and better use of the customer data the company already holds.</li>
+<li><strong>Worries about:</strong> consent and brand damage: a generated message that's off-brand, wrong or sent to someone who opted out.</li>
+<li><strong>Authority:</strong> business acceptance for marketing processes; brand sign-off.</li>
+<li><strong>Competing interest:</strong> the more customer data AI can use, the better the campaigns, which pulls directly against DG's minimization duties.</li>
+</ul>
+<h4 id="fin-finance-and-commercial-representative">FIN · Finance and Commercial representative<a class="anchor" href="#fin-finance-and-commercial-representative" title="Permanent link">#</a></h4>
+<ul>
+<li><strong>Background:</strong> has seen software budgets grow with every "efficiency" program and knows how few delivered the savings in their business cases.</li>
+<li><strong>Responsible for:</strong> feasibility and total cost of ownership, covering licensing, infrastructure, inference, integration, maintenance and training, plus expected return, cost reduction opportunities and challenging unrealistic projections.</li>
+<li><strong>Pushes for:</strong> a before-and-after comparison everyone trusts, and a stop rule when the numbers don't come.</li>
+<li><strong>Worries about:</strong> "hours saved" claimed as cash; usage-based AI costs that grow faster than value; contracts that make exit expensive.</li>
+<li><strong>Authority:</strong> approves spend beyond a stage's cost ceiling; signs off business cases.</li>
+<li><strong>Competing interest:</strong> FIN is measured on cost this year, which can undervalue quality and risk reduction that pay back later.</li>
+</ul>
+<h4 id="sec-cybersecurity-and-risk-representative">SEC · Cybersecurity and Risk representative<a class="anchor" href="#sec-cybersecurity-and-risk-representative" title="Permanent link">#</a></h4>
+<ul>
+<li><strong>Background:</strong> runs application security and operational risk; has handled incidents caused by over-permissioned service accounts.</li>
+<li><strong>Responsible for:</strong> application security, data privacy risk, access control and identity, AI-generated vulnerabilities, prompt injection, data leakage, insecure tool use, supply-chain risk, security governance.</li>
+<li><strong>Pushes for:</strong> least privilege for every AI component, especially agents that can act.</li>
+<li><strong>Worries about:</strong> an AI component holding more permission than the person using it; untested model and package supply chains; logs that hold sensitive data.</li>
+<li><strong>Authority:</strong> classifies security risk; can place a risk hold (§4.4).</li>
+<li><strong>Competing interest:</strong> SEC is blamed for incidents, not for delays, so SEC may lean toward refusing. The board asked SEC to state the control that would make a "no" into a "yes".</li>
+</ul>
+<h4 id="dg-data-governance-and-compliance-representative">DG · Data Governance and Compliance representative<a class="anchor" href="#dg-data-governance-and-compliance-representative" title="Permanent link">#</a></h4>
+<ul>
+<li><strong>Background:</strong> owns data policy, data quality and the regulatory register; has answered regulators' questions about automated decisions before.</li>
+<li><strong>Responsible for:</strong> data availability, quality, ownership and lineage; sensitive information; access and retention policy; regulatory and contractual duties; data governance for AI systems.</li>
+<li><strong>Pushes for:</strong> knowing which data each AI component uses, why, and for how long.</li>
+<li><strong>Worries about:</strong> source code, tickets and logs sent to external models with personal data in them; automated decisions about people without a way to contest them.</li>
+<li><strong>Authority:</strong> approves data use; can place a risk hold (§4.4).</li>
+<li><strong>Competing interest:</strong> like SEC, DG bears the cost of a breach and not of a delay.</li>
+</ul>
+<h4 id="ops-application-operations-and-support-representative">OPS · Application Operations and Support representative<a class="anchor" href="#ops-application-operations-and-support-representative" title="Permanent link">#</a></h4>
+<ul>
+<li><strong>Background:</strong> runs production support for dozens of applications, many with runbooks that are years out of date.</li>
+<li><strong>Responsible for:</strong> production support, reducing tickets, incident diagnosis and resolution, monitoring and observability, reliability and continuity, and AI's impact on maintenance.</li>
+<li><strong>Pushes for:</strong> AI that shortens incidents, and a way to switch any AI feature off without taking the application down.</li>
+<li><strong>Worries about:</strong> being handed AI components nobody else understands at 2 AM; automated remediation that makes an incident worse.</li>
+<li><strong>Authority:</strong> accepts (or refuses) operational ownership at production readiness.</li>
+<li><strong>Competing interest:</strong> OPS budgets are cut when tickets fall, so OPS may undercount AI's benefit. Declared.</li>
+</ul>
+<h4 id="bpo-business-process-owner-product-management-representative">BPO · Business Process Owner / Product Management representative<a class="anchor" href="#bpo-business-process-owner-product-management-representative" title="Permanent link">#</a></h4>
+<ul>
+<li><strong>Background:</strong> owns the end-to-end workflow an application serves, such as order-to-cash or claims, and the backlog of changes to it.</li>
+<li><strong>Responsible for:</strong> understanding current workflows, finding real bottlenecks, checking that AI improves the process rather than decorating it, setting business acceptance criteria.</li>
+<li><strong>Pushes for:</strong> solving the process problem, with AI only where it is the best tool.</li>
+<li><strong>Worries about:</strong> technology-first proposals; changes that move work to another team rather than removing it.</li>
+<li><strong>Authority:</strong> business acceptance for the affected process; owns the use case.</li>
+<li><strong>Competing interest:</strong> product owners are rewarded for shipping features, which can bias BPO toward visible AI features over unglamorous fixes.</li>
+</ul>
+<h4 id="ppl-people-and-change-lead-added-in-sitting-2">PPL · People and Change Lead <em>(added in Sitting 2)</em><a class="anchor" href="#ppl-people-and-change-lead-added-in-sitting-2" title="Permanent link">#</a></h4>
+<ul>
+<li><strong>Background:</strong> HR business partner and change lead for technology programs.</li>
+<li><strong>Responsible for:</strong> workforce impact, role changes, training and upskilling, consultation duties with staff and their representatives where those exist, adoption and change management.</li>
+<li><strong>Pushes for:</strong> honest communication about what changes for people, and training before tools.</li>
+<li><strong>Worries about:</strong> a standard that measures hours saved without saying what happens to the people whose hours they were; unofficial AI use spreading because the official route is slow.</li>
+<li><strong>Authority:</strong> approves the change and training plan for any use case that changes roles.</li>
+<li><strong>Competing interest:</strong> PPL may slow adoption to protect morale. Declared.</li>
+</ul>
+<h4 id="aud-internal-audit-observer-added-in-sitting-2">AUD · Internal Audit <em>(observer, added in Sitting 2)</em><a class="anchor" href="#aud-internal-audit-observer-added-in-sitting-2" title="Permanent link">#</a></h4>
+<ul>
+<li><strong>Background:</strong> internal audit, independent of the program.</li>
+<li><strong>Responsible for:</strong> checking that the board follows its own charter and that its evidence would satisfy an auditor.</li>
+<li><strong>Holds no vote</strong>, so that audit stays independent of the decisions it may later examine.</li>
+</ul>
+<h3 id="23-why-two-members-were-added">2.3 Why two members were added<a class="anchor" href="#23-why-two-members-were-added" title="Permanent link">#</a></h3>
+<p>In Sitting 2, PPL was added after FIN and OPS both pointed out that every productivity claim in the board's discussion ends in a question about people: is the freed capacity redeployed, reduced or left idle? No member owned that question. AUD was added as an observer at CH's proposal, after FIN asked who would check that a "governed" process actually ran as written. A vote on AUD was considered and declined: an auditor who votes for a decision can't independently audit it.</p>
+<h2 id="3-charter">3. Charter<a class="anchor" href="#3-charter" title="Permanent link">#</a></h2>
+<p>The charter below was adopted in this sitting. The labels <span class="label l-mandatory">Mandatory</span>, <span class="label l-recommended">Recommended</span>, <span class="label l-optional">Optional</span> and <span class="label l-conditional">Conditional</span> are used throughout LIFT.</p>
+<h3 id="31-purpose">3.1 Purpose<a class="anchor" href="#31-purpose" title="Permanent link">#</a></h3>
+<p>The board owns the LIFT standard and its use. It decides whether, where and how AI is introduced into the organization's existing applications and their lifecycle, on the basis of measured evidence, at an acceptable cost and risk.</p>
+<h3 id="32-scope-of-authority">3.2 Scope of authority<a class="anchor" href="#32-scope-of-authority" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>In scope:</strong> AI use in the lifecycle of existing applications: assessment, design, build, test, release, operation, support, modernization and retirement. This covers AI used <em>by engineers</em> (assistants, generated code, tests, documentation), AI built <em>into applications</em> (features, agents, decision support) and AI used <em>to run them</em> (operations, support).</li>
+<li><strong>Out of scope:</strong> the organization's general AI policy (the board applies it and may propose changes to it); procurement law and employment law decisions (the board takes advice and records it); research that never touches a production system or production data.</li>
+<li><strong>Limits:</strong> the board can't approve anything that breaks law, regulation or contract, or overrule the organization's risk appetite. It escalates those questions to the executive sponsor.</li>
+</ul>
+<h3 id="33-responsibilities">3.3 Responsibilities<a class="anchor" href="#33-responsibilities" title="Permanent link">#</a></h3>
+<ol>
+<li>Maintain and version the LIFT standard. <span class="label l-mandatory">Mandatory</span></li>
+<li>Hold the register of AI use cases and their stage, risk class and owner. <span class="label l-mandatory">Mandatory</span></li>
+<li>Run the stage gates in the LIFT lifecycle that need board approval (stages 4, 7, 8 and 11, and any High or Critical use case at every gate). <span class="label l-mandatory">Mandatory</span></li>
+<li>Delegate Low-risk approvals to a named approver under a standing approval (§3.7). <span class="label l-recommended">Recommended</span></li>
+<li>Publish a short decision log after every meeting. <span class="label l-mandatory">Mandatory</span></li>
+<li>Review benefits against baselines and stop use cases that don't deliver. <span class="label l-mandatory">Mandatory</span></li>
+</ol>
+<h3 id="34-decision-rights">3.4 Decision rights<a class="anchor" href="#34-decision-rights" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Who decides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Changes to the LIFT standard</td>
+<td>Board vote, two-thirds of voting members present</td>
+</tr>
+<tr>
+<td>A use case's risk class</td>
+<td>SEC and DG jointly propose; board confirms for High and Critical</td>
+</tr>
+<tr>
+<td>Stage-gate approval, Low risk</td>
+<td>Named approver under the standing approval</td>
+</tr>
+<tr>
+<td>Stage-gate approval, Medium risk</td>
+<td>Board vote, simple majority of quorum</td>
+</tr>
+<tr>
+<td>Stage-gate approval, High risk</td>
+<td>Board vote, two-thirds of quorum, no open risk hold</td>
+</tr>
+<tr>
+<td>Stage-gate approval, Critical risk</td>
+<td>Board vote, two-thirds of quorum, no open risk hold, then executive sponsor sign-off</td>
+</tr>
+<tr>
+<td>Spend beyond a stage's cost ceiling</td>
+<td>FIN, then the board if FIN declines</td>
+</tr>
+<tr>
+<td>Operational ownership at production readiness</td>
+<td>OPS for the receiving team (can't be outvoted)</td>
+</tr>
+<tr>
+<td>Business acceptance</td>
+<td>BPO for the process (can't be outvoted)</td>
+</tr>
+<tr>
+<td>Suspending an AI feature in an emergency</td>
+<td>Any of SEC, OPS or the application owner, at once; the board reviews within 5 working days</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two acceptances can't be outvoted: OPS can't be made to run what it hasn't accepted, and BPO can't be made to accept a process change it hasn't accepted. Either can be escalated to the executive sponsor.</p>
+<h3 id="35-voting">3.5 Voting<a class="anchor" href="#35-voting" title="Permanent link">#</a></h3>
+<ul>
+<li>One vote per voting member. CH votes and casts the deciding vote on a tie.</li>
+<li>Conditional members (SF, SAL, MKT) vote only on items within their condition (§4.3).</li>
+<li>A member may vote <strong>Approve</strong>, <strong>Approve with conditions</strong>, <strong>Defer pending evidence</strong> or <strong>Reject</strong>. Each vote other than Approve must state its reason in one or two sentences.</li>
+<li>"Approve with conditions" counts toward approval only if the conditions are written into the decision.</li>
+<li>"Defer pending evidence" counts as not yet approving. If deferrals plus rejections block a majority, the item returns with the evidence named in the deferrals.</li>
+</ul>
+<h3 id="36-conflict-resolution">3.6 Conflict resolution<a class="anchor" href="#36-conflict-resolution" title="Permanent link">#</a></h3>
+<ol>
+<li><strong>State the disagreement precisely</strong>: what each side believes and what evidence would change their mind.</li>
+<li><strong>Get the evidence</strong>, by a time-boxed spike, a measurement or a pilot, with an owner and a date.</li>
+<li><strong>Vote</strong> under §3.5.</li>
+<li><strong>Escalate</strong> to the executive sponsor only when the disagreement is about risk appetite, budget or law, not about facts.</li>
+</ol>
+<p>Members declare competing interests (§2.2) at the start of any item they touch. The minutes record that they did.</p>
+<h3 id="37-meeting-structure">3.7 Meeting structure<a class="anchor" href="#37-meeting-structure" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Monthly standing meeting:</strong> register review, gate decisions, benefit reviews, standard changes.</li>
+<li><strong>Gate reviews:</strong> scheduled as needed for High and Critical items.</li>
+<li><strong>Standing approval:</strong> the board may let a named approver pass Low-risk gates between meetings, inside written limits (risk class, data class, cost ceiling). Every standing approval expires after 6 months unless renewed. <span class="label l-recommended">Recommended</span></li>
+<li><strong>Emergency session:</strong> any two voting members can call one within 2 working days.</li>
+</ul>
+<h3 id="38-accountability">3.8 Accountability<a class="anchor" href="#38-accountability" title="Permanent link">#</a></h3>
+<ul>
+<li>The board as a whole is accountable for the standard. Named owners are accountable for each use case: the business owner (BPO's delegate) and the application owner.</li>
+<li>Every decision names the owner of each condition and its due date.</li>
+<li>The board reports twice a year to the executive sponsor: use cases by stage and risk, measured benefits against baselines, incidents, stopped use cases, and open dissent.</li>
+</ul>
+<h3 id="39-documentation">3.9 Documentation<a class="anchor" href="#39-documentation" title="Permanent link">#</a></h3>
+<p>Every decision record holds:
+- an ID and date;
+- the quorum check (who was present, and which mandatory roles were missing);
+- the item and its risk class;
+- each member's position and reason;
+- the result;
+- the conditions with their owners and dates;
+- the dissent;
+- the next review date.</p>
+<p>Records are kept for the life of the use case plus the organization's retention period. <span class="label l-mandatory">Mandatory</span></p>
+<h3 id="310-review-frequency">3.10 Review frequency<a class="anchor" href="#310-review-frequency" title="Permanent link">#</a></h3>
+<ul>
+<li>The standard is reviewed quarterly in its first year, then every six months.</li>
+<li>Any voting member can trigger an earlier review. So can AUD, or a Critical incident involving AI.</li>
+<li>Each review produces a version note (see the versioning rules in the Continuous Improvement section of the standard).</li>
+</ul>
+<h2 id="4-quorum">4. Quorum<a class="anchor" href="#4-quorum" title="Permanent link">#</a></h2>
+<p>The board rejected a head-count quorum. A meeting with eight members present but no security representative can't responsibly classify risk, however many people are in the room.</p>
+<h3 id="41-the-rule">4.1 The rule<a class="anchor" href="#41-the-rule" title="Permanent link">#</a></h3>
+<p>A meeting is quorate for a decision only when <strong>all</strong> of these hold:
+1. <strong>At least eight voting members</strong> are present (in person or remote, with the vote recorded).
+2. <strong>Every mandatory role</strong> for that decision is present: CH, BPO, QA, SEC, DG, FIN and OPS, plus the <strong>owner of the legacy platform</strong> the decision touches (who joins for that item as a voting member).
+3. <strong>Every directly affected business function</strong> is represented (§4.3).</p>
+<p>Delegates count only if named in advance in the decision log, with the same authority as the member.</p>
+<h3 id="42-the-legacy-platform-owner">4.2 The legacy platform owner<a class="anchor" href="#42-the-legacy-platform-owner" title="Permanent link">#</a></h3>
+<p>The owner of the application under decision isn't a standing board member, since there are too many applications for that. They join as a voting member for the items about their system. Without them the board can't decide anything that changes that system.</p>
+<h3 id="43-conditional-members">4.3 Conditional members<a class="anchor" href="#43-conditional-members" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Mandatory when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SF</strong></td>
+<td>The application runs on Salesforce, or depends on it materially (it reads or writes Salesforce data in the workflow, or Salesforce is a system of record for the process)</td>
+</tr>
+<tr>
+<td><strong>SAL</strong></td>
+<td>A sales process, sales data or seller-facing tool is affected</td>
+</tr>
+<tr>
+<td><strong>MKT</strong></td>
+<td>A marketing process, customer communication, consent or campaign data is affected</td>
+</tr>
+<tr>
+<td><strong>PPL</strong></td>
+<td>The use case changes anyone's role, workload or performance measures</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="44-risk-holds">4.4 Risk holds<a class="anchor" href="#44-risk-holds" title="Permanent link">#</a></h3>
+<p>SEC and DG may each place a <strong>risk hold</strong> on an item. A hold:
+- stops the item at its current stage;
+- must name the specific risk and the control or evidence that would lift it;
+- is reviewed at the next meeting, and is escalated to the executive sponsor if it's still open after 30 days.</p>
+<p>A hold can't be outvoted, but it can't be indefinite or unexplained either.</p>
+<h3 id="45-when-a-mandatory-role-is-missing">4.5 When a mandatory role is missing<a class="anchor" href="#45-when-a-mandatory-role-is-missing" title="Permanent link">#</a></h3>
+<p>The meeting may still discuss anything, but it can't decide the items in the right-hand column:</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Missing</th>
+<th>The board can't</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CH (and no named deputy)</td>
+<td>Hold a valid meeting</td>
+</tr>
+<tr>
+<td>BPO for the process</td>
+<td>Accept a process change or approve a use case for that process</td>
+</tr>
+<tr>
+<td>QA</td>
+<td>Pass any stage gate</td>
+</tr>
+<tr>
+<td>SEC</td>
+<td>Classify risk above Low; approve anything touching identity, secrets, external models or tool execution</td>
+</tr>
+<tr>
+<td>DG</td>
+<td>Approve any use of personal, confidential or regulated data; approve retention rules</td>
+</tr>
+<tr>
+<td>FIN</td>
+<td>Approve spend, a business case, or a benefit claim</td>
+</tr>
+<tr>
+<td>OPS</td>
+<td>Pass production readiness (stage 8) or deployment (stage 9)</td>
+</tr>
+<tr>
+<td>The legacy platform owner</td>
+<td>Approve any change to that platform</td>
+</tr>
+<tr>
+<td>SF (when required)</td>
+<td>Approve anything that changes the Salesforce org or its data flows</td>
+</tr>
+<tr>
+<td>SAL or MKT (when required)</td>
+<td>Accept changes to their processes</td>
+</tr>
+<tr>
+<td>PPL (when required)</td>
+<td>Approve a use case that changes roles or performance measures</td>
+</tr>
+</tbody>
+</table></div>
+<p>The minutes list the decisions that couldn't be made and why. <span class="label l-mandatory">Mandatory</span></p>
+<h2 id="5-what-this-sitting-decided">5. What this sitting decided<a class="anchor" href="#5-what-this-sitting-decided" title="Permanent link">#</a></h2>
+<ol>
+<li>The charter above was adopted unanimously, with the changes from Sitting 2 (PPL, AUD) folded in.</li>
+<li>Quorum is role-based, not numeric alone (§4).</li>
+<li>Risk holds exist, but expire into escalation (§4.4).</li>
+<li>Standing approvals for Low risk are recommended, not mandatory, so small organizations can start with the board deciding everything.</li>
+</ol>
+<p><strong>Recorded dissent:</strong> SAL argued that two-thirds for High-risk items is "a recipe for never." The board kept it, noting that two-thirds of a quorum isn't two-thirds of the board. SAL's view is kept for the first review of the standard.</p>
+    </div>
+    <nav class="pager" aria-label="Previous and next"><a class="next" href="../../board/first-deliberation/"><span class="k">Next &#8594;</span>Sitting 2: the first deliberation</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

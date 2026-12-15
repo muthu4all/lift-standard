@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/lift-standard/toolkit/07-data-readiness.schema.json",
+  "title": "Template 7: Data readiness assessment",
+  "description": "Whether the data an AI use case needs exists, is good enough, may be used for this purpose, and can be served with the permissions of the person asking, before anyone builds on it.",
+  "type": "object",
+  "properties": {
+    "sources": {
+      "title": "Data sources",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Systems, files, documents, knowledge bases (Mandatory)"
+    },
+    "source_owners": {
+      "title": "Owner of each source",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "(Mandatory)"
+    },
+    "classes": {
+      "title": "Data class of each source",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "D0–D4 (Mandatory)"
+    },
+    "purpose_ok": {
+      "title": "Use allowed for this purpose",
+      "type": "boolean",
+      "description": "DG decision, with the basis (consent, contract, policy) (Mandatory)"
+    },
+    "quality": {
+      "title": "Quality findings",
+      "type": "string",
+      "description": "Completeness, accuracy, duplicates, staleness, with how measured (Mandatory)"
+    },
+    "freshness": {
+      "title": "Freshness needed vs available",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "permissions": {
+      "title": "Permission model",
+      "type": "string",
+      "description": "How the AI will see only what the requesting person may see (Mandatory)"
+    },
+    "lineage": {
+      "title": "Lineage recorded",
+      "type": "boolean",
+      "description": "Where each item came from and when it was indexed (Mandatory)"
+    },
+    "review_before_index": {
+      "title": "Content reviewed before indexing",
+      "type": "boolean",
+      "description": "Mandatory for documents AI tools will read (Sitting 7, F4) (Conditional)"
+    },
+    "retention": {
+      "title": "Retention and deletion",
+      "type": "string",
+      "description": "Including prompts, outputs and indexes (Mandatory)"
+    },
+    "eval_data": {
+      "title": "Data for evaluation",
+      "type": "string",
+      "description": "Where the labeled test set will come from and who labels it (Mandatory)"
+    },
+    "gaps": {
+      "title": "Gaps and remediation",
+      "type": "string",
+      "description": "With owner and date (Mandatory)"
+    },
+    "readiness": {
+      "title": "Readiness",
+      "type": "string",
+      "enum": [
+        "ready",
+        "ready with conditions",
+        "not ready"
+      ],
+      "description": "(Mandatory)"
+    }
+  },
+  "required": [
+    "sources",
+    "source_owners",
+    "classes",
+    "purpose_ok",
+    "quality",
+    "freshness",
+    "permissions",
+    "lineage",
+    "retention",
+    "eval_data",
+    "gaps",
+    "readiness"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Template 1: Application discovery questionnaire · LIFT</title>
+<meta name="description" content="Everything a team must know about an application before anyone proposes AI for it: what it does, who depends on it, how it&#x27;s built and changed, and who still understands it.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/toolkit/application-discovery/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Template 1: Application discovery questionnaire · LIFT">
+<meta property="og:description" content="Everything a team must know about an application before anyone proposes AI for it: what it does, who depends on it, how it&#x27;s built and changed, and who still understands it.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/toolkit/application-discovery/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/toolkit.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/toolkit.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/">Standard</a></li>
+    <li><a class="link" href="../../board/">Board record</a></li>
+    <li><a class="link" href="../../toolkit/" aria-current="page">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Toolkit</p><ol><li><a href="../../toolkit/application-discovery/" aria-current="page">Template 1: Application discovery questionnaire</a></li><li><a href="../../toolkit/legacy-assessment/">Template 2: Legacy application assessment checklist</a></li><li><a href="../../toolkit/opportunity-form/">Template 3: AI opportunity identification form</a></li><li><a href="../../toolkit/prioritization-matrix/">Template 4: AI use case prioritization matrix</a></li><li><a href="../../toolkit/risk-assessment/">Template 5: AI risk assessment</a></li><li><a href="../../toolkit/architecture-decision-record/">Template 6: AI architecture decision record</a></li><li><a href="../../toolkit/data-readiness/">Template 7: Data readiness assessment</a></li><li><a href="../../toolkit/poc-evaluation/">Template 8: AI proof of concept evaluation</a></li><li><a href="../../toolkit/pilot-approval/">Template 9: AI pilot approval checklist</a></li><li><a href="../../toolkit/production-readiness/">Template 10: AI production readiness checklist</a></li><li><a href="../../toolkit/test-evaluation-strategy/">Template 11: AI test and evaluation strategy</a></li><li><a href="../../toolkit/cicd-governance/">Template 12: AI CI/CD governance checklist</a></li><li><a href="../../toolkit/cost-roi/">Template 13: AI cost and ROI calculator</a></li><li><a href="../../toolkit/production-monitoring/">Template 14: AI production monitoring checklist</a></li><li><a href="../../toolkit/incident-rollback/">Template 15: AI incident and rollback procedure</a></li><li><a href="../../toolkit/continuous-improvement/">Template 16: AI continuous improvement review</a></li></ol><p class="k">On this page</p><ol><li><a href="#purpose">Purpose</a></li><li><a href="#fields">Fields</a></li><li><a href="#instructions">Instructions</a></li><li><a href="#example-illustrative">Example (illustrative)</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../toolkit/">Toolkit</a> / Template 1</p>
+    <h1>Template 1: Application discovery questionnaire</h1>
+    <p class="summary">Everything a team must know about an application before anyone proposes AI for it: what it does, who depends on it, how it&#x27;s built and changed, and who still understands it.</p>
+    <div class="md">
+<h2 id="purpose">Purpose<a class="anchor" href="#purpose" title="Permanent link">#</a></h2>
+<p>To describe an existing application well enough that the board can judge an AI proposal for it. Most failed AI projects on legacy systems fail on something nobody wrote down: a nightly batch, an undocumented consumer, or the one person who knows the rules.</p>
+<p><strong>Stage:</strong> 1, Discovery (before G1). <strong>Owner:</strong> application owner (AO). <strong>Reviewed by:</strong> EA and OPS at G1.</p>
+<h2 id="fields">Fields<a class="anchor" href="#fields" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>app_id</td>
+<td>Application ID</td>
+<td>text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>The ID in the organization's application inventory</td>
+</tr>
+<tr>
+<td>app_name</td>
+<td>Application name</td>
+<td>text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+<tr>
+<td>business_purpose</td>
+<td>Business purpose</td>
+<td>long text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>What the business would lose if it stopped for a day, in two or three sentences</td>
+</tr>
+<tr>
+<td>business_owner</td>
+<td>Business process owner</td>
+<td>role</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>A named role, not a team</td>
+</tr>
+<tr>
+<td>app_owner</td>
+<td>Application owner</td>
+<td>role</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+<tr>
+<td>users</td>
+<td>Users and volumes</td>
+<td>long text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Who uses it, how many, and peak periods</td>
+</tr>
+<tr>
+<td>technology</td>
+<td>Technology stack</td>
+<td>list</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Languages, platforms, databases, hosting (cloud or on-premises)</td>
+</tr>
+<tr>
+<td>age</td>
+<td>Year first in production</td>
+<td>number</td>
+<td><span class="label l-optional">Optional</span></td>
+<td></td>
+</tr>
+<tr>
+<td>interfaces</td>
+<td>Inbound and outbound interfaces</td>
+<td>list</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Every system that sends to or reads from it, including files and batch jobs</td>
+</tr>
+<tr>
+<td>batch_schedule</td>
+<td>Batch and scheduled processing</td>
+<td>long text</td>
+<td><span class="label l-conditional">Conditional</span></td>
+<td>Mandatory if any batch runs; include timing windows</td>
+</tr>
+<tr>
+<td>data_classes</td>
+<td>Data classes held</td>
+<td>choice (D0 / D1 / D2 / D3 / D4)</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>The highest class, per the LIFT taxonomy</td>
+</tr>
+<tr>
+<td>system_of_record</td>
+<td>Is it a system of record?</td>
+<td>yes/no</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Whether other systems treat its data as the truth</td>
+</tr>
+<tr>
+<td>change_process</td>
+<td>How changes are made today</td>
+<td>long text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Source control, pipeline, test environments, release frequency</td>
+</tr>
+<tr>
+<td>documentation</td>
+<td>State of documentation</td>
+<td>choice (current / partial / outdated / none)</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+<tr>
+<td>knowledge_holders</td>
+<td>Knowledge holders</td>
+<td>list</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Named roles who understand the business rules, and whether they're near retirement or leaving</td>
+</tr>
+<tr>
+<td>known_pain</td>
+<td>Known problems</td>
+<td>long text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Incidents, backlog, slow changes, costs; facts, not opinions</td>
+</tr>
+<tr>
+<td>regulatory</td>
+<td>Regulatory scope</td>
+<td>long text</td>
+<td><span class="label l-conditional">Conditional</span></td>
+<td>Mandatory if any law or regulator applies to the application or its data</td>
+</tr>
+<tr>
+<td>salesforce</td>
+<td>Salesforce involvement</td>
+<td>yes/no</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Triggers the SF and SFTA roles</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="instructions">Instructions<a class="anchor" href="#instructions" title="Permanent link">#</a></h2>
+<ol>
+<li>Fill it in with the people who run the application, not from the inventory alone.</li>
+<li>List every interface, including the ones "nobody uses any more". Unused interfaces are confirmed from logs, not memory.</li>
+<li>Write facts about pain points, such as incident counts, backlog size and cycle times, so the baseline (Template 2) can measure them.</li>
+<li>If a field can't be answered, write why. "Unknown" is a finding that goes to G1.</li>
+</ol>
+<h2 id="example-illustrative">Example (illustrative)<a class="anchor" href="#example-illustrative" title="Permanent link">#</a></h2>
+<p><em>Corvalle Bank is fictional. Every value is illustrative.</em></p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application ID</td>
+<td>CB-0042</td>
+</tr>
+<tr>
+<td>Application name</td>
+<td>Deposit ledger (DLG)</td>
+</tr>
+<tr>
+<td>Business purpose</td>
+<td>Posts every deposit and withdrawal for retail accounts and produces end-of-day balances. If it stopped for a day, branch and online balances would be wrong and interest wouldn't accrue.</td>
+</tr>
+<tr>
+<td>Business process owner</td>
+<td>Head of Retail Deposit Operations</td>
+</tr>
+<tr>
+<td>Application owner</td>
+<td>Core Banking Platform Manager</td>
+</tr>
+<tr>
+<td>Users and volumes</td>
+<td>No direct users; read by 14 systems; about 2 million postings on a normal day, three times that at month-end</td>
+</tr>
+<tr>
+<td>Technology stack</td>
+<td>COBOL, CICS, VSAM files, DB2, JCL batch, on-premises mainframe</td>
+</tr>
+<tr>
+<td>Year first in production</td>
+<td>1991</td>
+</tr>
+<tr>
+<td>Inbound and outbound interfaces</td>
+<td>Card switch (inbound file), online banking (CICS transaction), general ledger (outbound batch file), statements (outbound), regulatory reporting (outbound), 9 others listed in the attachment</td>
+</tr>
+<tr>
+<td>Batch and scheduled processing</td>
+<td>End-of-day batch 22:00–02:30; month-end interest run adds 90 minutes</td>
+</tr>
+<tr>
+<td>Data classes held</td>
+<td>D3</td>
+</tr>
+<tr>
+<td>Is it a system of record?</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>How changes are made today</td>
+<td>Source in a library manager; four releases a year; one shared test environment booked weeks ahead</td>
+</tr>
+<tr>
+<td>State of documentation</td>
+<td>outdated</td>
+</tr>
+<tr>
+<td>Knowledge holders</td>
+<td>Two senior engineers who know the interest rules; one plans to retire within 18 months</td>
+</tr>
+<tr>
+<td>Known problems</td>
+<td>Each interest-rule change takes about 11 weeks; 6 production incidents last year traced to batch timing</td>
+</tr>
+<tr>
+<td>Regulatory scope</td>
+<td>Banking regulator record-keeping; deposit insurance reporting; privacy law</td>
+</tr>
+<tr>
+<td>Salesforce involvement</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+    </div>
+    <div class="downloads"><b>Download this template</b><a href="../../toolkit/01-application-discovery.md" download>Markdown</a><a href="../../toolkit/01-application-discovery.schema.json" download>JSON Schema</a></div><nav class="pager" aria-label="Previous and next"><a class="next" href="../../toolkit/legacy-assessment/"><span class="k">Next &#8594;</span>Template 2: Legacy application assessment checklist</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

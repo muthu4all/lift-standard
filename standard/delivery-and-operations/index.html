@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Delivery and operations · LIFT</title>
+<meta name="description" content="An AI-aware pipeline that guards prompts, models, tools, permissions and data as well as code; what production deployment requires; and how far AI may go in running production, from read-only investigation to bounded, reversible automation.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/standard/delivery-and-operations/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Delivery and operations · LIFT">
+<meta property="og:description" content="An AI-aware pipeline that guards prompts, models, tools, permissions and data as well as code; what production deployment requires; and how far AI may go in running production, from read-only investigation to bounded, reversible automation.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/standard/delivery-and-operations/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/" aria-current="page">Standard</a></li>
+    <li><a class="link" href="../../board/">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Standard</p><ol><li><a href="../../standard/foundations/">Foundations</a></li><li><a href="../../standard/taxonomy/">Definitions and taxonomy</a></li><li><a href="../../standard/governance/">Governance</a></li><li><a href="../../standard/maturity-and-assessment/">Maturity, assessment and prioritization</a></li><li><a href="../../standard/architecture/">Reference architecture and integration patterns</a></li><li><a href="../../standard/lifecycle/">The adoption lifecycle</a></li><li><a href="../../standard/engineering-quality-security/">Engineering, quality and security</a></li><li><a href="../../standard/delivery-and-operations/" aria-current="page">Delivery and operations</a></li><li><a href="../../standard/economics-and-organization/">Economics and organization</a></li><li><a href="../../standard/roadmap-and-close/">Roadmap, improvement and the board&#x27;s recommendation</a></li><li><a href="../../standard/appendices/">Appendices</a></li></ol><p class="k">On this page</p><ol><li><a href="#21-ai-aware-cicd">21. AI-aware CI/CD</a></li><li><a href="#22-production-deployment-standards">22. Production deployment standards</a></li><li><a href="#23-ai-operations-and-maintenance">23. AI operations and maintenance</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../standard/">Standard</a> / §21–23</p>
+    <h1>Delivery and operations</h1>
+    <p class="summary">An AI-aware pipeline that guards prompts, models, tools, permissions and data as well as code; what production deployment requires; and how far AI may go in running production, from read-only investigation to bounded, reversible automation.</p>
+    <div class="md">
+<h2 id="21-ai-aware-cicd">21. AI-aware CI/CD<a class="anchor" href="#21-ai-aware-cicd" title="Permanent link">#</a></h2>
+<figure class="figure"><div class="canvas"><svg viewBox="0 0 900 500" role="img" aria-label="Five kinds of change, code, prompt, model, tool or permission, and data or index, all pass build and security checks, evaluation and adversarial tests, a permission and cost check and human approval, then a staged rollout that rolls back automatically on a stop condition" xmlns="http://www.w3.org/2000/svg"><text x="20" y="34" font-size="22" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Every change that can alter behavior takes the same road.</text><rect x="20" y="66" width="196" height="58" rx="10" style="fill:var(--gray-soft);stroke:var(--gray)" stroke-width="2"/><text x="118" y="102" font-size="18" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Code</text><path d="M218 95 L262 238" style="stroke:var(--ink-2)" stroke-width="2" fill="none"/><path d="M262 238 L253.8 229.2 L263.8 226.1 Z" style="fill:var(--ink-2)"/><rect x="20" y="140" width="196" height="58" rx="10" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="118" y="176" font-size="18" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Prompt</text><path d="M218 169 L262 238" style="stroke:var(--ink-2)" stroke-width="2" fill="none"/><path d="M262 238 L251.8 231.7 L260.6 226.1 Z" style="fill:var(--ink-2)"/><rect x="20" y="214" width="196" height="58" rx="10" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="118" y="250" font-size="18" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Model</text><path d="M218 243 L262 238" style="stroke:var(--ink-2)" stroke-width="2" fill="none"/><path d="M262 238 L251.9 244.4 L250.7 234.0 Z" style="fill:var(--ink-2)"/><rect x="20" y="288" width="196" height="58" rx="10" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="118" y="324" font-size="18" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Tool or permission</text><path d="M218 317 L262 238" style="stroke:var(--ink-2)" stroke-width="2" fill="none"/><path d="M262 238 L261.3 250.0 L252.2 244.9 Z" style="fill:var(--ink-2)"/><rect x="20" y="362" width="196" height="58" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="118" y="398" font-size="18" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Data or index</text><path d="M218 391 L262 238" style="stroke:var(--ink-2)" stroke-width="2" fill="none"/><path d="M262 238 L264.0 249.8 L254.0 246.9 Z" style="fill:var(--ink-2)"/><rect x="266" y="200" width="116" height="78" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="324" y="234" font-size="17" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Build, test,</text><text x="324" y="258" font-size="17" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">security</text><path d="M383 239 L396 239" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M396 239 L385.2 244.2 L385.2 233.8 Z" style="fill:var(--ink-2)"/><rect x="398" y="200" width="116" height="78" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="456" y="234" font-size="17" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Evaluation +</text><text x="456" y="258" font-size="17" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">adversarial</text><path d="M515 239 L528 239" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M528 239 L517.2 244.2 L517.2 233.8 Z" style="fill:var(--ink-2)"/><rect x="530" y="200" width="116" height="78" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="588" y="234" font-size="17" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Permission</text><text x="588" y="258" font-size="17" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">diff, cost</text><path d="M647 239 L660 239" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M660 239 L649.2 244.2 L649.2 233.8 Z" style="fill:var(--ink-2)"/><rect x="662" y="200" width="116" height="78" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="720" y="234" font-size="17" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Human</text><text x="720" y="258" font-size="17" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">approval</text><path d="M797 239 L810 239" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M810 239 L799.2 244.2 L799.2 233.8 Z" style="fill:var(--ink-2)"/><rect x="812" y="190" width="78" height="98" rx="10" style="fill:var(--acc);stroke:var(--acc)" stroke-width="2"/><text x="851" y="232" font-size="16" font-weight="700" text-anchor="middle" style="fill:var(--paper);font-family:var(--f-sans)">Staged</text><text x="851" y="254" font-size="16" font-weight="700" text-anchor="middle" style="fill:var(--paper);font-family:var(--f-sans)">rollout</text><path d="M851 290 L851 360 L332 360 L332 282" fill="none" style="stroke:var(--red)" stroke-width="2.5" stroke-dasharray="7 6"/><path d="M332 296 L332 282" style="stroke:var(--red)" stroke-width="2.5" fill="none"/><path d="M332 282 L337.2 292.8 L326.8 292.8 Z" style="fill:var(--red)"/><text x="592" y="386" font-size="17" font-weight="650" text-anchor="middle" style="fill:var(--red);font-family:var(--f-sans)">stop condition → automatic rollback to the pinned prior version</text><text x="20" y="470" font-size="17" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">A model update by the provider is a model change, even when nothing in the repository changed.</text></svg></div><figcaption>Five kinds of change, one pipeline. Each kind needs its own re-evaluation and approver.</figcaption></figure>
+<h3 id="211-everything-that-changes-behavior-goes-through-the-pipeline">21.1 Everything that changes behavior goes through the pipeline<a class="anchor" href="#211-everything-that-changes-behavior-goes-through-the-pipeline" title="Permanent link">#</a></h3>
+<p>Code, prompts and context templates, model configuration (with <strong>pinned</strong> model identifiers and a fallback), tool definitions, permission manifests, evaluation suites and test sets, and index configuration are versioned in source control and released together under one release record. Nothing is edited in production. "Latest" is not a version. <span class="label l-mandatory">Mandatory</span></p>
+<h3 id="212-what-ai-may-and-may-never-do-in-the-pipeline">21.2 What AI may and may never do in the pipeline<a class="anchor" href="#212-what-ai-may-and-may-never-do-in-the-pipeline" title="Permanent link">#</a></h3>
+<p>AI may explain findings and failures, act as a second reviewer, draft tests and release notes, prioritize test runs, triage scan results, act as a calibrated evaluation grader, and watch canary metrics. AI may <strong>never</strong> suppress or close a security finding, approve or merge, change build or pipeline definitions unreviewed, add dependencies outside the allow-list, skip or delete failing tests, lower a threshold, approve a deployment, or promote a rollout past a stop condition. <span class="label l-mandatory">Mandatory</span></p>
+<h3 id="213-eight-gates">21.3 Eight gates<a class="anchor" href="#213-eight-gates" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Passes when</th>
+<th>Applies to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Build and test</td>
+<td>Reproducible build; tests pass</td>
+<td>All</td>
+</tr>
+<tr>
+<td>2 Security</td>
+<td>No unresolved new critical or high findings; secrets clean; dependencies allowed; license scan</td>
+<td>All</td>
+</tr>
+<tr>
+<td>3 Evaluation</td>
+<td>Held-out evaluation meets recorded thresholds; no dimension regresses beyond tolerance</td>
+<td>Changes to prompts, models, tools, retrieval or the code around them</td>
+</tr>
+<tr>
+<td>4 Adversarial</td>
+<td>Injection, leakage and tool-misuse suites pass</td>
+<td>Medium and above; every prompt, tool or permission change</td>
+</tr>
+<tr>
+<td>5 Permission diff</td>
+<td>Manifest changes shown as a diff and approved by APPSEC (and AO for writes to a system of record)</td>
+<td>Any permission change</td>
+</tr>
+<tr>
+<td>6 Cost</td>
+<td>Cost per task within the G4 ceiling</td>
+<td>Model or prompt changes</td>
+</tr>
+<tr>
+<td>7 Approval</td>
+<td>Human approval under change management</td>
+<td>All production releases</td>
+</tr>
+<tr>
+<td>8 Staged rollout</td>
+<td>Canary or percentage rollout behind a flag, with automatic rollback</td>
+<td>P and O use cases</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="214-five-kinds-of-change">21.4 Five kinds of change<a class="anchor" href="#214-five-kinds-of-change" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Re-evaluation</th>
+<th>Approval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application code</td>
+<td>Evaluation suite if AI inputs, outputs or tools are touched</td>
+<td>Normal change approval</td>
+</tr>
+<tr>
+<td>Prompt</td>
+<td>Full evaluation and adversarial suites; no prompt change is "trivial"</td>
+<td>DEV or AIA reviewer; UCO if user-visible behavior changes</td>
+</tr>
+<tr>
+<td>Model (including a provider-side update or deprecation)</td>
+<td>Evaluation, adversarial, performance and cost</td>
+<td>AIA + QA; board for High and Critical</td>
+</tr>
+<tr>
+<td>Tool or permission</td>
+<td>Adversarial and permission tests; risk class re-checked</td>
+<td>APPSEC + AO; board if class or autonomy rises (a step up is a stage-5 redesign)</td>
+</tr>
+<tr>
+<td>Data or index</td>
+<td>Groundedness and retrieval evaluation; permission inheritance re-tested</td>
+<td>DATA + DG</td>
+</tr>
+</tbody>
+</table></div>
+<p>Re-evaluation is automated in the pipeline before Level 3 is claimed (§11). The cost of evaluation per change is measured as part of running cost (§24).</p>
+<p><em>Why: <a href="../../board/cicd-and-operations/">Sitting 9</a>.</em></p>
+<h2 id="22-production-deployment-standards">22. Production deployment standards<a class="anchor" href="#22-production-deployment-standards" title="Permanent link">#</a></h2>
+<p>Before G5, for every production use case: <span class="label l-mandatory">Mandatory</span>
+1. Controls for the risk class are in place, each with evidence (§20.4).
+2. Release evaluation and, for Medium and above, adversarial testing have passed on the release candidate.
+3. The register entry is complete with versions and the off switch.
+4. Runbooks and the AI incident procedure (Template 15) exist and have been rehearsed.
+5. <strong>OPS tests the off switch itself</strong>, and for Medium and above runs a <strong>model-unavailability drill</strong>. <em>(RT5.)</em>
+6. Monitoring and alerts from Template 14 are live; costs are tagged; the hard budget ceiling is set.
+7. Capacity and provider rate limits are checked against peak, not average.
+8. Support teams are briefed; users are told what's changing and, where required, that they're dealing with AI.
+9. High and Critical: a shadow run has been completed.
+10. User-facing changes: accessibility tested.
+11. Rollback to the pinned prior version has been tested once.
+12. <strong>OPS accepts.</strong> Without OPS acceptance, nothing deploys.</p>
+<p>Rollout is staged with stop conditions. Provider deprecation notices are tracked as planned model changes with a date. <span class="label l-mandatory">Mandatory</span></p>
+<h2 id="23-ai-operations-and-maintenance">23. AI operations and maintenance<a class="anchor" href="#23-ai-operations-and-maintenance" title="Permanent link">#</a></h2>
+<h3 id="231-production-action-levels">23.1 Production action levels<a class="anchor" href="#231-production-action-levels" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Examples</th>
+<th>Approval</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R0</strong> Read-only investigation</td>
+<td>Read logs, metrics, traces, tickets, runbooks</td>
+<td>Access approved once by AO and SEC</td>
+<td>Access log</td>
+</tr>
+<tr>
+<td><strong>R1</strong> Suggested change</td>
+<td>"Restart service X", "roll back release 4.2"</td>
+<td>None for the suggestion; the person acting follows change rules</td>
+<td>Suggestion, reason and outcome logged</td>
+</tr>
+<tr>
+<td><strong>R2</strong> Low-risk reversible change</td>
+<td>Restart a stateless service; re-queue a failed job; scale within limits</td>
+<td>The runbook is approved under change management (OPS + AO); each run is automatic within it</td>
+<td>Execution log, health check, rollback if any, announcement</td>
+</tr>
+<tr>
+<td><strong>R3</strong> High-risk modification</td>
+<td>Configuration, data fixes, schema, security settings, deployments</td>
+<td><strong>Never by AI alone.</strong> A person executes or approves each step</td>
+<td>Change record with the human approver</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="232-every-consequential-action-mandatory">23.2 Every consequential action <span class="label l-mandatory">Mandatory</span><a class="anchor" href="#232-every-consequential-action-mandatory" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Authorized</strong> at the time, by the control plane, for this identity, tool and limit.</li>
+<li><strong>Traceable</strong> to the request, inputs, component versions, the policy that allowed it and the accountable person.</li>
+<li><strong>Recoverable</strong>: the undo is known before it runs; irreversible actions need a second key first.</li>
+</ul>
+<h3 id="233-activities">23.3 Activities<a class="anchor" href="#233-activities" title="Permanent link">#</a></h3>
+<p>Incident classification and priority (R1; P1 routing stays rule-based), root-cause suggestions (R0–R1), log summarization (R0, logs by reference), knowledge retrieval from reviewed articles only (R0), problem clustering (R1), ticket routing (R2 within routing rules), runbook recommendations (R1), controlled automation (R2 only), alert correlation (R1; suppression rules R2 only if pre-approved and logged).</p>
+<h3 id="234-circuit-breakers-and-budget-ceilings-mandatory">23.4 Circuit breakers and budget ceilings <span class="label l-mandatory">Mandatory</span><a class="anchor" href="#234-circuit-breakers-and-budget-ceilings-mandatory" title="Permanent link">#</a></h3>
+<ul>
+<li>An R2 runbook that runs more often than its expected rate stops itself and pages a person.</li>
+<li>Each use case has a <strong>hard budget ceiling</strong> at the control plane, set by FIN at G4. At the ceiling it degrades automatically, as its design states, and pages the owner. Raising the ceiling is a logged FIN decision. <em>(RT9.)</em></li>
+</ul>
+<h3 id="235-incidents">23.5 Incidents<a class="anchor" href="#235-incidents" title="Permanent link">#</a></h3>
+<p>AI incidents follow the organization's incident process plus Template 15: degrade or switch off first, hold pending actions, roll back the changed artifact, confirm the legacy path, remedy those affected, find the cause in a blameless review, and re-enable by a logged decision. SEC becomes accountable for security incidents.</p>
+    </div>
+    <div class="downloads"><b>The whole standard in one file</b><a href="../../LIFT-standard-1.0.md" download>Markdown, LIFT 1.0</a></div><nav class="pager" aria-label="Previous and next"><a class="prev" href="../../standard/engineering-quality-security/"><span class="k">&#8592; Previous</span>Engineering, quality and security</a><a class="next" href="../../standard/economics-and-organization/"><span class="k">Next &#8594;</span>Economics and organization</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

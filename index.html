@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LIFT · enterprise AI adoption and legacy modernization standard</title>
+<meta name="description" content="An open, vendor-neutral standard by Muthukumar Subramanian for bringing AI into existing applications and their lifecycle: assess, prioritize, fit, run and measure, with a board that argues before it decides. Draft in progress.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Bring AI into the systems you already own. Measured.">
+<meta property="og:description" content="LIFT: an open standard for AI adoption in existing applications. Look, Identify, Fit, Tend.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/home.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/home.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="./" aria-current="page">Overview</a></li>
+    <li><a class="link" href="standard/">Standard</a></li>
+    <li><a class="link" href="board/">Board record</a></li>
+    <li><a class="link" href="toolkit/">Toolkit</a></li>
+    <li><a class="link" href="calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<section class="hero">
+  <div>
+    <span class="eyebrow">Open standard · version 1.0</span>
+    <h1>Bring AI into the systems you <span class="hl">already own</span>. Measured.</h1>
+    <p class="lede">Most organizations won't rebuild their applications for AI. They'll add it to what they run today: to the code, the tests, the releases, the support desk and the workflows. LIFT is an open, vendor-neutral standard for doing that one gated step at a time. Each step has a baseline before it starts, a cost ceiling, an owner, and an off switch that leaves the application running.</p>
+    <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+    <div class="actions">
+      <a class="btn primary" href="standard/">Read the standard</a>
+      <a class="btn" href="board/">How the board decided it</a>
+    </div>
+  </div>
+  <figure class="hero-fig"><svg viewBox="0 0 720 560" role="img" aria-label="LIFT: four phases, Look, Identify, Fit and Tend, rising over an existing application that keeps running, with a gate between each phase" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="480" width="680" height="66" rx="12" style="fill:var(--gray-soft);stroke:var(--gray)" stroke-width="2"/><text x="360.0" y="510" font-size="24" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Your existing application</text><text x="360.0" y="535" font-size="19" font-weight="400" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-sans)">keeps running at every step</text><rect x="20" y="330" width="170" height="140" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="36" y="380" font-size="46" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">L</text><text x="76" y="374" font-size="24" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Look</text><text x="38" y="412" font-size="18" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">1 Discovery</text><text x="38" y="442" font-size="18" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">2 Baseline</text><circle cx="190" cy="254" r="11" style="fill:var(--sheet);stroke:var(--ink-2)" stroke-width="2"/><path d="M186 254 l3 4 l6 -8" fill="none" style="stroke:var(--ink-2)" stroke-width="2.4"/><rect x="190" y="250" width="170" height="220" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="206" y="300" font-size="46" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">I</text><text x="246" y="294" font-size="24" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Identify</text><text x="208" y="332" font-size="18" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">3 Find uses</text><text x="208" y="362" font-size="18" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">4 Rank</text><circle cx="360" cy="174" r="11" style="fill:var(--sheet);stroke:var(--ink-2)" stroke-width="2"/><path d="M356 174 l3 4 l6 -8" fill="none" style="stroke:var(--ink-2)" stroke-width="2.4"/><rect x="360" y="170" width="170" height="300" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="376" y="220" font-size="46" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">F</text><text x="416" y="214" font-size="24" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Fit</text><text x="378" y="252" font-size="18" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">5 Design</text><text x="378" y="282" font-size="18" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">6 Proof</text><text x="378" y="312" font-size="18" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">7 Pilot</text><circle cx="530" cy="94" r="11" style="fill:var(--sheet);stroke:var(--ink-2)" stroke-width="2"/><path d="M526 94 l3 4 l6 -8" fill="none" style="stroke:var(--ink-2)" stroke-width="2.4"/><rect x="530" y="90" width="170" height="380" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="546" y="140" font-size="46" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">T</text><text x="586" y="134" font-size="24" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Tend</text><text x="548" y="172" font-size="18" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">8 Ready</text><text x="548" y="202" font-size="18" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">9 Deploy</text><text x="548" y="232" font-size="18" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">10 Monitor</text><text x="548" y="262" font-size="18" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">11 Retire</text><circle cx="680" cy="64" r="14" style="fill:var(--amber)"/><text x="658" y="70" font-size="18" font-weight="650" text-anchor="end" style="fill:var(--amber-ink);font-family:var(--f-sans)">AI, measured</text><text x="30" y="40" font-size="22" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Each step up is gated.</text><text x="30" y="68" font-size="19" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">Each gate needs evidence,</text><text x="30" y="92" font-size="19" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">not enthusiasm.</text></svg>
+    <figcaption>LIFT rises in four gated phases over an application that keeps running. Amber marks the AI.</figcaption>
+  </figure>
+</section>
+
+<section class="block" aria-labelledby="sim-h">
+  <div class="note sim"><p style="margin:0"><b>How this standard was written.</b> A simulated board of business, governance and engineering roles argued each part before deciding it. Its members are constructed professional perspectives, not real people. No organization took part or endorses the result. The disagreements are kept in the record, because a standard that hides its trade-offs can't be trusted. <a href="board/">Read the record</a>.</p></div>
+</section>
+
+<section class="block" id="phases" aria-labelledby="ph-h">
+  <div class="head">
+    <span class="eyebrow">The lifecycle</span>
+    <h2 id="ph-h">Look. Identify. Fit. Tend.</h2>
+    <p>Eleven stages in four phases. A small, low-risk use case takes the light path through them; a high-risk one takes every gate.</p>
+  </div>
+  <ol class="phases">
+    <li><span class="big">L</span><h3>Look</h3><p>Know the application and measure it before anything changes.</p><ol><li>Discovery</li><li>Baseline</li></ol></li>
+    <li><span class="big">I</span><h3>Identify</h3><p>Find the real bottlenecks and rank them, with risk gates that a big promised saving can't buy past.</p><ol start="3"><li>Opportunities</li><li>Prioritization</li></ol></li>
+    <li><span class="big">F</span><h3>Fit</h3><p>Choose the simplest design that works (often not a model), then prove it small and pilot it.</p><ol start="5"><li>Solution design</li><li>Proof of concept</li><li>Controlled pilot</li></ol></li>
+    <li><span class="big">T</span><h3>Tend</h3><p>Release it through the pipelines you already have, watch it, and retire it when it stops earning its place.</p><ol start="8"><li>Production readiness</li><li>Deployment</li><li>Monitor and optimize</li><li>Retire or replace</li></ol></li>
+  </ol>
+</section>
+
+<section class="block" aria-labelledby="pr-h">
+  <div class="head">
+    <span class="eyebrow">What version 1.0 holds</span>
+    <h2 id="pr-h">A standard you can run, not a white paper</h2>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h3>Governance</h3><p>A board charter, a quorum built on roles rather than head count, risk holds that can't be outvoted or left open forever, and a record of every decision with its dissent.</p></div>
+    <div class="card"><h3>Architecture</h3><p>A six-layer reference architecture that works with any vendor, and three ways to integrate: a non-invasive sidecar, APIs and events, and deeper modernization.</p></div>
+    <div class="card"><h3>Process</h3><p>Eleven lifecycle stages, each with entry and exit criteria, owners, outputs and an approval authority.</p></div>
+    <div class="card"><h3>Engineering</h3><p>Rules for AI in requirements, code, review, bug fixing, tests and documentation, separating assistance from autonomous action.</p></div>
+    <div class="card"><h3>Controls</h3><p>Risk classes with mandatory controls, AI-aware CI/CD that versions prompts, models, tools and permissions separately, and an off switch for every AI feature.</p></div>
+    <div class="card"><h3>Economics and toolkit</h3><p>Formulas for return, payback and cost per successful task, a rule that freed capacity isn't cash, and sixteen templates with worked examples.</p></div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="st-h">
+  <div class="head">
+    <span class="eyebrow">Status</span>
+    <h2 id="st-h">Built in the order the board decided</h2>
+    <p>The board can't write the architecture before it has chosen its engineers, or approve the standard before its red team has attacked it. So the record grew in that order, and version 1.0 was adopted on 15 December 2026.</p>
+  </div>
+  <ul class="status-list">
+    <li><span class="st done">Done</span><span><b>Parts A–B:</b> the board, its charter and quorum, the first deliberation and the engineering members.</span></li>
+    <li><span class="st done">Done</span><span><b>Parts C–E:</b> what AI adoption means, the taxonomy and maturity model, the reference architecture and its three patterns, and the eleven-stage lifecycle with its gates and Lite path.</span></li>
+    <li><span class="st done">Done</span><span><b>Parts F–H:</b> AI in engineering, quality and evaluation, security risks and the four risk classes, the off switch, AI-aware CI/CD and production actions.</span></li>
+    <li><span class="st done">Done</span><span><b>Parts I–K:</b> the economics model with nine formulas and a <a href="calculator/">calculator</a>, the operating model and RACI, one standard across technologies, and the <a href="toolkit/">sixteen templates</a>.</span></li>
+    <li><span class="st done">Done</span><span><b>Parts L–M:</b> the <a href="board/red-team/">red team</a> and its fourteen changes, <a href="board/final-decision/">each member's final position</a>, and <a href="standard/">the standard in 31 sections</a> with its roadmap and sources.</span></li>
+  </ul>
+</section>
+
+<section class="block" aria-labelledby="fit-h">
+  <div class="head">
+    <span class="eyebrow">Part of the Architecture Atlas</span>
+    <h2 id="fit-h">One standard over the Atlas</h2>
+    <p>LIFT stands on its own and names no vendor. Where an Atlas framework already does one of its steps in depth, LIFT points to it as one way to do that step, never as the only one.</p>
+  </div>
+  <div class="grid g2 fit">
+    <a class="card" href="https://muthu4all.github.io/load-bearing/"><span class="eyebrow">Look</span><h3 style="margin-top:10px">Load-Bearing</h3><p>Survey an existing application before AI agents lean on it: ten checks, a verdict and a free scanner.</p><span class="go">Open &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/proof-before-price/"><span class="eyebrow">Fit</span><h3 style="margin-top:10px">Proof Before Price</h3><p>Choose an AI solution on a working preview scored on hidden tests, and read the price last.</p><span class="go">Open &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/compile-once-enterprise/"><span class="eyebrow">Fit</span><h3 style="margin-top:10px">Compile-Once Enterprise</h3><p>Where code beats a model: the model builds small, tested programs, and plain code runs them.</p><span class="go">Open &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/proven-autonomy/"><span class="eyebrow">Tend</span><h3 style="margin-top:10px">Proven Autonomy</h3><p>How much an AI agent may do alone, earned per kind of action from its track record.</p><span class="go">Open &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/agent-motifs/"><span class="eyebrow">Controls</span><h3 style="margin-top:10px">Agent Motifs</h3><p>Small, reusable circuits such as a second key, a shadow run and a fallback ladder.</p><span class="go">Open &#8594;</span></a>
+    <div class="card"><span class="eyebrow">Tend · coming 2 Jan</span><h3 style="margin-top:10px">Accountability and appeals</h3><p>Who answers for an AI agent's action, and how the person affected contests it.</p></div>
+  </div>
+</section>
+
+<aside class="wwm" aria-label="Work with me"><p><strong>Bringing AI into applications you've run for years?</strong> I help teams set up the board, take the first use cases through the gates and measure what changed.</p>
+<a class="btn primary" href="https://muthu4all.github.io/#work-with-me">Work with me &#8594;</a></aside>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

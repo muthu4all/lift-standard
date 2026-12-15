@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sitting 10: what AI really costs and returns · LIFT</title>
+<meta name="description" content="One economics model for every AI use case: the full cost of ownership, the benefits that count as money and the ones that don&#x27;t, nine formulas, a before-and-after method, the cases where AI adds cost, and the conditions under which a project shouldn&#x27;t use AI at all.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/board/economics/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Sitting 10: what AI really costs and returns · LIFT">
+<meta property="og:description" content="One economics model for every AI use case: the full cost of ownership, the benefits that count as money and the ones that don&#x27;t, nine formulas, a before-and-after method, the cases where AI adds cost, and the conditions under which a project shouldn&#x27;t use AI at all.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/board/economics/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/">Standard</a></li>
+    <li><a class="link" href="../../board/" aria-current="page">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Board record</p><ol><li><a href="../../board/board-and-charter/">Sitting 1: the board and its charter</a></li><li><a href="../../board/first-deliberation/">Sitting 2: the first deliberation</a></li><li><a href="../../board/engineering-board/">Sitting 3: choosing the engineers</a></li><li><a href="../../board/what-adoption-means/">Sitting 4: what AI adoption means</a></li><li><a href="../../board/reference-architecture/">Sitting 5: the reference architecture</a></li><li><a href="../../board/lifecycle/">Sitting 6: the lifecycle and its gates</a></li><li><a href="../../board/engineering-standard/">Sitting 7: AI in engineering</a></li><li><a href="../../board/quality-and-security/">Sitting 8: quality, security and risk</a></li><li><a href="../../board/cicd-and-operations/">Sitting 9: AI-aware CI/CD and operations</a></li><li><a href="../../board/economics/" aria-current="page">Sitting 10: what AI really costs and returns</a></li><li><a href="../../board/operating-model/">Sitting 11: who does what</a></li><li><a href="../../board/toolkit/">Sitting 12: one standard, many technologies</a></li><li><a href="../../board/red-team/">Sitting 13: the red team</a></li><li><a href="../../board/final-decision/">Sitting 14: the final decision</a></li></ol><p class="k">On this page</p><ol><li><a href="#1-the-argument-fin-started">1. The argument FIN started</a></li><li><a href="#2-the-full-cost-of-ownership">2. The full cost of ownership</a></li><li><a href="#3-the-benefits">3. The benefits</a></li><li><a href="#4-the-nine-formulas">4. The nine formulas</a></li><li><a href="#5-the-before-and-after-method">5. The before-and-after method</a></li><li><a href="#6-when-ai-adds-cost-instead">6. When AI adds cost instead</a></li><li><a href="#7-when-not-to-use-ai">7. When not to use AI</a></li><li><a href="#8-decisions">8. Decisions</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../board/">Board record</a> / Part I</p>
+    <h1>Sitting 10: what AI really costs and returns</h1>
+    <p class="summary">One economics model for every AI use case: the full cost of ownership, the benefits that count as money and the ones that don&#x27;t, nine formulas, a before-and-after method, the cases where AI adds cost, and the conditions under which a project shouldn&#x27;t use AI at all.</p>
+    <div class="md">
+<blockquote>
+<p><strong>About this record.</strong> The LIFT board is a <em>simulated</em> panel of constructed professional roles. This record is a structured argument, not the minutes of a real meeting. Every number in the examples is illustrative.</p>
+</blockquote>
+<p><strong>Quorum check.</strong> 17 voting members present. FinOps attended as a specialist (its trigger applies). DATA and SRE advised. AUD observed.</p>
+<h2 id="1-the-argument-fin-started">1. The argument FIN started<a class="anchor" href="#1-the-argument-fin-started" title="Permanent link">#</a></h2>
+<p><strong>FIN</strong> opened with a complaint the board had heard in Sitting 2:</p>
+<blockquote>
+<p>Every AI proposal I see says it "saves 30% of developer time". Then the budget doesn't change, nobody leaves, nothing ships faster, and the invoice from the model provider is new. Time saved isn't money saved. I want a model that says which is which.</p>
+</blockquote>
+<ul>
+<li><strong>CTO</strong> pushed back: "Capacity matters even when it isn't cash. If my team clears a backlog that's blocked two releases, that's real value."</li>
+<li><strong>FIN:</strong> "Agreed. So report it as capacity, and say what it was used for. Just don't add it to the savings line."</li>
+<li><strong>PPL</strong> raised a different worry: "If 'converting capacity to cash' means cutting jobs, say so openly. Don't hide it inside a formula."</li>
+<li><strong>BPO</strong> pointed out that some benefits aren't hours at all. A shorter claim cycle means customers get paid sooner and complain less.</li>
+</ul>
+<p><strong>Decision I1</strong> <em>(17–0)</em>: LIFT reports <strong>three kinds of benefit, never added together</strong>:</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>What it is</th>
+<th>How it's counted</th>
+<th>Example (illustrative)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cash benefit</strong></td>
+<td>Money that leaves or enters the books differently</td>
+<td>In net savings and ROI</td>
+<td>A contractor budget not renewed; a license retired; fewer refunds paid</td>
+</tr>
+<tr>
+<td><strong>Converted capacity</strong></td>
+<td>Hours released <em>and</em> redeployed to named work with evidence</td>
+<td>In net savings and ROI, at the loaded rate, only for the hours shown to be redeployed</td>
+<td>300 test hours a quarter moved to a named regulatory project that would otherwise have needed a hire</td>
+</tr>
+<tr>
+<td><strong>Released capacity</strong></td>
+<td>Hours released with no evidence of what they became</td>
+<td>Reported separately, <strong>never</strong> in net savings or ROI</td>
+<td>"Developers spend about 15% less time on boilerplate"</td>
+</tr>
+</tbody>
+</table></div>
+<p>How capacity is converted is a management decision, and it's stated in the business case. Where conversion means fewer roles, the case says so plainly, and PPL reviews it before G2.</p>
+<h2 id="2-the-full-cost-of-ownership">2. The full cost of ownership<a class="anchor" href="#2-the-full-cost-of-ownership" title="Permanent link">#</a></h2>
+<p>The board split the prompt's eighteen cost items into three groups, so nobody can claim the cost of a pilot as the cost of running in production.</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Items</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>One-time</strong></td>
+<td>Data preparation; integration; development; initial evaluation sets; security review and threat model; training; change management; migration of existing work</td>
+<td>Counted in payback</td>
+</tr>
+<tr>
+<td><strong>Running</strong></td>
+<td>Model licensing; API usage and inference; GPU and compute; hosting; storage; monitoring and observability; <strong>human review</strong>; evaluation reruns on change (Sitting 9, H4); governance (register, board time, audits); ongoing maintenance of prompts, tools and indexes; support</td>
+<td>Human review is often the largest running cost, and the most often left out</td>
+</tr>
+<tr>
+<td><strong>Contingent</strong></td>
+<td>Vendor dependency (price changes, deprecations); migration and exit costs; cost of AI-related failures (formula 9)</td>
+<td>Recorded as a range with a likelihood, reviewed at every G6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>FinOps added three rules</strong> <em>(decision I2, 17–0)</em>:
+1. <strong>Costs are tagged per use case</strong> at the control plane, so inference spend can be traced to a register entry. Untagged spend is reported as a finding. <span class="label l-mandatory">Mandatory</span> at maturity Level 2 and above.
+2. <strong>Shared costs are allocated</strong> by a stated key (calls, tokens, or users) that doesn't change without FIN's approval. <span class="label l-mandatory">Mandatory</span>
+3. <strong>Price assumptions are dated.</strong> Every business case records the provider price list and its date. A price change triggers a recheck at the next G6. <span class="label l-mandatory">Mandatory</span></p>
+<h2 id="3-the-benefits">3. The benefits<a class="anchor" href="#3-the-benefits" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Benefit named in the prompt</th>
+<th>Usually counted as</th>
+<th>Measured from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reduction in developer hours</td>
+<td>Released capacity, unless redeployment is shown</td>
+<td>Time tracking or flow metrics, baseline vs after</td>
+</tr>
+<tr>
+<td>Reduction in bug-fixing effort</td>
+<td>Released or converted capacity</td>
+<td>Hours per defect; defects reopened</td>
+</tr>
+<tr>
+<td>Reduction in testing costs</td>
+<td>Cash if an external testing budget falls; otherwise capacity</td>
+<td>Test budget; test hours per release</td>
+</tr>
+<tr>
+<td>Reduction in production incidents</td>
+<td>Cash (avoided remedies, penalties, overtime) plus capacity</td>
+<td>Incident count and severity; cost per incident</td>
+</tr>
+<tr>
+<td>Reduction in maintenance expenditure</td>
+<td>Cash where contracts or licenses change</td>
+<td>Formula 7</td>
+</tr>
+<tr>
+<td>Reduction in support tickets</td>
+<td>Cash if staffing or outsourcing changes; otherwise capacity</td>
+<td>Ticket volume and handling time</td>
+</tr>
+<tr>
+<td>Faster delivery</td>
+<td>Neither by itself; value comes from what shipping earlier makes possible</td>
+<td>Change lead time (DORA)</td>
+</tr>
+<tr>
+<td>Improved quality</td>
+<td>Reported as quality; cash only through incidents and rework avoided</td>
+<td>Change fail rate, escaped defects</td>
+</tr>
+<tr>
+<td>Increased customer satisfaction</td>
+<td>Reported as an outcome, not as money</td>
+<td>The organization's own survey or complaint measures</td>
+</tr>
+<tr>
+<td>Additional revenue</td>
+<td>Cash <strong>only where demonstrable</strong>, with a comparison group or a clear causal path</td>
+<td>Controlled rollout or A/B test</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-the-nine-formulas">4. The nine formulas<a class="anchor" href="#4-the-nine-formulas" title="Permanent link">#</a></h2>
+<p>All amounts are for a stated <strong>period</strong> (usually a quarter) and a stated <strong>use case</strong>. "Loaded rate" means the fully loaded hourly cost of the role, as FIN publishes it.</p>
+<p><strong>1 · Net cost savings</strong></p>
+<pre><code>Net savings = (Cash benefit + Converted capacity value) − (Running cost + One-time cost ÷ amortization periods)
+</code></pre>
+<p>Released capacity is shown beside it, never inside it.</p>
+<p><strong>2 · Return on investment</strong> (over a stated horizon, at least 12 months for anything above Low risk)</p>
+<pre><code>ROI = (Total realized benefit − Total cost) ÷ Total cost
+</code></pre>
+<p>where realized benefit = cash benefit + converted capacity value, and total cost = one-time + running costs over the horizon.</p>
+<p><strong>3 · Payback period</strong></p>
+<pre><code>Payback (months) = One-time cost ÷ (Monthly realized benefit − Monthly running cost)
+</code></pre>
+<p>If the denominator is zero or negative, the result is <strong>"no payback"</strong>, not a very large number.</p>
+<p><strong>4 · Cost per successfully completed AI task</strong></p>
+<pre><code>Cost per successful task = (Inference + Tool and compute + Human review + Rework) ÷ Tasks accepted
+</code></pre>
+<p>A task counts as <em>accepted</em> when it passed review without correction, or with a correction under the threshold set at G4. Tasks that were overridden or redone don't count, but their cost stays in the numerator.</p>
+<p><strong>5 · Cost per defect resolved</strong></p>
+<pre><code>Cost per defect = (Engineering hours × Loaded rate + AI cost for the work + Test run cost) ÷ Defects resolved and not reopened within the stated window
+</code></pre>
+<p><strong>6 · Cost per release</strong></p>
+<pre><code>Cost per release = (People hours across the pipeline × Loaded rate + Pipeline compute + Evaluation runs + AI cost in the pipeline) ÷ Production releases
+</code></pre>
+<p><strong>7 · Maintenance cost per application</strong></p>
+<pre><code>Maintenance cost per application (annual) = Support + Fixes + Infrastructure + Licenses + AI running cost attributed to the application
+</code></pre>
+<p><strong>8 · Human intervention cost</strong></p>
+<pre><code>Human intervention cost = (Reviews × Average review minutes + Overrides × Average correction minutes + Escalations × Average escalation minutes) ÷ 60 × Loaded rate
+</code></pre>
+<p>This is part of the running cost in formula 1. If it rises as the AI is used more, the use case isn't scaling; that's a G6 finding.</p>
+<p><strong>9 · Cost of AI-related failures</strong></p>
+<pre><code>Failure cost (actual) = Σ over incidents (Detection + Response + Remediation hours × Loaded rate + Customer remedies + Penalties + Rework)
+Failure cost (planning) = Σ over failure modes (Likelihood per period × Impact)
+</code></pre>
+<p>The planning version goes into the business case as a contingent cost; the actual version replaces it as incidents happen.</p>
+<p><strong>A worked example (illustrative).</strong> Larkmere, a fictional retailer, uses AI to draft replies to customer cases in its service org. In one quarter:</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One-time cost (integration, evaluation set, training), amortized over 4 quarters</td>
+<td>$60,000 → $15,000 a quarter</td>
+</tr>
+<tr>
+<td>Inference and hosting</td>
+<td>$9,000</td>
+</tr>
+<tr>
+<td>Human review: 24,000 drafts × 1.5 minutes ÷ 60 × $40 an hour</td>
+<td>$24,000</td>
+</tr>
+<tr>
+<td>Governance, monitoring, evaluation reruns</td>
+<td>$6,000</td>
+</tr>
+<tr>
+<td><strong>Running cost</strong></td>
+<td><strong>$39,000</strong></td>
+</tr>
+<tr>
+<td>Cash benefit: outsourced overflow contract reduced</td>
+<td>$55,000</td>
+</tr>
+<tr>
+<td>Converted capacity: 400 agent hours moved to the returns backlog, shown in the queue data, × $40</td>
+<td>$16,000</td>
+</tr>
+<tr>
+<td>Released capacity, reported only</td>
+<td>about 900 hours</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Net savings = (55,000 + 16,000) − (39,000 + 15,000) = <strong>$17,000</strong> for the quarter.</li>
+<li>Payback = 60,000 ÷ ((71,000 − 39,000) ÷ 3) ≈ <strong>5.6 months</strong>.</li>
+<li>If review took 3 minutes instead of 1.5, human review would be $48,000 and net savings −$7,000. <strong>FIN:</strong> "That's why review minutes go in the pilot measurements, not in the slide deck."</li>
+</ul>
+<h2 id="5-the-before-and-after-method">5. The before-and-after method<a class="anchor" href="#5-the-before-and-after-method" title="Permanent link">#</a></h2>
+<p>Adopted as the only accepted way to claim a benefit <em>(decision I3, 17–0)</em>:</p>
+<ol>
+<li><strong>Baseline first.</strong> Measured at stage 2, over at least one full business cycle (a month-end, a release cycle, a seasonal peak where relevant), with the same metric definitions that will be used afterward. <span class="label l-mandatory">Mandatory</span></li>
+<li><strong>Same scope.</strong> Before and after cover the same work, adjusted for volume. Per-unit metrics (cost per task, per defect, per release) are preferred over totals. <span class="label l-mandatory">Mandatory</span></li>
+<li><strong>A comparison where possible.</strong> A staggered rollout, a control team or an A/B split. Where none is possible, the case says so and the confidence is marked lower. <span class="label l-recommended">Recommended</span>; <span class="label l-mandatory">Mandatory</span> for revenue claims.</li>
+<li><strong>Every cost included.</strong> Governance, review and evaluation costs are part of "after". <span class="label l-mandatory">Mandatory</span></li>
+<li><strong>Measured three times.</strong> At 30, 90 and 180 days after go-live, because early results are often flattered by attention and later ones by habit. <span class="label l-recommended">Recommended</span></li>
+<li><strong>Ranges, not points.</strong> Results are reported with their uncertainty and the sample behind them. <span class="label l-mandatory">Mandatory</span></li>
+<li><strong>FIN signs the numbers;</strong> the use-case owner doesn't sign their own. <span class="label l-mandatory">Mandatory</span> for Medium and above.</li>
+<li><strong>No borrowing.</strong> Improvements from unrelated changes in the same period (a new process, a new hire, a quieter season) are named and excluded. <span class="label l-mandatory">Mandatory</span></li>
+</ol>
+<h2 id="6-when-ai-adds-cost-instead">6. When AI adds cost instead<a class="anchor" href="#6-when-ai-adds-cost-instead" title="Permanent link">#</a></h2>
+<p>The board listed the situations it expects to see. Each became a check in the business case (Template 13):</p>
+<ol>
+<li><strong>Low volume, high fixed cost.</strong> Governance, evaluation and monitoring cost about the same for 100 tasks as for 100,000.</li>
+<li><strong>Review eats the gain.</strong> The output needs so much checking that reviewing takes as long as doing.</li>
+<li><strong>Agent loops.</strong> Multi-step agents that call models many times per task can multiply inference cost. Without per-task limits (Sitting 5, control plane), cost grows faster than value.</li>
+<li><strong>Rework.</strong> Wrong outputs that get through cost more to fix later than the task would have cost to do right.</li>
+<li><strong>Tool sprawl.</strong> Several teams buying overlapping AI tools.</li>
+<li><strong>Price and model changes.</strong> A provider raises prices or retires a model, and re-evaluation and migration follow.</li>
+<li><strong>Upkeep of the evaluation.</strong> Test sets, graders and indexes need care that nobody budgeted.</li>
+<li><strong>The wrong tool.</strong> A rule, a search index or a script would have done the job more cheaply and more reliably (Sitting 4, §5).</li>
+</ol>
+<h2 id="7-when-not-to-use-ai">7. When not to use AI<a class="anchor" href="#7-when-not-to-use-ai" title="Permanent link">#</a></h2>
+<p><strong>Decision I4</strong> <em>(16–1; SAL against: "This list will be used to kill every idea in committee")</em>. A project should <strong>not proceed with AI</strong> when any of these holds, and the reason is recorded at G2 or G3:</p>
+<ol>
+<li>There's <strong>no baseline</strong>, and none can be collected within the discovery window.</li>
+<li>A <strong>deterministic solution</strong> meets the need at a lower total cost of ownership with acceptable quality.</li>
+<li>The business case needs cash, but the benefits are <strong>only released capacity</strong>.</li>
+<li>At the accuracy expected from the proof of concept, <strong>human intervention cost</strong> (formula 8) is equal to or greater than the benefit.</li>
+<li>The <strong>mandatory controls</strong> for its risk class can't be met at a cost that leaves net savings positive over the horizon, and there's no non-financial reason the board accepts in writing (a safety or legal need, for example).</li>
+<li>There's <strong>no named owner</strong> for the use case or the application.</li>
+<li>The <strong>exit cost</strong> is unacceptable: the use case would lock the organization into one provider with no tested way to switch.</li>
+</ol>
+<p><strong>SAL's dissent is recorded.</strong> The board's answer: every "do not proceed" is logged with its reason, and AUD reviews a sample each year to check the list isn't being used to block work that should go ahead.</p>
+<h2 id="8-decisions">8. Decisions<a class="anchor" href="#8-decisions" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Vote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I1</td>
+<td>Three kinds of benefit (cash, converted capacity, released capacity), never added together; workforce effects stated openly</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>I2</td>
+<td>Full cost of ownership in three groups; per-use-case cost tags; allocation keys; dated price assumptions</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>I3</td>
+<td>Before-and-after method in eight rules; FIN signs the numbers</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>I4</td>
+<td>Seven conditions under which a project doesn't proceed with AI</td>
+<td>16–1 (SAL against; AUD to review a sample each year)</td>
+</tr>
+<tr>
+<td>I5</td>
+<td>The nine formulas as the common model, with the calculator and Template 13 as their tools</td>
+<td>17–0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="../../calculator/">ROI calculator</a> runs these formulas in the browser with the Larkmere numbers as a starting point.</p>
+    </div>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../board/cicd-and-operations/"><span class="k">&#8592; Previous</span>Sitting 9: AI-aware CI/CD and operations</a><a class="next" href="../../board/operating-model/"><span class="k">Next &#8594;</span>Sitting 11: who does what</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

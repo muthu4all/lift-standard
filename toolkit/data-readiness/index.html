@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Template 7: Data readiness assessment · LIFT</title>
+<meta name="description" content="Whether the data an AI use case needs exists, is good enough, may be used for this purpose, and can be served with the permissions of the person asking, before anyone builds on it.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/toolkit/data-readiness/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Template 7: Data readiness assessment · LIFT">
+<meta property="og:description" content="Whether the data an AI use case needs exists, is good enough, may be used for this purpose, and can be served with the permissions of the person asking, before anyone builds on it.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/toolkit/data-readiness/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/toolkit.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/toolkit.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/">Standard</a></li>
+    <li><a class="link" href="../../board/">Board record</a></li>
+    <li><a class="link" href="../../toolkit/" aria-current="page">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Toolkit</p><ol><li><a href="../../toolkit/application-discovery/">Template 1: Application discovery questionnaire</a></li><li><a href="../../toolkit/legacy-assessment/">Template 2: Legacy application assessment checklist</a></li><li><a href="../../toolkit/opportunity-form/">Template 3: AI opportunity identification form</a></li><li><a href="../../toolkit/prioritization-matrix/">Template 4: AI use case prioritization matrix</a></li><li><a href="../../toolkit/risk-assessment/">Template 5: AI risk assessment</a></li><li><a href="../../toolkit/architecture-decision-record/">Template 6: AI architecture decision record</a></li><li><a href="../../toolkit/data-readiness/" aria-current="page">Template 7: Data readiness assessment</a></li><li><a href="../../toolkit/poc-evaluation/">Template 8: AI proof of concept evaluation</a></li><li><a href="../../toolkit/pilot-approval/">Template 9: AI pilot approval checklist</a></li><li><a href="../../toolkit/production-readiness/">Template 10: AI production readiness checklist</a></li><li><a href="../../toolkit/test-evaluation-strategy/">Template 11: AI test and evaluation strategy</a></li><li><a href="../../toolkit/cicd-governance/">Template 12: AI CI/CD governance checklist</a></li><li><a href="../../toolkit/cost-roi/">Template 13: AI cost and ROI calculator</a></li><li><a href="../../toolkit/production-monitoring/">Template 14: AI production monitoring checklist</a></li><li><a href="../../toolkit/incident-rollback/">Template 15: AI incident and rollback procedure</a></li><li><a href="../../toolkit/continuous-improvement/">Template 16: AI continuous improvement review</a></li></ol><p class="k">On this page</p><ol><li><a href="#purpose">Purpose</a></li><li><a href="#fields">Fields</a></li><li><a href="#instructions">Instructions</a></li><li><a href="#example-illustrative">Example (illustrative)</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../toolkit/">Toolkit</a> / Template 7</p>
+    <h1>Template 7: Data readiness assessment</h1>
+    <p class="summary">Whether the data an AI use case needs exists, is good enough, may be used for this purpose, and can be served with the permissions of the person asking, before anyone builds on it.</p>
+    <div class="md">
+<h2 id="purpose">Purpose<a class="anchor" href="#purpose" title="Permanent link">#</a></h2>
+<p>To find data problems before they turn into AI problems. Retrieval and evaluation both depend on data that is accurate, current, allowed for the purpose and served with the right permissions.</p>
+<p><strong>Stage:</strong> 2 (first pass), 5 (confirmed). <strong>Owner:</strong> data engineering (DATA) with data governance (DG). <strong>Optional on the Lite path.</strong></p>
+<h2 id="fields">Fields<a class="anchor" href="#fields" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>opp_id</td>
+<td>Use case ID</td>
+<td>text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+<tr>
+<td>sources</td>
+<td>Data sources</td>
+<td>list</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Systems, files, documents, knowledge bases</td>
+</tr>
+<tr>
+<td>source_owners</td>
+<td>Owner of each source</td>
+<td>list</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+<tr>
+<td>classes</td>
+<td>Data class of each source</td>
+<td>list</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>D0–D4</td>
+</tr>
+<tr>
+<td>purpose_ok</td>
+<td>Use allowed for this purpose</td>
+<td>yes/no</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>DG decision, with the basis (consent, contract, policy)</td>
+</tr>
+<tr>
+<td>quality</td>
+<td>Quality findings</td>
+<td>long text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Completeness, accuracy, duplicates, staleness, with how measured</td>
+</tr>
+<tr>
+<td>freshness</td>
+<td>Freshness needed vs available</td>
+<td>text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+<tr>
+<td>permissions</td>
+<td>Permission model</td>
+<td>long text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>How the AI will see only what the requesting person may see</td>
+</tr>
+<tr>
+<td>lineage</td>
+<td>Lineage recorded</td>
+<td>yes/no</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Where each item came from and when it was indexed</td>
+</tr>
+<tr>
+<td>review_before_index</td>
+<td>Content reviewed before indexing</td>
+<td>yes/no</td>
+<td><span class="label l-conditional">Conditional</span></td>
+<td>Mandatory for documents AI tools will read (Sitting 7, F4)</td>
+</tr>
+<tr>
+<td>retention</td>
+<td>Retention and deletion</td>
+<td>long text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Including prompts, outputs and indexes</td>
+</tr>
+<tr>
+<td>eval_data</td>
+<td>Data for evaluation</td>
+<td>long text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Where the labeled test set will come from and who labels it</td>
+</tr>
+<tr>
+<td>gaps</td>
+<td>Gaps and remediation</td>
+<td>long text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>With owner and date</td>
+</tr>
+<tr>
+<td>readiness</td>
+<td>Readiness</td>
+<td>choice (ready / ready with conditions / not ready)</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="instructions">Instructions<a class="anchor" href="#instructions" title="Permanent link">#</a></h2>
+<ol>
+<li>List every source the AI will read, including "just the knowledge base".</li>
+<li>Test the permission model with two real users of different access levels. Record the result.</li>
+<li>Measure quality on a sample. Opinions about data quality aren't evidence.</li>
+<li>Plan the evaluation data now. Labeling takes longer than anyone expects.</li>
+</ol>
+<h2 id="example-illustrative">Example (illustrative)<a class="anchor" href="#example-illustrative" title="Permanent link">#</a></h2>
+<p><em>Larkmere is fictional. Every value is illustrative.</em></p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use case ID</td>
+<td>LM-OPP-07</td>
+</tr>
+<tr>
+<td>Data sources</td>
+<td>Service cases; order system (status, items, dates); knowledge base (returns, delivery, warranty articles)</td>
+</tr>
+<tr>
+<td>Owner of each source</td>
+<td>Head of Customer Service; Order Platform Manager; Knowledge Manager</td>
+</tr>
+<tr>
+<td>Data class of each source</td>
+<td>D3; D3; D1</td>
+</tr>
+<tr>
+<td>Use allowed for this purpose</td>
+<td>yes, customer service under existing privacy notice; no training of provider models (contract terms checked)</td>
+</tr>
+<tr>
+<td>Quality findings</td>
+<td>9% of knowledge articles older than their review date; 14 articles contradict the current returns policy; order status reliable</td>
+</tr>
+<tr>
+<td>Freshness needed vs available</td>
+<td>Order status: live (available via read API); articles: same day (available)</td>
+</tr>
+<tr>
+<td>Permission model</td>
+<td>Retrieval runs as the agent's identity; agents in one region see only their region's orders; tested with two agents from different regions</td>
+</tr>
+<tr>
+<td>Lineage recorded</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Content reviewed before indexing</td>
+<td>no; 14 contradicting and 41 overdue articles to be fixed first</td>
+</tr>
+<tr>
+<td>Retention and deletion</td>
+<td>Prompts and outputs stored by reference for 90 days; case text stays in the service org under its existing retention</td>
+</tr>
+<tr>
+<td>Data for evaluation</td>
+<td>600 past cases with sent replies, sampled across case types; two senior agents label acceptability</td>
+</tr>
+<tr>
+<td>Gaps and remediation</td>
+<td>Fix contradicting articles (Knowledge Manager, before the proof starts); add review dates to the index filter</td>
+</tr>
+<tr>
+<td>Readiness</td>
+<td>ready with conditions</td>
+</tr>
+</tbody>
+</table></div>
+    </div>
+    <div class="downloads"><b>Download this template</b><a href="../../toolkit/07-data-readiness.md" download>Markdown</a><a href="../../toolkit/07-data-readiness.schema.json" download>JSON Schema</a></div><nav class="pager" aria-label="Previous and next"><a class="prev" href="../../toolkit/architecture-decision-record/"><span class="k">&#8592; Previous</span>Template 6: AI architecture decision record</a><a class="next" href="../../toolkit/poc-evaluation/"><span class="k">Next &#8594;</span>Template 8: AI proof of concept evaluation</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sitting 11: who does what · LIFT</title>
+<meta name="description" content="The operating model that runs LIFT day to day: a small central platform with delivery left in the product teams, a RACI matrix for sixteen roles across eleven decisions from proposal to retirement, and the training existing engineers need, without measuring anyone by how much AI they use.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/board/operating-model/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Sitting 11: who does what · LIFT">
+<meta property="og:description" content="The operating model that runs LIFT day to day: a small central platform with delivery left in the product teams, a RACI matrix for sixteen roles across eleven decisions from proposal to retirement, and the training existing engineers need, without measuring anyone by how much AI they use.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/board/operating-model/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/">Standard</a></li>
+    <li><a class="link" href="../../board/" aria-current="page">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Board record</p><ol><li><a href="../../board/board-and-charter/">Sitting 1: the board and its charter</a></li><li><a href="../../board/first-deliberation/">Sitting 2: the first deliberation</a></li><li><a href="../../board/engineering-board/">Sitting 3: choosing the engineers</a></li><li><a href="../../board/what-adoption-means/">Sitting 4: what AI adoption means</a></li><li><a href="../../board/reference-architecture/">Sitting 5: the reference architecture</a></li><li><a href="../../board/lifecycle/">Sitting 6: the lifecycle and its gates</a></li><li><a href="../../board/engineering-standard/">Sitting 7: AI in engineering</a></li><li><a href="../../board/quality-and-security/">Sitting 8: quality, security and risk</a></li><li><a href="../../board/cicd-and-operations/">Sitting 9: AI-aware CI/CD and operations</a></li><li><a href="../../board/economics/">Sitting 10: what AI really costs and returns</a></li><li><a href="../../board/operating-model/" aria-current="page">Sitting 11: who does what</a></li><li><a href="../../board/toolkit/">Sitting 12: one standard, many technologies</a></li><li><a href="../../board/red-team/">Sitting 13: the red team</a></li><li><a href="../../board/final-decision/">Sitting 14: the final decision</a></li></ol><p class="k">On this page</p><ol><li><a href="#1-central-federated-or-both">1. Central, federated, or both</a></li><li><a href="#2-the-raci-matrix">2. The RACI matrix</a></li><li><a href="#3-training-existing-engineers">3. Training existing engineers</a></li><li><a href="#4-decisions">4. Decisions</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../board/">Board record</a> / Part J</p>
+    <h1>Sitting 11: who does what</h1>
+    <p class="summary">The operating model that runs LIFT day to day: a small central platform with delivery left in the product teams, a RACI matrix for sixteen roles across eleven decisions from proposal to retirement, and the training existing engineers need, without measuring anyone by how much AI they use.</p>
+    <div class="md">
+<blockquote>
+<p><strong>About this record.</strong> The LIFT board is a <em>simulated</em> panel of constructed professional roles. This record is a structured argument, not the minutes of a real meeting.</p>
+</blockquote>
+<p><strong>Quorum check.</strong> 17 voting members present. PPL led the item on training. AUD observed and asked for the RACI to be testable: "For every decision, I need to find one name in the log."</p>
+<h2 id="1-central-federated-or-both">1. Central, federated, or both<a class="anchor" href="#1-central-federated-or-both" title="Permanent link">#</a></h2>
+<p>Three models were on the table:</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>How it works</th>
+<th>Strength</th>
+<th>Weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Central team</strong></td>
+<td>One AI team builds every use case</td>
+<td>Consistent controls; scarce skills in one place</td>
+<td>Becomes the bottleneck; far from the business process</td>
+</tr>
+<tr>
+<td><strong>Fully federated</strong></td>
+<td>Every product team does its own AI</td>
+<td>Fast; close to the work</td>
+<td>Duplicate tools; uneven controls; nobody sees the whole estate</td>
+</tr>
+<tr>
+<td><strong>Platform plus teams</strong></td>
+<td>A small central platform runs the shared control plane, catalog and evaluation tooling; product teams build use cases on it</td>
+<td>Controls in one place, delivery where the knowledge is</td>
+<td>Needs clear boundaries and a platform team that serves, not gatekeeps</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>CTO</strong> and <strong>EA</strong> argued for the third model from the start.</li>
+<li><strong>DEV</strong> worried that "platform" would turn into a queue.</li>
+<li><strong>PLAT</strong> agreed to a service target, set by each organization and reported to the board, and to self-service for anything on the Lite path.</li>
+</ul>
+<p><strong>Decision J1</strong> <em>(17–0)</em>: <strong>platform plus teams.</strong>
+- The <strong>board</strong> sets the standard and decides High and Critical gates.
+- The <strong>AI platform</strong> (PLAT, with APPSEC) runs the control plane, the model catalog, cost tags, the evaluation harness and the register tooling.
+- <strong>Product teams</strong> build, test and run their use cases on that platform, with their AO and BPO accountable.
+- <strong>Specialists</strong> (DATA, TEST, SRE, HF, FinOps) are called by trigger (Sitting 3).</p>
+<h2 id="2-the-raci-matrix">2. The RACI matrix<a class="anchor" href="#2-the-raci-matrix" title="Permanent link">#</a></h2>
+<p><strong>How to read it:</strong>
+- <strong>A</strong> is the one role answerable for the outcome; it also does the work unless an <strong>R</strong> is shown.
+- <strong>R</strong> does the work.
+- <strong>C</strong> is consulted before the decision.
+- <strong>I</strong> is informed after it.
+- A blank means no role in that step.</p>
+<p>There is exactly one <strong>A</strong> per row <em>(AUD's test)</em>. The matrix shows the default for a <strong>Medium</strong>-risk use case. For other classes, the gate approvers in <a href="../../board/lifecycle/">Sitting 6</a> apply, and the co-signatures they require aren't repeated here.</p>
+<p><strong>Role codes:</strong></p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ES</td>
+<td>Executive sponsor</td>
+</tr>
+<tr>
+<td>BRD</td>
+<td>AI transformation board</td>
+</tr>
+<tr>
+<td>EA</td>
+<td>Enterprise architecture</td>
+</tr>
+<tr>
+<td>BPO</td>
+<td>Business process owner</td>
+</tr>
+<tr>
+<td>AO</td>
+<td>Application owner</td>
+</tr>
+<tr>
+<td>DEV</td>
+<td>Development team</td>
+</tr>
+<tr>
+<td>QE</td>
+<td>Quality engineering</td>
+</tr>
+<tr>
+<td>AIE</td>
+<td>AI engineering (AI architect and AI platform)</td>
+</tr>
+<tr>
+<td>DAT</td>
+<td>Data engineering</td>
+</tr>
+<tr>
+<td>DOP</td>
+<td>DevOps</td>
+</tr>
+<tr>
+<td>SRE</td>
+<td>Site reliability engineering</td>
+</tr>
+<tr>
+<td>SEC</td>
+<td>Cybersecurity (including application security)</td>
+</tr>
+<tr>
+<td>DG</td>
+<td>Data governance</td>
+</tr>
+<tr>
+<td>FIN</td>
+<td>Finance</td>
+</tr>
+<tr>
+<td>CMP</td>
+<td>Compliance</td>
+</tr>
+<tr>
+<td>OPS</td>
+<td>Production support</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="figure"><div class="canvas"><svg viewBox="0 0 900 560" role="img" aria-label="RACI matrix for a Medium-risk use case: eleven decisions from proposing a use case to retiring it, across sixteen roles, with one accountable role per decision" xmlns="http://www.w3.org/2000/svg"><text x="190.75" y="50" font-size="14.5" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">ES</text><text x="236.25" y="50" font-size="14.5" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">BRD</text><text x="281.75" y="50" font-size="14.5" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">EA</text><text x="327.25" y="50" font-size="14.5" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">BPO</text><text x="372.75" y="50" font-size="14.5" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">AO</text><text x="418.25" y="50" font-size="14.5" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">DEV</text><text x="463.75" y="50" font-size="14.5" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">QE</text><text x="509.25" y="50" font-size="14.5" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">AIE</text><text x="554.75" y="50" font-size="14.5" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">DAT</text><text x="600.25" y="50" font-size="14.5" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">DOP</text><text x="645.75" y="50" font-size="14.5" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">SRE</text><text x="691.25" y="50" font-size="14.5" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">SEC</text><text x="736.75" y="50" font-size="14.5" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">DG</text><text x="782.25" y="50" font-size="14.5" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">FIN</text><text x="827.75" y="50" font-size="14.5" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">CMP</text><text x="873.25" y="50" font-size="14.5" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">OPS</text><text x="158" y="90" font-size="16.5" font-weight="600" text-anchor="end" style="fill:var(--ink);font-family:var(--f-sans)">Propose</text><rect x="170.0" y="67" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="215.5" y="67" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="236.25" y="90" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="261.0" y="67" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="281.75" y="90" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="306.5" y="67" width="41.5" height="34" rx="6" style="fill:var(--acc);stroke:var(--rule)" stroke-width="1"/><text x="327.25" y="90" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--paper);font-family:var(--f-mono)">A</text><rect x="352.0" y="67" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="372.75" y="90" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="397.5" y="67" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="418.25" y="90" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="443.0" y="67" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="488.5" y="67" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="509.25" y="90" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="534.0" y="67" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="554.75" y="90" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="579.5" y="67" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="625.0" y="67" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="670.5" y="67" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="716.0" y="67" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="761.5" y="67" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="782.25" y="90" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="807.0" y="67" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="852.5" y="67" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="873.25" y="90" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><text x="158" y="130" font-size="16.5" font-weight="600" text-anchor="end" style="fill:var(--ink);font-family:var(--f-sans)">Approve (G2)</text><rect x="170.0" y="107" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="190.75" y="130" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="215.5" y="107" width="41.5" height="34" rx="6" style="fill:var(--acc);stroke:var(--rule)" stroke-width="1"/><text x="236.25" y="130" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--paper);font-family:var(--f-mono)">A</text><rect x="261.0" y="107" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="281.75" y="130" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="306.5" y="107" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="327.25" y="130" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="352.0" y="107" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="372.75" y="130" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="397.5" y="107" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="443.0" y="107" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="463.75" y="130" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="488.5" y="107" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="509.25" y="130" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="534.0" y="107" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="554.75" y="130" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="579.5" y="107" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="625.0" y="107" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="670.5" y="107" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="691.25" y="130" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="716.0" y="107" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="736.75" y="130" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="761.5" y="107" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="782.25" y="130" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="807.0" y="107" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="827.75" y="130" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="852.5" y="107" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="873.25" y="130" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><text x="158" y="170" font-size="16.5" font-weight="600" text-anchor="end" style="fill:var(--ink);font-family:var(--f-sans)">Select model</text><rect x="170.0" y="147" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="215.5" y="147" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="236.25" y="170" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="261.0" y="147" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="281.75" y="170" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="306.5" y="147" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="327.25" y="170" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="352.0" y="147" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="372.75" y="170" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="397.5" y="147" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="418.25" y="170" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="443.0" y="147" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="463.75" y="170" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="488.5" y="147" width="41.5" height="34" rx="6" style="fill:var(--acc);stroke:var(--rule)" stroke-width="1"/><text x="509.25" y="170" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--paper);font-family:var(--f-mono)">A</text><rect x="534.0" y="147" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="554.75" y="170" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="579.5" y="147" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="625.0" y="147" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="670.5" y="147" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="691.25" y="170" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="716.0" y="147" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="736.75" y="170" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="761.5" y="147" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="782.25" y="170" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="807.0" y="147" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="852.5" y="147" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><text x="158" y="210" font-size="16.5" font-weight="600" text-anchor="end" style="fill:var(--ink);font-family:var(--f-sans)">Architecture</text><rect x="170.0" y="187" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="215.5" y="187" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="236.25" y="210" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="261.0" y="187" width="41.5" height="34" rx="6" style="fill:var(--acc);stroke:var(--rule)" stroke-width="1"/><text x="281.75" y="210" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--paper);font-family:var(--f-mono)">A</text><rect x="306.5" y="187" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="327.25" y="210" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="352.0" y="187" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="372.75" y="210" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="397.5" y="187" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="418.25" y="210" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="443.0" y="187" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="463.75" y="210" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="488.5" y="187" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="509.25" y="210" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="534.0" y="187" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="554.75" y="210" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="579.5" y="187" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="600.25" y="210" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="625.0" y="187" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="645.75" y="210" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="670.5" y="187" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="691.25" y="210" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="716.0" y="187" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="736.75" y="210" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="761.5" y="187" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="807.0" y="187" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="852.5" y="187" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="873.25" y="210" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><text x="158" y="250" font-size="16.5" font-weight="600" text-anchor="end" style="fill:var(--ink);font-family:var(--f-sans)">Develop</text><rect x="170.0" y="227" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="215.5" y="227" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="261.0" y="227" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="281.75" y="250" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="306.5" y="227" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="327.25" y="250" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="352.0" y="227" width="41.5" height="34" rx="6" style="fill:var(--acc);stroke:var(--rule)" stroke-width="1"/><text x="372.75" y="250" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--paper);font-family:var(--f-mono)">A</text><rect x="397.5" y="227" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="418.25" y="250" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="443.0" y="227" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="463.75" y="250" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="488.5" y="227" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="509.25" y="250" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="534.0" y="227" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="554.75" y="250" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="579.5" y="227" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="600.25" y="250" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="625.0" y="227" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="645.75" y="250" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="670.5" y="227" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="691.25" y="250" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="716.0" y="227" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="761.5" y="227" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="807.0" y="227" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="852.5" y="227" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="873.25" y="250" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><text x="158" y="290" font-size="16.5" font-weight="600" text-anchor="end" style="fill:var(--ink);font-family:var(--f-sans)">Validate</text><rect x="170.0" y="267" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="215.5" y="267" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="236.25" y="290" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="261.0" y="267" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="306.5" y="267" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="327.25" y="290" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="352.0" y="267" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="372.75" y="290" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="397.5" y="267" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="418.25" y="290" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="443.0" y="267" width="41.5" height="34" rx="6" style="fill:var(--acc);stroke:var(--rule)" stroke-width="1"/><text x="463.75" y="290" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--paper);font-family:var(--f-mono)">A</text><rect x="488.5" y="267" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="509.25" y="290" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="534.0" y="267" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="554.75" y="290" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="579.5" y="267" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="625.0" y="267" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="645.75" y="290" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="670.5" y="267" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="691.25" y="290" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="716.0" y="267" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="736.75" y="290" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="761.5" y="267" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="807.0" y="267" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="827.75" y="290" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="852.5" y="267" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="873.25" y="290" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><text x="158" y="330" font-size="16.5" font-weight="600" text-anchor="end" style="fill:var(--ink);font-family:var(--f-sans)">Release (G5)</text><rect x="170.0" y="307" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="190.75" y="330" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="215.5" y="307" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="236.25" y="330" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="261.0" y="307" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="281.75" y="330" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="306.5" y="307" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="327.25" y="330" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="352.0" y="307" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="372.75" y="330" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="397.5" y="307" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="418.25" y="330" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="443.0" y="307" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="463.75" y="330" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="488.5" y="307" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="509.25" y="330" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="534.0" y="307" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="579.5" y="307" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="600.25" y="330" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="625.0" y="307" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="645.75" y="330" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="670.5" y="307" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="691.25" y="330" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="716.0" y="307" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="736.75" y="330" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="761.5" y="307" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="782.25" y="330" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="807.0" y="307" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="827.75" y="330" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="852.5" y="307" width="41.5" height="34" rx="6" style="fill:var(--acc);stroke:var(--rule)" stroke-width="1"/><text x="873.25" y="330" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--paper);font-family:var(--f-mono)">A</text><text x="158" y="370" font-size="16.5" font-weight="600" text-anchor="end" style="fill:var(--ink);font-family:var(--f-sans)">Monitor</text><rect x="170.0" y="347" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="215.5" y="347" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="236.25" y="370" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="261.0" y="347" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="306.5" y="347" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="327.25" y="370" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="352.0" y="347" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="372.75" y="370" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="397.5" y="347" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="418.25" y="370" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="443.0" y="347" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="463.75" y="370" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="488.5" y="347" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="509.25" y="370" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="534.0" y="347" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="554.75" y="370" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="579.5" y="347" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="600.25" y="370" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="625.0" y="347" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="645.75" y="370" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="670.5" y="347" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="691.25" y="370" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="716.0" y="347" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="736.75" y="370" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="761.5" y="347" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="782.25" y="370" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="807.0" y="347" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="852.5" y="347" width="41.5" height="34" rx="6" style="fill:var(--acc);stroke:var(--rule)" stroke-width="1"/><text x="873.25" y="370" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--paper);font-family:var(--f-mono)">A</text><text x="158" y="410" font-size="16.5" font-weight="600" text-anchor="end" style="fill:var(--ink);font-family:var(--f-sans)">Incidents</text><rect x="170.0" y="387" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="190.75" y="410" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="215.5" y="387" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="236.25" y="410" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="261.0" y="387" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="306.5" y="387" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="327.25" y="410" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="352.0" y="387" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="372.75" y="410" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="397.5" y="387" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="418.25" y="410" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="443.0" y="387" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="488.5" y="387" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="509.25" y="410" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="534.0" y="387" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="579.5" y="387" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="600.25" y="410" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="625.0" y="387" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="645.75" y="410" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="670.5" y="387" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="691.25" y="410" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="716.0" y="387" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="736.75" y="410" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="761.5" y="387" width="41.5" height="34" rx="6" style="fill:var(--paper);stroke:var(--rule)" stroke-width="1"/><rect x="807.0" y="387" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="827.75" y="410" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="852.5" y="387" width="41.5" height="34" rx="6" style="fill:var(--acc);stroke:var(--rule)" stroke-width="1"/><text x="873.25" y="410" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--paper);font-family:var(--f-mono)">A</text><text x="158" y="450" font-size="16.5" font-weight="600" text-anchor="end" style="fill:var(--ink);font-family:var(--f-sans)">Material change</text><rect x="170.0" y="427" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="190.75" y="450" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="215.5" y="427" width="41.5" height="34" rx="6" style="fill:var(--acc);stroke:var(--rule)" stroke-width="1"/><text x="236.25" y="450" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--paper);font-family:var(--f-mono)">A</text><rect x="261.0" y="427" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="281.75" y="450" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="306.5" y="427" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="327.25" y="450" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="352.0" y="427" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="372.75" y="450" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="397.5" y="427" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="418.25" y="450" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="443.0" y="427" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="463.75" y="450" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="488.5" y="427" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="509.25" y="450" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="534.0" y="427" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="554.75" y="450" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="579.5" y="427" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="600.25" y="450" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="625.0" y="427" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="645.75" y="450" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="670.5" y="427" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="691.25" y="450" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="716.0" y="427" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="736.75" y="450" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="761.5" y="427" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="782.25" y="450" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="807.0" y="427" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="827.75" y="450" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="852.5" y="427" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="873.25" y="450" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><text x="158" y="490" font-size="16.5" font-weight="600" text-anchor="end" style="fill:var(--ink);font-family:var(--f-sans)">Retire</text><rect x="170.0" y="467" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="190.75" y="490" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="215.5" y="467" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="236.25" y="490" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="261.0" y="467" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="281.75" y="490" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="306.5" y="467" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="327.25" y="490" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="352.0" y="467" width="41.5" height="34" rx="6" style="fill:var(--acc);stroke:var(--rule)" stroke-width="1"/><text x="372.75" y="490" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--paper);font-family:var(--f-mono)">A</text><rect x="397.5" y="467" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="418.25" y="490" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="443.0" y="467" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="463.75" y="490" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="488.5" y="467" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="509.25" y="490" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="534.0" y="467" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="554.75" y="490" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="579.5" y="467" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="600.25" y="490" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="625.0" y="467" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="645.75" y="490" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="670.5" y="467" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="691.25" y="490" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="716.0" y="467" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="736.75" y="490" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="761.5" y="467" width="41.5" height="34" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="782.25" y="490" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><rect x="807.0" y="467" width="41.5" height="34" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="827.75" y="490" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><rect x="852.5" y="467" width="41.5" height="34" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="873.25" y="490" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><rect x="20" y="514" width="30" height="28" rx="6" style="fill:var(--acc);stroke:var(--rule)" stroke-width="1"/><text x="35" y="534" font-size="16" font-weight="700" text-anchor="middle" style="fill:var(--paper);font-family:var(--f-mono)">A</text><text x="60" y="534" font-size="16" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">accountable, one per row</text><rect x="300" y="514" width="30" height="28" rx="6" style="fill:var(--acc-soft);stroke:var(--rule)" stroke-width="1"/><text x="315" y="534" font-size="16" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">R</text><text x="340" y="534" font-size="16" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">does the work</text><rect x="490" y="514" width="30" height="28" rx="6" style="fill:var(--amber-soft);stroke:var(--rule)" stroke-width="1"/><text x="505" y="534" font-size="16" font-weight="700" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-mono)">C</text><text x="530" y="534" font-size="16" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">consulted</text><rect x="650" y="514" width="30" height="28" rx="6" style="fill:var(--sheet-2);stroke:var(--rule)" stroke-width="1"/><text x="665" y="534" font-size="16" font-weight="700" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-mono)">I</text><text x="690" y="534" font-size="16" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">informed</text></svg></div><figcaption>Who does what for a Medium-risk use case. One role is accountable for each decision; gate co-signatures follow the gate table.</figcaption></figure>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>ES</th>
+<th>BRD</th>
+<th>EA</th>
+<th>BPO</th>
+<th>AO</th>
+<th>DEV</th>
+<th>QE</th>
+<th>AIE</th>
+<th>DAT</th>
+<th>DOP</th>
+<th>SRE</th>
+<th>SEC</th>
+<th>DG</th>
+<th>FIN</th>
+<th>CMP</th>
+<th>OPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Propose a use case</strong></td>
+<td></td>
+<td>I</td>
+<td>C</td>
+<td><strong>A</strong></td>
+<td>R</td>
+<td>C</td>
+<td></td>
+<td>C</td>
+<td>C</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>C</td>
+<td></td>
+<td>C</td>
+</tr>
+<tr>
+<td><strong>Approve a use case</strong> (G2)</td>
+<td>I</td>
+<td><strong>A</strong></td>
+<td>C</td>
+<td>R</td>
+<td>C</td>
+<td></td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td></td>
+<td></td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+</tr>
+<tr>
+<td><strong>Select the model</strong></td>
+<td></td>
+<td>I</td>
+<td>C</td>
+<td>I</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td><strong>A</strong></td>
+<td>C</td>
+<td></td>
+<td></td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Approve the architecture</strong></td>
+<td></td>
+<td>I</td>
+<td><strong>A</strong></td>
+<td>I</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td></td>
+<td></td>
+<td>C</td>
+</tr>
+<tr>
+<td><strong>Develop the solution</strong></td>
+<td></td>
+<td></td>
+<td>C</td>
+<td>C</td>
+<td><strong>A</strong></td>
+<td>R</td>
+<td>C</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td></td>
+<td></td>
+<td></td>
+<td>I</td>
+</tr>
+<tr>
+<td><strong>Validate its behavior</strong></td>
+<td></td>
+<td>I</td>
+<td></td>
+<td>C</td>
+<td>C</td>
+<td>R</td>
+<td><strong>A</strong></td>
+<td>R</td>
+<td>C</td>
+<td></td>
+<td>C</td>
+<td>R</td>
+<td>C</td>
+<td></td>
+<td>C</td>
+<td>C</td>
+</tr>
+<tr>
+<td><strong>Approve production release</strong> (G5)</td>
+<td>I</td>
+<td>C</td>
+<td>I</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>C</td>
+<td>I</td>
+<td></td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>C</td>
+<td><strong>A</strong></td>
+</tr>
+<tr>
+<td><strong>Monitor it</strong></td>
+<td></td>
+<td>I</td>
+<td></td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>C</td>
+<td>R</td>
+<td>C</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td></td>
+<td><strong>A</strong></td>
+</tr>
+<tr>
+<td><strong>Handle incidents</strong></td>
+<td>I</td>
+<td>I</td>
+<td></td>
+<td>C</td>
+<td>C</td>
+<td>R</td>
+<td></td>
+<td>R</td>
+<td></td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>C</td>
+<td></td>
+<td>C</td>
+<td><strong>A</strong></td>
+</tr>
+<tr>
+<td><strong>Approve material changes</strong></td>
+<td>I</td>
+<td><strong>A</strong></td>
+<td>C</td>
+<td>C</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+</tr>
+<tr>
+<td><strong>Retire it</strong></td>
+<td>I</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td><strong>A</strong></td>
+<td>R</td>
+<td>I</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>I</td>
+<td>R</td>
+<td>C</td>
+<td>I</td>
+<td>C</td>
+<td>R</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notes the board attached:</strong>
+1. <strong>Release:</strong> for Medium, OPS is accountable, and QA and APPSEC co-sign the gate. For High and Critical, the board is accountable and OPS acceptance can't be outvoted.
+2. <strong>Material change</strong> means any change that:
+   - raises the risk class, the autonomy level or the data class;
+   - changes the model family or the provider;
+   - adds a tool with write access to a system of record.</p>
+<p>Other changes follow the change table in <a href="../../board/cicd-and-operations/">Sitting 9</a>.
+3. <strong>Incidents:</strong> SEC becomes accountable when an incident is a security incident. That's the one place where the <strong>A</strong> moves during an event, and it's written into the incident procedure (Template 15).
+4. <strong>Compliance</strong> and <strong>data governance</strong> are separate rows on purpose. In many organizations one person covers both. The matrix still records them separately, so the log shows which hat was worn.
+5. <strong>Executive sponsor:</strong> informed at every stage for Medium. For Critical, the sponsor co-signs G2–G5 (Sitting 8, R2).
+6. <strong>Salesforce use cases:</strong> SF and SFTA are consulted on the model, architecture, development and release rows. Their trigger is in the charter.</p>
+<p><em>(Decision J2, 17–0.)</em></p>
+<h2 id="3-training-existing-engineers">3. Training existing engineers<a class="anchor" href="#3-training-existing-engineers" title="Permanent link">#</a></h2>
+<p><strong>PPL</strong> framed the item:</p>
+<blockquote>
+<p>The fastest way to make AI adoption fail is to tell people they're being measured on how much AI they use. You'll get usage. You won't get quality.</p>
+</blockquote>
+<p><strong>Decision J3</strong> <em>(17–0)</em>: <strong>No individual is measured, ranked or rewarded by volume of AI use.</strong> <span class="label l-mandatory">Mandatory</span> Teams are measured by the outcomes in the business case and by quality (Sitting 8). PPL and AUD check this once a year.</p>
+<h3 id="31-learning-paths">3.1 Learning paths<a class="anchor" href="#31-learning-paths" title="Permanent link">#</a></h3>
+<p>Each organization sets the time; the board set the content and what each path must prove.</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Who</th>
+<th>Content</th>
+<th>Shows it by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Foundation</strong></td>
+<td>Every engineer, tester and analyst who uses AI tools</td>
+<td>How models work and fail; data classes and what never goes in a prompt; the approved tools; disclosure; review rules (Sitting 7); the off switch</td>
+<td>A short practical check, repeated when the tool list or rules change <span class="label l-mandatory">Mandatory</span> before tool access</td>
+</tr>
+<tr>
+<td><strong>Reviewer</strong></td>
+<td>Anyone who approves AI-assisted changes or AI outputs</td>
+<td>Spotting plausible-but-wrong output; reviewing tests against requirements; seeded-defect exercises; over-trust and under-trust</td>
+<td>Passing a review exercise with seeded defects <span class="label l-mandatory">Mandatory</span> for reviewers of High and Critical use cases (Sitting 3, E8)</td>
+</tr>
+<tr>
+<td><strong>AI engineering</strong></td>
+<td>AI architects, AI platform engineers, developers building AI features</td>
+<td>Evaluation design; retrieval and permissions; tool design and permission manifests; cost control; prompt and model versioning</td>
+<td>A reviewed piece of work on a real use case <span class="label l-recommended">Recommended</span></td>
+</tr>
+<tr>
+<td><strong>Security</strong></td>
+<td>APPSEC and security engineers</td>
+<td>The OWASP LLM and agentic risks; adversarial testing; control plane policies</td>
+<td>Running an adversarial test set <span class="label l-mandatory">Mandatory</span> for APPSEC on High and Critical</td>
+</tr>
+<tr>
+<td><strong>Operations</strong></td>
+<td>OPS, SRE, DevOps</td>
+<td>AI incidents; kill switch drills; R0–R3 levels; reading evaluation and cost dashboards</td>
+<td>A kill switch drill <span class="label l-mandatory">Mandatory</span> before supporting an A3 use case</td>
+</tr>
+<tr>
+<td><strong>Leaders and owners</strong></td>
+<td>BPO, AO, managers</td>
+<td>What AI can and can't do; the economics model; their accountability; the people-impact rules</td>
+<td>A completed business case reviewed by FIN <span class="label l-recommended">Recommended</span></td>
+</tr>
+<tr>
+<td><strong>Legacy knowledge</strong></td>
+<td>Engineers on mainframe, ERP and long-lived custom systems</td>
+<td>Using AI to explain and test legacy code; confirming explanations with knowledge holders</td>
+<td>A characterization test set for a real module <span class="label l-recommended">Recommended</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-new-and-changing-roles">3.2 New and changing roles<a class="anchor" href="#32-new-and-changing-roles" title="Permanent link">#</a></h3>
+<p>The board noted roles that are emerging and whose titles are still settling: the AI platform engineer, the AgentOps engineer, the context engineer and the forward deployed engineer. <strong>PPL's rules</strong> <em>(decision J4, 16–1; FIN against, asking for the cost of new roles to go through the economics model first)</em>:
+1. Existing engineers get the first chance at new roles, with the learning paths above as the route. <span class="label l-recommended">Recommended</span>
+2. A role is created only when its work is shown to exist across at least two use cases. Otherwise the work stays inside current roles. <span class="label l-recommended">Recommended</span>
+3. Role changes that affect someone's job, workload or performance measures bring PPL in as a voting member (charter, conditional members). <span class="label l-mandatory">Mandatory</span></p>
+<p>FIN's dissent is recorded. The board's answer: any new role in a business case is a cost line under formula 1, like any other.</p>
+<h2 id="4-decisions">4. Decisions<a class="anchor" href="#4-decisions" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Vote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1</td>
+<td>Platform plus teams: board sets the standard, a central platform runs shared controls, product teams deliver</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>J2</td>
+<td>The RACI matrix, one A per decision, with its six notes</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>J3</td>
+<td>Nobody is measured by volume of AI use; seven learning paths with what each must prove</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>J4</td>
+<td>Rules for new and changing roles</td>
+<td>16–1 (FIN against; new roles costed in the economics model)</td>
+</tr>
+</tbody>
+</table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../board/economics/"><span class="k">&#8592; Previous</span>Sitting 10: what AI really costs and returns</a><a class="next" href="../../board/toolkit/"><span class="k">Next &#8594;</span>Sitting 12: one standard, many technologies</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

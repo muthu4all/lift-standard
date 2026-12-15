@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Template 5: AI risk assessment · LIFT</title>
+<meta name="description" content="The four-step classification from Sitting 8 on one page: base class from impact and likelihood, the modifiers, the floors, then the threats that apply and the controls that become mandatory.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/toolkit/risk-assessment/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Template 5: AI risk assessment · LIFT">
+<meta property="og:description" content="The four-step classification from Sitting 8 on one page: base class from impact and likelihood, the modifiers, the floors, then the threats that apply and the controls that become mandatory.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/toolkit/risk-assessment/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/toolkit.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/toolkit.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/">Standard</a></li>
+    <li><a class="link" href="../../board/">Board record</a></li>
+    <li><a class="link" href="../../toolkit/" aria-current="page">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Toolkit</p><ol><li><a href="../../toolkit/application-discovery/">Template 1: Application discovery questionnaire</a></li><li><a href="../../toolkit/legacy-assessment/">Template 2: Legacy application assessment checklist</a></li><li><a href="../../toolkit/opportunity-form/">Template 3: AI opportunity identification form</a></li><li><a href="../../toolkit/prioritization-matrix/">Template 4: AI use case prioritization matrix</a></li><li><a href="../../toolkit/risk-assessment/" aria-current="page">Template 5: AI risk assessment</a></li><li><a href="../../toolkit/architecture-decision-record/">Template 6: AI architecture decision record</a></li><li><a href="../../toolkit/data-readiness/">Template 7: Data readiness assessment</a></li><li><a href="../../toolkit/poc-evaluation/">Template 8: AI proof of concept evaluation</a></li><li><a href="../../toolkit/pilot-approval/">Template 9: AI pilot approval checklist</a></li><li><a href="../../toolkit/production-readiness/">Template 10: AI production readiness checklist</a></li><li><a href="../../toolkit/test-evaluation-strategy/">Template 11: AI test and evaluation strategy</a></li><li><a href="../../toolkit/cicd-governance/">Template 12: AI CI/CD governance checklist</a></li><li><a href="../../toolkit/cost-roi/">Template 13: AI cost and ROI calculator</a></li><li><a href="../../toolkit/production-monitoring/">Template 14: AI production monitoring checklist</a></li><li><a href="../../toolkit/incident-rollback/">Template 15: AI incident and rollback procedure</a></li><li><a href="../../toolkit/continuous-improvement/">Template 16: AI continuous improvement review</a></li></ol><p class="k">On this page</p><ol><li><a href="#purpose">Purpose</a></li><li><a href="#fields">Fields</a></li><li><a href="#instructions">Instructions</a></li><li><a href="#example-illustrative">Example (illustrative)</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../toolkit/">Toolkit</a> / Template 5</p>
+    <h1>Template 5: AI risk assessment</h1>
+    <p class="summary">The four-step classification from Sitting 8 on one page: base class from impact and likelihood, the modifiers, the floors, then the threats that apply and the controls that become mandatory.</p>
+    <div class="md">
+<h2 id="purpose">Purpose<a class="anchor" href="#purpose" title="Permanent link">#</a></h2>
+<p>To give each use case a <strong>risk class</strong> that a different assessor would reach again from the same facts, and to list the controls that class makes mandatory. The class decides the approver at every gate.</p>
+<p><strong>Stage:</strong> 4 (provisional), confirmed at 5, revisited at every G6 and on any material change. <strong>Owner:</strong> SEC and DG jointly. <strong>Confirmed by:</strong> the board for High and Critical.</p>
+<h2 id="fields">Fields<a class="anchor" href="#fields" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>opp_id</td>
+<td>Use case ID</td>
+<td>text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+<tr>
+<td>worst_outcome</td>
+<td>Worst credible outcome</td>
+<td>long text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>If the AI is wrong and nobody catches it</td>
+</tr>
+<tr>
+<td>impact</td>
+<td>Impact</td>
+<td>choice (1 Minor / 2 Moderate / 3 Significant / 4 Severe)</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Sitting 8, R1</td>
+</tr>
+<tr>
+<td>likelihood</td>
+<td>Likelihood the error gets through</td>
+<td>choice (1 Rare / 2 Possible / 3 Likely / 4 Expected)</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Given the checks that exist today or are designed</td>
+</tr>
+<tr>
+<td>base_class</td>
+<td>Base class</td>
+<td>choice (Low / Medium / High / Critical)</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>From the grid</td>
+</tr>
+<tr>
+<td>mod_data</td>
+<td>Modifier · data D3 or D4</td>
+<td>yes/no</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+<tr>
+<td>mod_autonomy</td>
+<td>Modifier · autonomy A3 or A4</td>
+<td>yes/no</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+<tr>
+<td>mod_people</td>
+<td>Modifier · N1 in pay, access or service levels</td>
+<td>yes/no</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+<tr>
+<td>mod_recovery</td>
+<td>Modifier · can't be undone in the correction window</td>
+<td>yes/no</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+<tr>
+<td>floors</td>
+<td>Floors that apply</td>
+<td>list</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>"None" is a valid answer</td>
+</tr>
+<tr>
+<td>final_class</td>
+<td>Final class</td>
+<td>choice (Low / Medium / High / Critical)</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+<tr>
+<td>legal_regimes</td>
+<td>Legal regimes that apply</td>
+<td>long text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Recorded separately; the class never lowers a legal duty</td>
+</tr>
+<tr>
+<td>threats</td>
+<td>Threats that apply</td>
+<td>list</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>With OWASP LLM 2026 or Agentic IDs where they fit</td>
+</tr>
+<tr>
+<td>controls</td>
+<td>Mandatory controls for the class</td>
+<td>list</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>From the controls table in Sitting 8, R2</td>
+</tr>
+<tr>
+<td>residual</td>
+<td>Residual risk and who accepts it</td>
+<td>long text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+<tr>
+<td>assessors</td>
+<td>Assessed by</td>
+<td>list</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>SEC and DG roles, and the date</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="instructions">Instructions<a class="anchor" href="#instructions" title="Permanent link">#</a></h2>
+<ol>
+<li>Write the worst credible outcome first, in one or two sentences. The rest follows from it.</li>
+<li>Judge likelihood against the checks that will really exist. "A person reviews every draft" counts only if the review is designed and staffed.</li>
+<li>Apply each modifier separately and say why.</li>
+<li>Floors override the result. Write them down even when they don't change it.</li>
+<li>List legal duties apart from the class. A Low class can still carry a legal duty.</li>
+</ol>
+<h2 id="example-illustrative">Example (illustrative)<a class="anchor" href="#example-illustrative" title="Permanent link">#</a></h2>
+<p><em>Larkmere is fictional. Every value is illustrative.</em></p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use case ID</td>
+<td>LM-OPP-07 drafted first replies</td>
+</tr>
+<tr>
+<td>Worst credible outcome</td>
+<td>A reply promises a refund or delivery date that policy doesn't allow, or reveals another customer's order details, and the agent sends it unchanged</td>
+</tr>
+<tr>
+<td>Impact</td>
+<td>3 Significant</td>
+</tr>
+<tr>
+<td>Likelihood the error gets through</td>
+<td>1 Rare (every draft is reviewed and sent by an agent; design and staffing confirmed)</td>
+</tr>
+<tr>
+<td>Base class</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Modifier · data D3 or D4</td>
+<td>yes (customer names, addresses, order history)</td>
+</tr>
+<tr>
+<td>Modifier · autonomy A3 or A4</td>
+<td>no (A2)</td>
+</tr>
+<tr>
+<td>Modifier · N1 in pay, access or service levels</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Modifier · can't be undone in the correction window</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Floors that apply</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Final class</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Legal regimes that apply</td>
+<td>Privacy law in the countries where Larkmere sells; consumer protection rules on promises made to customers</td>
+</tr>
+<tr>
+<td>Threats that apply</td>
+<td>Prompt injection in the customer's message (LLM01, ASI01); disclosure of another customer's data (LLM02); wrong policy statements (LLM07); over-trust by agents (ASI09)</td>
+</tr>
+<tr>
+<td>Mandatory controls for the class</td>
+<td>Threat model; control plane with per-call policy; held-out evaluation; adversarial testing before G5; tested reviewers; kill switch test; shadow run; quarterly board review</td>
+</tr>
+<tr>
+<td>Residual risk and who accepts it</td>
+<td>A wrong draft sent by an agent who skims; accepted by the Head of Customer Service with a weekly sample of sent replies</td>
+</tr>
+<tr>
+<td>Assessed by</td>
+<td>Security Risk Lead and Data Governance Lead</td>
+</tr>
+</tbody>
+</table></div>
+    </div>
+    <div class="downloads"><b>Download this template</b><a href="../../toolkit/05-risk-assessment.md" download>Markdown</a><a href="../../toolkit/05-risk-assessment.schema.json" download>JSON Schema</a></div><nav class="pager" aria-label="Previous and next"><a class="prev" href="../../toolkit/prioritization-matrix/"><span class="k">&#8592; Previous</span>Template 4: AI use case prioritization matrix</a><a class="next" href="../../toolkit/architecture-decision-record/"><span class="k">Next &#8594;</span>Template 6: AI architecture decision record</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

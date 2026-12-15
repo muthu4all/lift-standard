@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foundations · LIFT</title>
+<meta name="description" content="What LIFT is for, the problem it solves, what it aims at, where it applies and the principles behind every rule. Start here if you read nothing else.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/standard/foundations/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Foundations · LIFT">
+<meta property="og:description" content="What LIFT is for, the problem it solves, what it aims at, where it applies and the principles behind every rule. Start here if you read nothing else.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/standard/foundations/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/" aria-current="page">Standard</a></li>
+    <li><a class="link" href="../../board/">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Standard</p><ol><li><a href="../../standard/foundations/" aria-current="page">Foundations</a></li><li><a href="../../standard/taxonomy/">Definitions and taxonomy</a></li><li><a href="../../standard/governance/">Governance</a></li><li><a href="../../standard/maturity-and-assessment/">Maturity, assessment and prioritization</a></li><li><a href="../../standard/architecture/">Reference architecture and integration patterns</a></li><li><a href="../../standard/lifecycle/">The adoption lifecycle</a></li><li><a href="../../standard/engineering-quality-security/">Engineering, quality and security</a></li><li><a href="../../standard/delivery-and-operations/">Delivery and operations</a></li><li><a href="../../standard/economics-and-organization/">Economics and organization</a></li><li><a href="../../standard/roadmap-and-close/">Roadmap, improvement and the board&#x27;s recommendation</a></li><li><a href="../../standard/appendices/">Appendices</a></li></ol><p class="k">On this page</p><ol><li><a href="#1-executive-summary">1. Executive summary</a></li><li><a href="#2-background-and-business-problem">2. Background and business problem</a></li><li><a href="#3-vision-and-objectives">3. Vision and objectives</a></li><li><a href="#4-scope-and-applicability">4. Scope and applicability</a></li><li><a href="#5-guiding-principles">5. Guiding principles</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../standard/">Standard</a> / §1–5</p>
+    <h1>Foundations</h1>
+    <p class="summary">What LIFT is for, the problem it solves, what it aims at, where it applies and the principles behind every rule. Start here if you read nothing else.</p>
+    <div class="md">
+<blockquote>
+<p><strong>LIFT 1.0 · 15 December 2026.</strong> An open standard by Muthukumar Subramanian. The board that wrote it is a <em>simulated</em> panel of constructed roles, and its reasoning is published in the <a href="../../board/board-and-charter/">board record</a>. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative.</p>
+</blockquote>
+<h2 id="1-executive-summary">1. Executive summary<a class="anchor" href="#1-executive-summary" title="Permanent link">#</a></h2>
+<p>Most organizations aren't building new systems for AI. They are adding AI to systems they already run: a claims platform, a CRM, a COBOL ledger, a support desk, the engineering pipeline that maintains them all. The risk sits there, and so does most of the value.</p>
+<p>LIFT is a standard for doing that deliberately. Its name is its four phases:
+- <strong>Look:</strong> know the application and its numbers before changing anything.
+- <strong>Identify:</strong> find the AI opportunities worth doing, and screen out the ones that aren't.
+- <strong>Fit:</strong> design, prove and pilot each one with controls that match its risk.
+- <strong>Tend:</strong> run it, measure it, improve it, and retire it when it stops earning its place.</p>
+<p>What it asks of an organization:
+1. <strong>Measure before claiming.</strong> Every benefit is compared with a baseline, by the same definitions, with every cost included. Time saved isn't money saved unless it's shown to be.
+2. <strong>Scale weight to risk.</strong> Four risk classes decide the controls and who approves. Small, low-risk use cases take a Lite path with less paperwork and the same checks.
+3. <strong>Keep people where consequences are.</strong> AI never merges code, approves releases, deploys or makes high-risk production changes on its own. Anything that affects a person's outcome has a named human decision-maker and a way to contest it.
+4. <strong>Keep the old system working.</strong> Every AI feature can be switched off without breaking the application it was added to.
+5. <strong>Record disagreement.</strong> Decisions name one accountable role, and dissent stays in the record until the evidence settles it.</p>
+<p>What it provides: a governance board with a charter and quorum (§7–10), a taxonomy and maturity model (§6, §11), a reference architecture with three integration patterns (§15–16), an eleven-stage lifecycle with six gates (§17), standards for engineering, quality, security, CI/CD and operations (§18–23), an economics model with nine formulas (§24), a RACI (§26), sixteen templates (§27) and a roadmap (§28).</p>
+<h2 id="2-background-and-business-problem">2. Background and business problem<a class="anchor" href="#2-background-and-business-problem" title="Permanent link">#</a></h2>
+<p><strong>Why now.</strong> AI tools arrived in engineering teams and business applications faster than the rules for them. In many organizations, the first inventory of AI use is a surprise. The board treated this state, AI in use without inventory, rules or owners, as the riskiest starting point, and named it maturity Level 0 (§11).</p>
+<p><strong>The problems LIFT addresses:</strong>
+1. <strong>Claims without evidence.</strong> Proposals promise savings that nobody measures, and released time is counted as cash.
+2. <strong>Risk without a class.</strong> A summarize button and an agent that moves money get the same review, or none.
+3. <strong>Change that breaks the old system.</strong> AI wired into a legacy workflow with no fallback turns a model outage into a business outage.
+4. <strong>Engineering shortcuts.</strong> Generated code and generated tests that check each other, merged because "the AI reviewed it".
+5. <strong>Costs that grow quietly.</strong> Usage fees, review time, evaluation upkeep and agent loops nobody budgeted.
+6. <strong>Accountability gaps.</strong> When an AI-assisted decision goes wrong, nobody owned it.</p>
+<p>The board's analysis of each problem area is in <a href="../../board/what-adoption-means/">Sitting 4</a>.</p>
+<h2 id="3-vision-and-objectives">3. Vision and objectives<a class="anchor" href="#3-vision-and-objectives" title="Permanent link">#</a></h2>
+<p><strong>Vision.</strong> AI is introduced into existing applications and their lifecycle only where it measurably improves cost, quality, speed or value, at a risk the organization has chosen, with people accountable for every consequential decision.</p>
+<p><strong>Objectives.</strong> An organization following LIFT can show:
+1. a complete register of AI use, each entry with an owner, a risk class and a tested off switch;
+2. a baseline and a measured result for every benefit it claims;
+3. controls for each use case that match its risk class;
+4. a lifecycle in which every gate leaves evidence;
+5. costs, including governance and human review, traced to each use case;
+6. a standard that is reviewed and versioned as technology and law change.</p>
+<p>LIFT sets <strong>no targets</strong> for the amount of AI in use or for maturity levels by date. The board rejected both as invitations to a race (Sitting 4).</p>
+<h2 id="4-scope-and-applicability">4. Scope and applicability<a class="anchor" href="#4-scope-and-applicability" title="Permanent link">#</a></h2>
+<p><strong>In scope:</strong> AI used in the lifecycle of existing applications:
+- <strong>E · AI in engineering:</strong> assisted development, review, testing, documentation, maintenance and modernization.
+- <strong>P · AI in the product:</strong> features, process automation, agentic workflows, analytics and decision support inside existing applications.
+- <strong>O · AI in operations:</strong> monitoring, incident handling, support and controlled automation.</p>
+<p>It applies across technologies (Java, .NET, Python, PHP, mainframe, Salesforce, SAP and other ERP, monoliths, microservices, cloud and on-premises) through four layers of rules (§27.1).</p>
+<p><strong>Out of scope:</strong> the organization's general AI policy, which LIFT applies; procurement and employment law decisions, on which LIFT takes advice; research that never touches production systems or production data.</p>
+<p><strong>Applicability by size.</strong> Organizations with no High or Critical use case may use the <strong>LIFT Starter</strong> profile (§8.4). Everything mandatory still applies; only the governance body is smaller.</p>
+<p><strong>Relationship to other standards.</strong> LIFT is designed to work beside the organization's existing management systems and to map to recognized frameworks (Appendix D). It is not a certification scheme and creates no legal obligations; legal duties are recorded separately and always met in full (§20.3).</p>
+<h2 id="5-guiding-principles">5. Guiding principles<a class="anchor" href="#5-guiding-principles" title="Permanent link">#</a></h2>
+<ol>
+<li><strong>Evidence over enthusiasm.</strong> No benefit without a baseline; no gate without evidence; thresholds recorded before testing.</li>
+<li><strong>Proportionate weight.</strong> Controls and approvals scale with the risk class. The checks don't disappear on the Lite path; only the paperwork does.</li>
+<li><strong>The right tool.</strong> Use AI only where it beats a rule, a search, a script or ordinary engineering on cost, reliability or value.</li>
+<li><strong>People decide consequences.</strong> AI may inform, suggest and draft. It acts only inside written limits, never without them, and never alone on high-risk production changes.</li>
+<li><strong>The legacy path survives.</strong> Switching AI off never breaks the application it was added to.</li>
+<li><strong>Functions, not products.</strong> LIFT names what must be done, not which product does it. Most functions can be met with tools an organization already has (§15.5).</li>
+<li><strong>Start small, earn more.</strong> One application, one use case, measured; autonomy is earned from a track record, not granted up front.</li>
+<li><strong>One accountable role.</strong> Every decision has one role answerable for it.</li>
+<li><strong>Visible disagreement.</strong> Dissent is recorded and revisited with evidence, never smoothed over.</li>
+<li><strong>Minimum viable capability.</strong> Each capability has a minimum way to meet it, so organizations without rare skills can still start (Sitting 13, RT4).</li>
+</ol>
+    </div>
+    <div class="downloads"><b>The whole standard in one file</b><a href="../../LIFT-standard-1.0.md" download>Markdown, LIFT 1.0</a></div><nav class="pager" aria-label="Previous and next"><a class="next" href="../../standard/taxonomy/"><span class="k">Next &#8594;</span>Definitions and taxonomy</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

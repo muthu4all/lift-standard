@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Template 13: AI cost and ROI calculator · LIFT</title>
+<meta name="description" content="The business case in numbers, using the nine formulas from Sitting 10: full cost of ownership, benefits split into cash, converted capacity and released capacity, payback, the cost-increase checks and the do-not-proceed conditions.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/toolkit/cost-roi/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Template 13: AI cost and ROI calculator · LIFT">
+<meta property="og:description" content="The business case in numbers, using the nine formulas from Sitting 10: full cost of ownership, benefits split into cash, converted capacity and released capacity, payback, the cost-increase checks and the do-not-proceed conditions.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/toolkit/cost-roi/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/toolkit.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/toolkit.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/">Standard</a></li>
+    <li><a class="link" href="../../board/">Board record</a></li>
+    <li><a class="link" href="../../toolkit/" aria-current="page">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Toolkit</p><ol><li><a href="../../toolkit/application-discovery/">Template 1: Application discovery questionnaire</a></li><li><a href="../../toolkit/legacy-assessment/">Template 2: Legacy application assessment checklist</a></li><li><a href="../../toolkit/opportunity-form/">Template 3: AI opportunity identification form</a></li><li><a href="../../toolkit/prioritization-matrix/">Template 4: AI use case prioritization matrix</a></li><li><a href="../../toolkit/risk-assessment/">Template 5: AI risk assessment</a></li><li><a href="../../toolkit/architecture-decision-record/">Template 6: AI architecture decision record</a></li><li><a href="../../toolkit/data-readiness/">Template 7: Data readiness assessment</a></li><li><a href="../../toolkit/poc-evaluation/">Template 8: AI proof of concept evaluation</a></li><li><a href="../../toolkit/pilot-approval/">Template 9: AI pilot approval checklist</a></li><li><a href="../../toolkit/production-readiness/">Template 10: AI production readiness checklist</a></li><li><a href="../../toolkit/test-evaluation-strategy/">Template 11: AI test and evaluation strategy</a></li><li><a href="../../toolkit/cicd-governance/">Template 12: AI CI/CD governance checklist</a></li><li><a href="../../toolkit/cost-roi/" aria-current="page">Template 13: AI cost and ROI calculator</a></li><li><a href="../../toolkit/production-monitoring/">Template 14: AI production monitoring checklist</a></li><li><a href="../../toolkit/incident-rollback/">Template 15: AI incident and rollback procedure</a></li><li><a href="../../toolkit/continuous-improvement/">Template 16: AI continuous improvement review</a></li></ol><p class="k">On this page</p><ol><li><a href="#purpose">Purpose</a></li><li><a href="#fields">Fields</a></li><li><a href="#instructions">Instructions</a></li><li><a href="#example-illustrative">Example (illustrative)</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../toolkit/">Toolkit</a> / Template 13</p>
+    <h1>Template 13: AI cost and ROI calculator</h1>
+    <p class="summary">The business case in numbers, using the nine formulas from Sitting 10: full cost of ownership, benefits split into cash, converted capacity and released capacity, payback, the cost-increase checks and the do-not-proceed conditions.</p>
+    <div class="md">
+<h2 id="purpose">Purpose<a class="anchor" href="#purpose" title="Permanent link">#</a></h2>
+<p>To make every business case comparable and honest. Estimated at stage 4, replaced with pilot data at stage 7, and with production data at each G6. FIN signs the numbers; the use-case owner doesn't sign their own (Sitting 10, I3).</p>
+<p><strong>Stage:</strong> 4 (estimate), 7 (pilot), 10 (actuals). <strong>Owner:</strong> FIN, with the UCO. The <a href="../../calculator/">ROI calculator</a> runs the same formulas in the browser.</p>
+<h2 id="fields">Fields<a class="anchor" href="#fields" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>opp_id</td>
+<td>Use case ID</td>
+<td>text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+<tr>
+<td>basis</td>
+<td>Basis</td>
+<td>choice (estimate / pilot / production)</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+<tr>
+<td>period</td>
+<td>Period and horizon</td>
+<td>text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Usually a quarter, over at least 12 months</td>
+</tr>
+<tr>
+<td>one_time</td>
+<td>One-time cost</td>
+<td>money</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Data preparation, integration, development, evaluation sets, security review, training, change management</td>
+</tr>
+<tr>
+<td>amortization</td>
+<td>Amortization periods</td>
+<td>number</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+<tr>
+<td>running</td>
+<td>Running cost per period</td>
+<td>money</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Including human review, evaluation reruns and governance</td>
+</tr>
+<tr>
+<td>review_cost</td>
+<td>Human intervention cost per period</td>
+<td>money</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Formula 8</td>
+</tr>
+<tr>
+<td>contingent</td>
+<td>Contingent costs</td>
+<td>long text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Vendor change, exit, failures (formula 9), as ranges</td>
+</tr>
+<tr>
+<td>price_date</td>
+<td>Provider price list and date</td>
+<td>text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+<tr>
+<td>cash_benefit</td>
+<td>Cash benefit per period</td>
+<td>money</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>With evidence</td>
+</tr>
+<tr>
+<td>converted</td>
+<td>Converted capacity value per period</td>
+<td>money</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Only hours shown to be redeployed, at the loaded rate</td>
+</tr>
+<tr>
+<td>released</td>
+<td>Released capacity per period</td>
+<td>text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Hours, reported only</td>
+</tr>
+<tr>
+<td>net_savings</td>
+<td>Net savings per period</td>
+<td>money</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Formula 1</td>
+</tr>
+<tr>
+<td>roi</td>
+<td>ROI over the horizon</td>
+<td>percent</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Formula 2</td>
+</tr>
+<tr>
+<td>payback</td>
+<td>Payback period</td>
+<td>text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Formula 3; "no payback" if benefit doesn't exceed running cost</td>
+</tr>
+<tr>
+<td>unit_costs</td>
+<td>Unit costs</td>
+<td>list</td>
+<td><span class="label l-conditional">Conditional</span></td>
+<td>Formulas 4–7, whichever apply</td>
+</tr>
+<tr>
+<td>sensitivity</td>
+<td>Sensitivity</td>
+<td>long text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>The one assumption that would turn the result negative</td>
+</tr>
+<tr>
+<td>cost_checks</td>
+<td>Cost-increase checks</td>
+<td>list</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>The eight situations in Sitting 10, §6</td>
+</tr>
+<tr>
+<td>do_not_proceed</td>
+<td>Do-not-proceed conditions</td>
+<td>list</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>The seven in Sitting 10, I4; each "clear" or "applies"</td>
+</tr>
+<tr>
+<td>signed</td>
+<td>Signed by FIN</td>
+<td>role</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="instructions">Instructions<a class="anchor" href="#instructions" title="Permanent link">#</a></h2>
+<ol>
+<li>Fill in costs before benefits.</li>
+<li>Put review minutes from the pilot, not from the vendor's demo, into human intervention cost.</li>
+<li>Never add released capacity to net savings or ROI.</li>
+<li>Find the one assumption that flips the result, and say how it will be watched.</li>
+<li>If any do-not-proceed condition applies, the decision is "do not proceed" unless the board accepts a written non-financial reason.</li>
+</ol>
+<h2 id="example-illustrative">Example (illustrative)<a class="anchor" href="#example-illustrative" title="Permanent link">#</a></h2>
+<p><em>Larkmere is fictional. The numbers match the worked example in Sitting 10 and are illustrative.</em></p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use case ID</td>
+<td>LM-OPP-07</td>
+</tr>
+<tr>
+<td>Basis</td>
+<td>pilot</td>
+</tr>
+<tr>
+<td>Period and horizon</td>
+<td>One quarter; 12-month horizon</td>
+</tr>
+<tr>
+<td>One-time cost</td>
+<td>$60,000</td>
+</tr>
+<tr>
+<td>Amortization periods</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Running cost per period</td>
+<td>$39,000</td>
+</tr>
+<tr>
+<td>Human intervention cost per period</td>
+<td>$24,000 (24,000 drafts × 1.5 minutes × $40 an hour)</td>
+</tr>
+<tr>
+<td>Contingent costs</td>
+<td>Provider price rise of 20–50%: $1,800–4,500 a quarter; switching provider: $15,000–25,000 one-time; failures: expected $2,000 a quarter from wrong-policy replies</td>
+</tr>
+<tr>
+<td>Provider price list and date</td>
+<td>Price list dated 1 March</td>
+</tr>
+<tr>
+<td>Cash benefit per period</td>
+<td>$55,000 (overflow contract reduced, signed change to the contract)</td>
+</tr>
+<tr>
+<td>Converted capacity value per period</td>
+<td>$16,000 (400 hours moved to the returns backlog, shown in queue data)</td>
+</tr>
+<tr>
+<td>Released capacity per period</td>
+<td>About 900 hours, reported only</td>
+</tr>
+<tr>
+<td>Net savings per period</td>
+<td>$17,000</td>
+</tr>
+<tr>
+<td>ROI over the horizon</td>
+<td>31% (benefit $284,000, cost $216,000)</td>
+</tr>
+<tr>
+<td>Payback period</td>
+<td>5.6 months</td>
+</tr>
+<tr>
+<td>Unit costs</td>
+<td>Cost per successful task (formula 4): 18,240 of 24,000 drafts accepted; about $1.81 including review, $0.49 excluding it</td>
+</tr>
+<tr>
+<td>Sensitivity</td>
+<td>Review time: at 3 minutes per draft, net savings become −$7,000 a quarter. Watched weekly in the monitoring sample</td>
+</tr>
+<tr>
+<td>Cost-increase checks</td>
+<td>Low volume: clear; review eats the gain: watched; agent loops: n/a (single call); rework: watched; tool sprawl: clear; price change: dated; evaluation upkeep: budgeted; wrong tool: clear (templates reach 12–18%)</td>
+</tr>
+<tr>
+<td>Do-not-proceed conditions</td>
+<td>All seven clear</td>
+</tr>
+<tr>
+<td>Signed by FIN</td>
+<td>Finance Business Partner, Customer Operations</td>
+</tr>
+</tbody>
+</table></div>
+    </div>
+    <div class="downloads"><b>Download this template</b><a href="../../toolkit/13-cost-roi.md" download>Markdown</a><a href="../../toolkit/13-cost-roi.schema.json" download>JSON Schema</a></div><nav class="pager" aria-label="Previous and next"><a class="prev" href="../../toolkit/cicd-governance/"><span class="k">&#8592; Previous</span>Template 12: AI CI/CD governance checklist</a><a class="next" href="../../toolkit/production-monitoring/"><span class="k">Next &#8594;</span>Template 14: AI production monitoring checklist</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

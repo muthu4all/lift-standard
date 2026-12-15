@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/lift-standard/toolkit/04-prioritization-matrix.schema.json",
+  "title": "Template 4: AI use case prioritization matrix",
+  "description": "Five risk gates every idea must pass before it's scored, then a simple value-by-feasibility score with written reasons, so the board can compare ideas without a big saving buying its way past a hard risk.",
+  "type": "object",
+  "properties": {
+    "gate_owner": {
+      "title": "Gate 1 · Named use-case owner",
+      "type": "boolean",
+      "description": "A named UCO who accepts accountability (Mandatory)"
+    },
+    "gate_data": {
+      "title": "Gate 2 · Data use allowed",
+      "type": "boolean",
+      "description": "DG approves this data class for this purpose (Mandatory)"
+    },
+    "gate_appetite": {
+      "title": "Gate 3 · Within risk appetite",
+      "type": "boolean",
+      "description": "The risk class is within the organization's appetite for this application (Mandatory)"
+    },
+    "gate_floor": {
+      "title": "Gate 4 · Floors applied",
+      "type": "boolean",
+      "description": "Yes once any taxonomy floor that applies has set the class (Sitting 4, §3.5) (Mandatory)"
+    },
+    "gate_non_ai": {
+      "title": "Gate 5 · No better non-AI alternative",
+      "type": "boolean",
+      "description": "No rule, search or script gives most of the benefit for much less cost or risk (Mandatory)"
+    },
+    "value_score": {
+      "title": "Value score (1–5)",
+      "type": "number",
+      "description": "Only if all five gates are yes (Conditional)"
+    },
+    "value_reason": {
+      "title": "Value reason",
+      "type": "string",
+      "description": "Why that score, with numbers from Templates 2 and 13 (Conditional)"
+    },
+    "feasibility_score": {
+      "title": "Feasibility score (1–5)",
+      "type": "number",
+      "description": "Data readiness, integration pattern, skills, time (Conditional)"
+    },
+    "feasibility_reason": {
+      "title": "Feasibility reason",
+      "type": "string",
+      "description": "(Conditional)"
+    },
+    "risk_class": {
+      "title": "Provisional risk class",
+      "type": "string",
+      "enum": [
+        "Low",
+        "Medium",
+        "High",
+        "Critical"
+      ],
+      "description": "From Template 5 (Mandatory)"
+    },
+    "quadrant": {
+      "title": "Quadrant",
+      "type": "string",
+      "enum": [
+        "do first",
+        "prepare, then do",
+        "quick help",
+        "drop or park"
+      ],
+      "description": "(Conditional)"
+    },
+    "decision": {
+      "title": "Decision",
+      "type": "string",
+      "enum": [
+        "proceed",
+        "prepare",
+        "park",
+        "reject"
+      ],
+      "description": "(Mandatory)"
+    },
+    "decided_by": {
+      "title": "Decided by",
+      "type": "string",
+      "description": "The G2 approver for the risk class (Mandatory)"
+    },
+    "dissent": {
+      "title": "Dissent",
+      "type": "string",
+      "description": "Recorded if any approver disagreed (Optional)"
+    }
+  },
+  "required": [
+    "gate_owner",
+    "gate_data",
+    "gate_appetite",
+    "gate_floor",
+    "gate_non_ai",
+    "risk_class",
+    "decision",
+    "decided_by"
+  ],
+  "additionalProperties": false
+}

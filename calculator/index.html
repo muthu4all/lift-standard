@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI cost and ROI calculator · LIFT</title>
+<meta name="description" content="Run the LIFT economics formulas in your browser: net savings, ROI, payback, cost per successful task and human intervention cost, with cash benefit kept apart from released capacity.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/calculator/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Time saved isn&#x27;t money saved.">
+<meta property="og:description" content="The LIFT cost and ROI calculator: nine formulas, honest about capacity.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/calculator/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/calculator.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/calculator.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Overview</a></li>
+    <li><a class="link" href="../standard/">Standard</a></li>
+    <li><a class="link" href="../board/">Board record</a></li>
+    <li><a class="link" href="../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../calculator/" aria-current="page">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<section class="hero solo">
+  <div>
+    <span class="eyebrow">Calculator · Template 13</span>
+    <h1>Time saved <span class="hl">isn't money saved.</span></h1>
+    <p class="lede">The LIFT economics formulas, in your browser. Cash benefit and converted capacity count toward savings. Released capacity is shown, never added. The starting numbers are the illustrative Larkmere case from <a href="../board/economics/">Sitting 10</a>.</p>
+  </div>
+</section>
+<section class="block calc" aria-label="Calculator">
+  <form class="calc-grid" id="calc" onsubmit="return false">
+    <fieldset><legend>Costs per quarter</legend>
+      <label>One-time cost ($)<input type="number" min="0" step="100" name="one" value="60000"></label>
+      <label>Amortized over (quarters)<input type="number" min="1" step="1" name="amort" value="4"></label>
+      <label>Inference and hosting ($)<input type="number" min="0" step="100" name="infer" value="9000"></label>
+      <label>Governance, monitoring, evaluation reruns ($)<input type="number" min="0" step="100" name="gov" value="6000"></label>
+    </fieldset>
+    <fieldset><legend>Human review (formula 8)</legend>
+      <label>AI outputs reviewed per quarter<input type="number" min="0" step="100" name="tasks" value="24000"></label>
+      <label>Minutes per review<input type="number" min="0" step="0.1" name="mins" value="1.5"></label>
+      <label>Loaded rate ($ an hour)<input type="number" min="0" step="1" name="rate" value="40"></label>
+      <label>Share accepted (%)<input type="number" min="0" max="100" step="1" name="acc" value="76"></label>
+    </fieldset>
+    <fieldset><legend>Benefits per quarter</legend>
+      <label>Cash benefit ($)<input type="number" min="0" step="100" name="cash" value="55000"></label>
+      <label>Converted capacity (hours redeployed, with evidence)<input type="number" min="0" step="10" name="conv" value="400"></label>
+      <label>Released capacity (hours, reported only)<input type="number" min="0" step="10" name="rel" value="900"></label>
+      <label>Horizon (quarters)<input type="number" min="1" step="1" name="hz" value="4"></label>
+    </fieldset>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <div class="kpi"><span class="k">Net savings per quarter</span><b id="o-net"></b><small>formula 1</small></div>
+    <div class="kpi"><span class="k">ROI over the horizon</span><b id="o-roi"></b><small>formula 2</small></div>
+    <div class="kpi"><span class="k">Payback</span><b id="o-pay"></b><small>formula 3</small></div>
+    <div class="kpi"><span class="k">Cost per successful task</span><b id="o-task"></b><small>formula 4, review included</small></div>
+    <div class="kpi"><span class="k">Human review cost</span><b id="o-rev"></b><small>formula 8, per quarter</small></div>
+    <div class="kpi muted"><span class="k">Released capacity</span><b id="o-rel"></b><small>shown, never added</small></div>
+  </div>
+  <p class="calc-flip" id="o-flip"></p>
+  <p class="note" style="margin-top:20px"><b>Before you trust the result:</b> check the eight cost-increase situations and the seven do-not-proceed conditions in <a href="../board/economics/">Sitting 10</a>, and use review minutes measured in a pilot, not from a demo. Nothing is sent anywhere; the numbers stay in your browser.</p>
+</section>
+<script>
+(function(){
+  var f=document.getElementById('calc'); if(!f) return;
+  var $=function(n){return parseFloat(f.elements[n].value)||0};
+  var usd=function(v){return (v<0?'−':'')+'$'+Math.round(Math.abs(v)).toLocaleString('en-US')};
+  function calc(){
+    var rate=$('rate'), review=$('tasks')*$('mins')/60*rate, running=$('infer')+$('gov')+review;
+    var amort=$('one')/Math.max(1,$('amort')), benefit=$('cash')+$('conv')*rate;
+    var net=benefit-(running+amort), hz=Math.max(1,$('hz'));
+    var cost=$('one')+running*hz, roi=(benefit*hz-cost)/cost;
+    var monthly=(benefit-running)/3, accepted=$('tasks')*$('acc')/100;
+    document.getElementById('o-net').textContent=usd(net);
+    document.getElementById('o-roi').textContent=isFinite(roi)?Math.round(roi*100)+'%':'n/a';
+    document.getElementById('o-pay').textContent=monthly>0?($('one')/monthly).toFixed(1)+' months':'no payback';
+    document.getElementById('o-task').textContent=accepted>0?'$'+(($('infer')+review)/accepted).toFixed(2):'n/a';
+    document.getElementById('o-rev').textContent=usd(review);
+    document.getElementById('o-rel').textContent=Math.round($('rel')).toLocaleString('en-US')+' h';
+    var flip=$('tasks')>0?(benefit-$('infer')-$('gov')-amort)/($('tasks')/60*rate):0;
+    document.getElementById('o-flip').textContent=flip>0?'Net savings turn negative if a review takes more than '+flip.toFixed(1)+' minutes.':'Net savings are negative before any review time.';
+  }
+  f.addEventListener('input',calc); calc();
+})();
+</script>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

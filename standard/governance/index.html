@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Governance · LIFT</title>
+<meta name="description" content="The AI Transformation Board: its charter and decision rights, who sits on it, the engineering core and specialists, the Starter profile for smaller organizations, and the quorum rules that stop decisions being made without the roles that matter.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/standard/governance/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Governance · LIFT">
+<meta property="og:description" content="The AI Transformation Board: its charter and decision rights, who sits on it, the engineering core and specialists, the Starter profile for smaller organizations, and the quorum rules that stop decisions being made without the roles that matter.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/standard/governance/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/" aria-current="page">Standard</a></li>
+    <li><a class="link" href="../../board/">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Standard</p><ol><li><a href="../../standard/foundations/">Foundations</a></li><li><a href="../../standard/taxonomy/">Definitions and taxonomy</a></li><li><a href="../../standard/governance/" aria-current="page">Governance</a></li><li><a href="../../standard/maturity-and-assessment/">Maturity, assessment and prioritization</a></li><li><a href="../../standard/architecture/">Reference architecture and integration patterns</a></li><li><a href="../../standard/lifecycle/">The adoption lifecycle</a></li><li><a href="../../standard/engineering-quality-security/">Engineering, quality and security</a></li><li><a href="../../standard/delivery-and-operations/">Delivery and operations</a></li><li><a href="../../standard/economics-and-organization/">Economics and organization</a></li><li><a href="../../standard/roadmap-and-close/">Roadmap, improvement and the board&#x27;s recommendation</a></li><li><a href="../../standard/appendices/">Appendices</a></li></ol><p class="k">On this page</p><ol><li><a href="#7-governance-board-charter">7. Governance board charter</a></li><li><a href="#8-board-composition-and-responsibilities">8. Board composition and responsibilities</a></li><li><a href="#9-engineering-board-structure">9. Engineering board structure</a></li><li><a href="#10-quorum-and-decision-making">10. Quorum and decision-making</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../standard/">Standard</a> / §7–10</p>
+    <h1>Governance</h1>
+    <p class="summary">The AI Transformation Board: its charter and decision rights, who sits on it, the engineering core and specialists, the Starter profile for smaller organizations, and the quorum rules that stop decisions being made without the roles that matter.</p>
+    <div class="md">
+<h2 id="7-governance-board-charter">7. Governance board charter<a class="anchor" href="#7-governance-board-charter" title="Permanent link">#</a></h2>
+<h3 id="71-purpose-and-authority">7.1 Purpose and authority<a class="anchor" href="#71-purpose-and-authority" title="Permanent link">#</a></h3>
+<p>The AI Transformation Board owns LIFT and its use. It decides whether, where and how AI is introduced into existing applications and their lifecycle, on measured evidence, at acceptable cost and risk. It can't approve anything that breaks law, regulation or contract, or overrule the organization's risk appetite; those questions go to the executive sponsor. <span class="label l-mandatory">Mandatory</span></p>
+<h3 id="72-responsibilities">7.2 Responsibilities<a class="anchor" href="#72-responsibilities" title="Permanent link">#</a></h3>
+<ol>
+<li>Maintain and version the standard. <span class="label l-mandatory">Mandatory</span></li>
+<li>Hold the register. <span class="label l-mandatory">Mandatory</span></li>
+<li>Decide the gates that need the board (§17.2). <span class="label l-mandatory">Mandatory</span></li>
+<li>Delegate Low-risk approvals to a named standing approver within written limits; standing approvals expire after six months unless renewed. <span class="label l-recommended">Recommended</span></li>
+<li>Publish a decision log after every meeting. <span class="label l-mandatory">Mandatory</span></li>
+<li>Review benefits against baselines and stop use cases that don't deliver. <span class="label l-mandatory">Mandatory</span></li>
+<li>Report twice a year to the executive sponsor: use cases by stage and class, measured benefits, incidents, stopped use cases, waivers, the cost of running LIFT, and open dissent. <span class="label l-mandatory">Mandatory</span></li>
+</ol>
+<h3 id="73-decision-rights">7.3 Decision rights<a class="anchor" href="#73-decision-rights" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Who decides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Changes to the standard</td>
+<td>Board, two-thirds of voting members present</td>
+</tr>
+<tr>
+<td>Risk class</td>
+<td>SEC and DG propose jointly; board confirms High and Critical</td>
+</tr>
+<tr>
+<td>Gates, Low</td>
+<td>Named standing approver</td>
+</tr>
+<tr>
+<td>Gates, Medium</td>
+<td>Board, simple majority of quorum</td>
+</tr>
+<tr>
+<td>Gates, High</td>
+<td>Board, two-thirds of quorum, no open risk hold</td>
+</tr>
+<tr>
+<td>Gates, Critical</td>
+<td>As High, then executive sponsor sign-off</td>
+</tr>
+<tr>
+<td>Spend beyond a stage's cost ceiling</td>
+<td>FIN, then the board if FIN declines</td>
+</tr>
+<tr>
+<td>Operational acceptance</td>
+<td>OPS for the receiving team, <strong>can't be outvoted</strong></td>
+</tr>
+<tr>
+<td>Business acceptance</td>
+<td>BPO for the process, <strong>can't be outvoted</strong></td>
+</tr>
+<tr>
+<td>Emergency suspension</td>
+<td>Any of SEC, OPS or the application owner, at once; board review within 5 working days</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="74-voting-and-conflict">7.4 Voting and conflict<a class="anchor" href="#74-voting-and-conflict" title="Permanent link">#</a></h3>
+<ul>
+<li>Positions: <strong>Approve</strong>, <strong>Approve with conditions</strong>, <strong>Defer pending evidence</strong>, <strong>Reject</strong>. Every position other than Approve states its reason. Conditions count only when written into the decision. <span class="label l-mandatory">Mandatory</span></li>
+<li>Disagreements are resolved by stating them precisely, getting evidence with an owner and a date, voting, and escalating to the sponsor only on appetite, budget or law.</li>
+<li>Members declare competing interests at the start of any item they touch.</li>
+</ul>
+<h3 id="75-meetings-and-records">7.5 Meetings and records<a class="anchor" href="#75-meetings-and-records" title="Permanent link">#</a></h3>
+<ul>
+<li>A monthly standing meeting; gate reviews as needed; an emergency session on two members' request within two working days.</li>
+<li>Every decision record holds: ID and date, the quorum check, the item and its class, each member's position and reason, the result, conditions with owners and dates, dissent, and the next review date. Records are kept for the life of the use case plus the retention period. <span class="label l-mandatory">Mandatory</span></li>
+</ul>
+<p><em>Why: <a href="../../board/board-and-charter/">Sitting 1</a>.</em></p>
+<h2 id="8-board-composition-and-responsibilities">8. Board composition and responsibilities<a class="anchor" href="#8-board-composition-and-responsibilities" title="Permanent link">#</a></h2>
+<h3 id="81-voting-members">8.1 Voting members<a class="anchor" href="#81-voting-members" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Role</th>
+<th>Represents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CH</td>
+<td>Chair, Enterprise AI Transformation Leader</td>
+<td>Enterprise outcomes and the standard</td>
+</tr>
+<tr>
+<td>CTO</td>
+<td>CIO or CTO representative</td>
+<td>Technology strategy and the estate</td>
+</tr>
+<tr>
+<td>QA</td>
+<td>Head of Quality Assurance</td>
+<td>Quality and release confidence</td>
+</tr>
+<tr>
+<td>FIN</td>
+<td>Finance and Commercial</td>
+<td>Cost, return and contracts</td>
+</tr>
+<tr>
+<td>SEC</td>
+<td>Cybersecurity and Risk</td>
+<td>Security, privacy and operational risk</td>
+</tr>
+<tr>
+<td>DG</td>
+<td>Data Governance and Compliance</td>
+<td>Data, lineage, regulation</td>
+</tr>
+<tr>
+<td>OPS</td>
+<td>Application Operations and Support</td>
+<td>Production support and reliability</td>
+</tr>
+<tr>
+<td>BPO</td>
+<td>Business Process Owner or Product Management</td>
+<td>The workflow the application serves</td>
+</tr>
+<tr>
+<td>PPL</td>
+<td>People and Change</td>
+<td>Roles, skills and workforce effects (conditional, see §10.2)</td>
+</tr>
+<tr>
+<td>SF</td>
+<td>Salesforce Platform</td>
+<td>Salesforce-based applications (conditional)</td>
+</tr>
+<tr>
+<td>SAL</td>
+<td>Sales Leadership</td>
+<td>Sales processes and seller tools (conditional)</td>
+</tr>
+<tr>
+<td>MKT</td>
+<td>Marketing Leadership</td>
+<td>Customer communication, consent, campaigns (conditional)</td>
+</tr>
+<tr>
+<td>EA, DEV, AIA, PLAT, APPSEC</td>
+<td>Engineering core</td>
+<td>See §9</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="82-observer">8.2 Observer<a class="anchor" href="#82-observer" title="Permanent link">#</a></h3>
+<p><strong>AUD</strong>, Internal Audit, observes without a vote and audits what the board decides, including the Lite-path sample, waivers, do-not-proceed decisions and the no-usage-metrics rule. <span class="label l-mandatory">Mandatory</span></p>
+<h3 id="83-the-legacy-platform-owner">8.3 The legacy platform owner<a class="anchor" href="#83-the-legacy-platform-owner" title="Permanent link">#</a></h3>
+<p>The owner of the application under decision joins as a voting member for that item. Without them, the board can't decide changes to that system. <span class="label l-mandatory">Mandatory</span></p>
+<h3 id="84-lift-starter">8.4 LIFT Starter<a class="anchor" href="#84-lift-starter" title="Permanent link">#</a></h3>
+<p>Organizations, or separately run business units, with <strong>no High or Critical use case</strong> may use a <strong>review group of five roles</strong>: BPO, AO, SEC, a combined DG and compliance role, and FIN. It takes the board's decisions for Low and Medium. All mandatory controls, floors and gates apply unchanged. The first High-risk use case brings in the full board for that case. <span class="label l-optional">Optional</span> <em>(Sitting 13, RT1.)</em></p>
+<h2 id="9-engineering-board-structure">9. Engineering board structure<a class="anchor" href="#9-engineering-board-structure" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Roles</th>
+<th>Vote</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Engineering core</strong></td>
+<td>EA (Enterprise Architect), DEV (Development lead), AIA (AI Architect), PLAT (AI Platform Engineer, covering LLMOps until a split trigger), APPSEC (Application Security)</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr>
+<td><strong>Specialists</strong></td>
+<td>DATA, TEST, SRE, INT (integration), HF (human factors), FinOps</td>
+<td>Advise</td>
+<td>Mandatory by trigger: DATA for retrieval, new pipelines or tuning; TEST when AI-generated tests are gate evidence; SRE from stage 8; INT for new legacy integration or write-back; HF when a user workflow changes, human review is a control, or the feature faces the public; FinOps from stage 7</td>
+</tr>
+<tr>
+<td><strong>Project-specific</strong></td>
+<td>Salesforce Technical Architect, Legacy Platform Specialist, Legacy Knowledge Holder</td>
+<td>Advise</td>
+<td>For the platform or application under decision</td>
+</tr>
+<tr>
+<td><strong>External advisors</strong></td>
+<td>AI red team, legal counsel, independent evaluator, accessibility auditor</td>
+<td>Advise</td>
+<td>When the skill is missing or independence is needed; the red team is mandatory for Critical</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="figure"><div class="canvas"><svg viewBox="0 0 1160 800" role="img" aria-label="The LIFT board: an executive sponsor over the board chair; business and governance members, conditional members and an engineering core vote; internal audit observes; specialists, project-specific roles and external advisors advise" xmlns="http://www.w3.org/2000/svg"><rect x="470" y="16" width="220" height="52" rx="10" style="fill:var(--sheet);stroke:var(--ink-2)" stroke-width="2"/><text x="580" y="49" font-size="20" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Executive sponsor</text><path d="M580 68 L580 104" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M580 104 L574.8 93.2 L585.2 93.2 Z" style="fill:var(--ink-2)"/><rect x="20" y="108" width="1120" height="400" rx="16" style="fill:var(--sheet);stroke:var(--acc)" stroke-width="2.5"/><text x="44" y="144" font-size="24" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">AI Transformation Board</text><rect x="470" y="124" width="220" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="580.0" y="154" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Chair</text><text x="44" y="196" font-size="19" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">Business and governance · voting</text><rect x="44" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="90.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">CTO</text><rect x="148" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="194.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">QA</text><rect x="252" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="298.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">FIN</text><rect x="356" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="402.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">SEC</text><rect x="460" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="506.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">DG</text><rect x="564" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="610.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">OPS</text><rect x="668" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="714.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">BPO</text><rect x="772" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="818.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">PPL</text><text x="44" y="296" font-size="19" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">Conditional · voting when affected</text><rect x="44" y="308" width="92" height="46" rx="8" style="fill:var(--plum-soft);stroke:var(--plum)" stroke-width="2"/><text x="90.0" y="338" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">SF</text><rect x="148" y="308" width="92" height="46" rx="8" style="fill:var(--plum-soft);stroke:var(--plum)" stroke-width="2"/><text x="194.0" y="338" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">SAL</text><rect x="252" y="308" width="92" height="46" rx="8" style="fill:var(--plum-soft);stroke:var(--plum)" stroke-width="2"/><text x="298.0" y="338" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">MKT</text><rect x="356" y="308" width="188" height="46" rx="8" style="fill:var(--plum-soft);stroke:var(--plum)" stroke-width="2"/><text x="450.0" y="338" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Platform owner</text><text x="44" y="396" font-size="19" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">Engineering core · voting</text><rect x="44" y="408" width="92" height="46" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="90.0" y="438" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">EA</text><rect x="148" y="408" width="92" height="46" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="194.0" y="438" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">DEV</text><rect x="252" y="408" width="116" height="46" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="310.0" y="438" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">AI arch.</text><rect x="380" y="408" width="152" height="46" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="456.0" y="438" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">AI platform</text><rect x="544" y="408" width="92" height="46" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="590.0" y="438" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">AppSec</text><rect x="850" y="380" width="270" height="104" rx="10" style="fill:var(--sheet-2);stroke:var(--rule-2)" stroke-width="2" stroke-dasharray="7 6"/><text x="985" y="416" font-size="20" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Internal Audit</text><text x="985" y="444" font-size="18" font-weight="400" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-sans)">observer, no vote</text><text x="985" y="468" font-size="17" font-weight="400" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-sans)">audits what it didn&#x27;t decide</text><text x="20" y="560" font-size="19" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">Specialists · advise, mandatory by trigger</text><rect x="20" y="570" width="68" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="54.0" y="600" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Data</text><rect x="98" y="570" width="68" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="132.0" y="600" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Test</text><rect x="176" y="570" width="57" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="204.5" y="600" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">SRE</text><rect x="243" y="570" width="145" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="315.5" y="600" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Integration</text><rect x="398" y="570" width="167" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="481.5" y="600" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Human factors</text><rect x="575" y="570" width="90" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="620.0" y="600" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">FinOps</text><text x="20" y="644" font-size="19" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">Project-specific</text><rect x="20" y="654" width="167" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="103.5" y="684" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Salesforce TA</text><rect x="197" y="654" width="233" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="313.5" y="684" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Platform specialist</text><rect x="440" y="654" width="200" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="540.0" y="684" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Knowledge holder</text><text x="20" y="728" font-size="19" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">External advisors</text><rect x="20" y="738" width="145" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="92.5" y="768" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">AI red team</text><rect x="175" y="738" width="167" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="258.5" y="768" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Legal counsel</text><rect x="352" y="738" width="255" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="479.5" y="768" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Independent evaluator</text><rect x="617" y="738" width="167" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="700.5" y="768" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Accessibility</text><path d="M1100 560 L1100 512" style="stroke:var(--ink-2)" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/><path d="M1100 512 L1105.2 522.8 L1094.8 522.8 Z" style="fill:var(--ink-2)"/><text x="1090" y="548" font-size="18" font-weight="500" text-anchor="end" style="fill:var(--ink-2);font-family:var(--f-sans)">advise</text></svg></div><figcaption>The board after Sitting 3. Amber marks the engineering core added for AI work. Codes are explained in the member table.</figcaption></figure>
+<p><strong>Technical quorum.</strong> Architecture approval, production readiness, deployment and CI/CD controls also need EA and APPSEC; PLAT for anything reaching production; AIA for anything that builds AI into an application or its operations; and every specialist whose trigger applies. <span class="label l-mandatory">Mandatory</span></p>
+<p><em>Why: <a href="../../board/engineering-board/">Sitting 3</a>.</em></p>
+<h2 id="10-quorum-and-decision-making">10. Quorum and decision-making<a class="anchor" href="#10-quorum-and-decision-making" title="Permanent link">#</a></h2>
+<h3 id="101-the-rule">10.1 The rule<a class="anchor" href="#101-the-rule" title="Permanent link">#</a></h3>
+<p>A meeting may decide an item only when <strong>all</strong> of these hold: <span class="label l-mandatory">Mandatory</span>
+1. at least <strong>eight</strong> voting members are present (in the Starter profile, all five roles);
+2. every <strong>mandatory role</strong> is present: CH, BPO, QA, SEC, DG, FIN and OPS, plus the legacy platform owner for the item;
+3. every <strong>directly affected function</strong> is represented (§10.2).</p>
+<p>Named delegates count only if named in advance with the same authority.</p>
+<h3 id="102-conditional-members">10.2 Conditional members<a class="anchor" href="#102-conditional-members" title="Permanent link">#</a></h3>
+<p>SF when the application runs on or materially depends on Salesforce; SAL when a sales process, sales data or seller tool is affected; MKT when customer communication, consent or campaign data is affected; PPL when anyone's role, workload or performance measures change.</p>
+<h3 id="103-risk-holds">10.3 Risk holds<a class="anchor" href="#103-risk-holds" title="Permanent link">#</a></h3>
+<p>SEC and DG may each place a risk hold. It stops the item, names the risk and what would lift it, is reviewed at the next meeting, and is escalated to the sponsor after 30 days. It can't be outvoted, and it can't be indefinite or unexplained.</p>
+<h3 id="104-when-a-role-is-missing">10.4 When a role is missing<a class="anchor" href="#104-when-a-role-is-missing" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Missing</th>
+<th>The board can't</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CH and no named deputy</td>
+<td>hold a valid meeting</td>
+</tr>
+<tr>
+<td>BPO</td>
+<td>approve a use case or process change for that process</td>
+</tr>
+<tr>
+<td>QA</td>
+<td>pass any gate</td>
+</tr>
+<tr>
+<td>SEC</td>
+<td>classify above Low; approve anything touching identity, secrets, external models or tool execution</td>
+</tr>
+<tr>
+<td>DG</td>
+<td>approve use of D2–D4 data or retention rules</td>
+</tr>
+<tr>
+<td>FIN</td>
+<td>approve spend, a business case or a benefit claim</td>
+</tr>
+<tr>
+<td>OPS</td>
+<td>pass readiness (G5) or deployment</td>
+</tr>
+<tr>
+<td>Legacy platform owner</td>
+<td>approve a change to that platform</td>
+</tr>
+<tr>
+<td>A required conditional member</td>
+<td>approve changes within their condition</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="105-sub-group-for-high-reviews">10.5 Sub-group for High reviews<a class="anchor" href="#105-sub-group-for-high-reviews" title="Permanent link">#</a></h3>
+<p>Periodic G6 reviews of High use cases may be held by a <strong>standing sub-group</strong> of three voting members, one of whom is SEC or DG, and ratified at the next board meeting. <span class="label l-optional">Optional</span> <em>(RT11.)</em></p>
+    </div>
+    <div class="downloads"><b>The whole standard in one file</b><a href="../../LIFT-standard-1.0.md" download>Markdown, LIFT 1.0</a></div><nav class="pager" aria-label="Previous and next"><a class="prev" href="../../standard/taxonomy/"><span class="k">&#8592; Previous</span>Definitions and taxonomy</a><a class="next" href="../../standard/maturity-and-assessment/"><span class="k">Next &#8594;</span>Maturity, assessment and prioritization</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use or refer to this standard, please cite it as below."
+title: "LIFT: the Enterprise AI Adoption and Legacy Modernization Standard"
+version: "1.0"
+date-released: 2026-12-15
+authors:
+  - family-names: Subramanian
+    given-names: Muthukumar
+url: "https://muthu4all.github.io/lift-standard/"
+repository-code: "https://github.com/muthu4all/lift-standard"
+license: CC-BY-4.0
+keywords:
+  - enterprise AI adoption
+  - legacy modernization
+  - AI governance
+  - software engineering
+  - AI risk management
+  - agentic AI

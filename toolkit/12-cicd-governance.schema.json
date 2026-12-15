@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/lift-standard/toolkit/12-cicd-governance.schema.json",
+  "title": "Template 12: AI CI/CD governance checklist",
+  "description": "A checklist for the pipeline that ships an AI feature: every artifact that can change behavior versioned, the eight gates wired in, branch protection on, permission changes shown as diffs, and rollback to the pinned prior version tested.",
+  "type": "object",
+  "properties": {
+    "repo": {
+      "title": "Repository and pipeline",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "versioned": {
+      "title": "Artifacts under version control",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Code, prompts, model configuration, tool definitions, permission manifest, evaluation suites, index configuration (Mandatory)"
+    },
+    "models_pinned": {
+      "title": "Model versions pinned",
+      "type": "boolean",
+      "description": "No \"latest\" (Mandatory)"
+    },
+    "branch_protection": {
+      "title": "Branch protection stops AI merges, approvals and pipeline edits",
+      "type": "boolean",
+      "description": "Sitting 7, F1 (Mandatory)"
+    },
+    "gate_build": {
+      "title": "Gate 1 · build and test",
+      "type": "boolean",
+      "description": "(Mandatory)"
+    },
+    "gate_security": {
+      "title": "Gate 2 · security scans",
+      "type": "boolean",
+      "description": "SAST, SCA, secrets, containers, IaC (Mandatory)"
+    },
+    "gate_eval": {
+      "title": "Gate 3 · evaluation suite",
+      "type": "boolean",
+      "description": "(Mandatory)"
+    },
+    "gate_adversarial": {
+      "title": "Gate 4 · adversarial suite",
+      "type": "boolean",
+      "description": "Mandatory for Medium and above (Conditional)"
+    },
+    "gate_permissions": {
+      "title": "Gate 5 · permission diff approval",
+      "type": "boolean",
+      "description": "(Mandatory)"
+    },
+    "gate_cost": {
+      "title": "Gate 6 · cost check",
+      "type": "boolean",
+      "description": "(Mandatory)"
+    },
+    "gate_approval": {
+      "title": "Gate 7 · human approval",
+      "type": "boolean",
+      "description": "(Mandatory)"
+    },
+    "gate_rollout": {
+      "title": "Gate 8 · staged rollout with automatic rollback",
+      "type": "boolean",
+      "description": "Mandatory for P and O use cases (Conditional)"
+    },
+    "change_kinds": {
+      "title": "Change kinds mapped to their re-evaluation",
+      "type": "boolean",
+      "description": "Sitting 9, H4 (Mandatory)"
+    },
+    "provider_updates": {
+      "title": "Provider-side model updates detected",
+      "type": "string",
+      "description": "How the team learns that a hosted model changed (Mandatory)"
+    },
+    "rollback_tested": {
+      "title": "Rollback to the pinned prior version tested",
+      "type": "boolean",
+      "description": "Date and result (Mandatory)"
+    },
+    "release_record": {
+      "title": "Release record lists every artifact version",
+      "type": "boolean",
+      "description": "(Mandatory)"
+    }
+  },
+  "required": [
+    "repo",
+    "versioned",
+    "models_pinned",
+    "branch_protection",
+    "gate_build",
+    "gate_security",
+    "gate_eval",
+    "gate_permissions",
+    "gate_cost",
+    "gate_approval",
+    "change_kinds",
+    "provider_updates",
+    "rollback_tested",
+    "release_record"
+  ],
+  "additionalProperties": false
+}

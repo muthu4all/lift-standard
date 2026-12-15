@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/lift-standard/toolkit/06-architecture-decision-record.schema.json",
+  "title": "Template 6: AI architecture decision record",
+  "description": "A short record of one design decision for an AI use case: the options considered, the integration pattern chosen, how the control plane and the off switch work, and what would make the team change its mind.",
+  "type": "object",
+  "properties": {
+    "opp_id": {
+      "title": "Use case ID",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "title": {
+      "title": "Decision",
+      "type": "string",
+      "description": "One line (Mandatory)"
+    },
+    "status": {
+      "title": "Status",
+      "type": "string",
+      "enum": [
+        "proposed",
+        "accepted",
+        "superseded",
+        "rejected"
+      ],
+      "description": "(Mandatory)"
+    },
+    "context": {
+      "title": "Context",
+      "type": "string",
+      "description": "The forces at play: constraints, risk class, data, volumes (Mandatory)"
+    },
+    "options": {
+      "title": "Options considered",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "At least two, including a non-AI option where one is plausible (Mandatory)"
+    },
+    "pattern": {
+      "title": "Integration pattern",
+      "type": "string",
+      "enum": [
+        "1 sidecar",
+        "2 APIs and events",
+        "3 deeper modernization"
+      ],
+      "description": "Sitting 5, D5 (Mandatory)"
+    },
+    "decision": {
+      "title": "Decision and reasons",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "control_plane": {
+      "title": "How calls pass through the control plane",
+      "type": "string",
+      "description": "Mandatory for Medium and above (Conditional)"
+    },
+    "off_switch": {
+      "title": "How the off switch works",
+      "type": "string",
+      "description": "Off, degrade and on; what happens to pending actions (Mandatory)"
+    },
+    "model_choice": {
+      "title": "Model and fallback",
+      "type": "string",
+      "description": "From the approved catalog; pinned versions (Mandatory)"
+    },
+    "permissions": {
+      "title": "Permission manifest summary",
+      "type": "string",
+      "description": "Tools, actions, limits, identity (Mandatory)"
+    },
+    "consequences": {
+      "title": "Consequences",
+      "type": "string",
+      "description": "What gets easier, what gets harder, new costs (Mandatory)"
+    },
+    "revisit_when": {
+      "title": "Revisit when",
+      "type": "string",
+      "description": "The conditions that would reopen the decision (Mandatory)"
+    },
+    "approvers": {
+      "title": "Approved by",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "(Mandatory)"
+    }
+  },
+  "required": [
+    "opp_id",
+    "title",
+    "status",
+    "context",
+    "options",
+    "pattern",
+    "decision",
+    "off_switch",
+    "model_choice",
+    "permissions",
+    "consequences",
+    "revisit_when",
+    "approvers"
+  ],
+  "additionalProperties": false
+}

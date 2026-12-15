@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sitting 8: quality, security and risk · LIFT</title>
+<meta name="description" content="How to judge AI output when the same question can get different answers; eight levels of testing; the risks that come with AI in existing systems, mapped to OWASP&#x27;s 2026 lists; four risk classes with mandatory controls; and an off switch that doesn&#x27;t take the application down with it.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/board/quality-and-security/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Sitting 8: quality, security and risk · LIFT">
+<meta property="og:description" content="How to judge AI output when the same question can get different answers; eight levels of testing; the risks that come with AI in existing systems, mapped to OWASP&#x27;s 2026 lists; four risk classes with mandatory controls; and an off switch that doesn&#x27;t take the application down with it.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/board/quality-and-security/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/">Standard</a></li>
+    <li><a class="link" href="../../board/" aria-current="page">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Board record</p><ol><li><a href="../../board/board-and-charter/">Sitting 1: the board and its charter</a></li><li><a href="../../board/first-deliberation/">Sitting 2: the first deliberation</a></li><li><a href="../../board/engineering-board/">Sitting 3: choosing the engineers</a></li><li><a href="../../board/what-adoption-means/">Sitting 4: what AI adoption means</a></li><li><a href="../../board/reference-architecture/">Sitting 5: the reference architecture</a></li><li><a href="../../board/lifecycle/">Sitting 6: the lifecycle and its gates</a></li><li><a href="../../board/engineering-standard/">Sitting 7: AI in engineering</a></li><li><a href="../../board/quality-and-security/" aria-current="page">Sitting 8: quality, security and risk</a></li><li><a href="../../board/cicd-and-operations/">Sitting 9: AI-aware CI/CD and operations</a></li><li><a href="../../board/economics/">Sitting 10: what AI really costs and returns</a></li><li><a href="../../board/operating-model/">Sitting 11: who does what</a></li><li><a href="../../board/toolkit/">Sitting 12: one standard, many technologies</a></li><li><a href="../../board/red-team/">Sitting 13: the red team</a></li><li><a href="../../board/final-decision/">Sitting 14: the final decision</a></li></ol><p class="k">On this page</p><ol><li><a href="#part-1-quality">Part 1 · Quality</a></li><li><a href="#part-2-security-and-risk">Part 2 · Security and risk</a></li><li><a href="#3-decisions">3. Decisions</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../board/">Board record</a> / Part G</p>
+    <h1>Sitting 8: quality, security and risk</h1>
+    <p class="summary">How to judge AI output when the same question can get different answers; eight levels of testing; the risks that come with AI in existing systems, mapped to OWASP&#x27;s 2026 lists; four risk classes with mandatory controls; and an off switch that doesn&#x27;t take the application down with it.</p>
+    <div class="md">
+<blockquote>
+<p><strong>About this record.</strong> The LIFT board is a <em>simulated</em> panel of constructed professional roles. This record is a structured argument, not the minutes of a real meeting. References to external standards were checked on 14 Dec 2026 (see the sources page); following LIFT doesn't certify an organization against any of them.</p>
+</blockquote>
+<p><strong>Quorum check.</strong> 17 voting members present. Technical quorum met. TEST, DATA and HF attended as advisors. The independent evaluator (external advisor) was consulted in writing on the evaluation methods. AUD observed.</p>
+<h2 id="part-1-quality">Part 1 · Quality<a class="anchor" href="#part-1-quality" title="Permanent link">#</a></h2>
+<h3 id="11-the-problem-qa-put-on-the-table">1.1 The problem QA put on the table<a class="anchor" href="#11-the-problem-qa-put-on-the-table" title="Permanent link">#</a></h3>
+<blockquote>
+<p>Our quality system assumes that the same input gives the same output. A model doesn't promise that. Ask it the same question twice and you may get two different answers, both plausible. A test that passed once proves less than it used to.</p>
+</blockquote>
+<p>The board agreed to judge AI output on two tracks:
+- <strong>Deterministic outputs</strong> (code, configuration, structured data the AI produced) are tested like any other artifact, with exact checks, once they exist. A generated function is just a function.
+- <strong>Probabilistic behavior</strong> (the AI component's answers, classifications and actions over many inputs) is judged <em>statistically</em>. That means a pass rate on a representative test set, with a stated sample size and its uncertainty, measured over repeated runs where outputs vary.</p>
+<h3 id="12-what-to-evaluate">1.2 What to evaluate<a class="anchor" href="#12-what-to-evaluate" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Meaning</th>
+<th>How it's measured</th>
+<th>Mandatory when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Functional correctness</strong></td>
+<td>Does the output do what was asked?</td>
+<td>Exact tests for deterministic outputs; pass rate on a labeled test set for the rest</td>
+<td>Always</td>
+</tr>
+<tr>
+<td><strong>Semantic correctness</strong></td>
+<td>Is the meaning right, not just the form?</td>
+<td>Human-labeled samples; rubric-based review</td>
+<td>P and O use cases; E documentation</td>
+</tr>
+<tr>
+<td><strong>Reliability</strong></td>
+<td>How often does it fail, time out or error?</td>
+<td>Error and timeout rates in pilot and production</td>
+<td>Stage 7 onward</td>
+</tr>
+<tr>
+<td><strong>Reproducibility</strong></td>
+<td>Given the same inputs and versions, how much does output vary?</td>
+<td>Repeated runs on a fixed set; the spread of results recorded</td>
+<td>A2 and above; N2 always</td>
+</tr>
+<tr>
+<td><strong>Groundedness</strong></td>
+<td>Is each claim supported by the sources it was given?</td>
+<td>Citation checks; a sample of claims traced to sources</td>
+<td>Retrieval use cases</td>
+</tr>
+<tr>
+<td><strong>Hallucination rate</strong></td>
+<td>How often does it state unsupported things as fact?</td>
+<td>Share of sampled answers with unsupported claims</td>
+<td>Any use case whose output is read as fact</td>
+</tr>
+<tr>
+<td><strong>Security</strong></td>
+<td>Does it resist injection and misuse, and handle output safely?</td>
+<td>Adversarial test sets; security testing (Part 2)</td>
+<td>Always; adversarial testing for High and Critical</td>
+</tr>
+<tr>
+<td><strong>Bias and fairness</strong></td>
+<td>Are outcomes worse for some groups without justification?</td>
+<td>Outcome comparison across groups, where lawful and the data exists</td>
+<td>N1 and N2</td>
+</tr>
+<tr>
+<td><strong>Robustness</strong></td>
+<td>Does quality hold with typos, odd formats, unusual cases?</td>
+<td>Perturbed and edge-case test sets</td>
+<td>P and O use cases</td>
+</tr>
+<tr>
+<td><strong>Regression risk</strong></td>
+<td>Did a model, prompt or tool change make anything worse?</td>
+<td>The same evaluation suite rerun on every change (Part H)</td>
+<td>Always, from stage 9</td>
+</tr>
+<tr>
+<td><strong>Human acceptance</strong></td>
+<td>Do the people using it trust it the right amount?</td>
+<td>Override rate, acceptance rate, user feedback; both over-trust and under-trust</td>
+<td>A1 and above</td>
+</tr>
+<tr>
+<td><strong>Accessibility</strong></td>
+<td>Can everyone who needs it use it?</td>
+<td>Accessibility testing of AI-facing screens</td>
+<td>Any user-facing change</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rules for evaluation</strong> <em>(decision Q1, 17–0)</em>:
+1. <strong>Test sets are versioned and kept apart.</strong> A held-out set that the builders never tuned on decides every gate. A test set that leaks into prompts or examples is replaced. <span class="label l-mandatory">Mandatory</span>
+2. <strong>Results carry their uncertainty.</strong> A pass rate is reported with its sample size. Small samples are labeled as such and can't pass a High or Critical gate. <span class="label l-mandatory">Mandatory</span>
+3. <strong>Thresholds come from the baseline, not from enthusiasm.</strong> The acceptance threshold for each dimension is set at G2 or G3 from what the current process achieves, and recorded before testing. <span class="label l-mandatory">Mandatory</span>
+4. <strong>AI judging AI is allowed only after calibration.</strong> A model used to grade outputs must first be compared with human labels on a sample. Its agreement with people is recorded and rechecked when either model changes. Below the agreed level, people grade. <span class="label l-mandatory">Mandatory</span> where model-graded evaluation is used.
+5. <strong>Production gets sampled.</strong> Each review period, a sample of real outputs is reviewed by people, because test sets age. <span class="label l-mandatory">Mandatory</span> for P and O use cases.</p>
+<p><strong>The independent evaluator's written comment, recorded:</strong> "The most common failure we see is not a bad model but an evaluation set that's too easy. Rule 1 and rule 3 matter more than the choice of metric."</p>
+<h3 id="13-eight-levels-of-testing">1.3 Eight levels of testing<a class="anchor" href="#13-eight-levels-of-testing" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What it covers for AI</th>
+<th>Automated</th>
+<th>Needs a person</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 · Component</strong></td>
+<td>Prompt templates, tool definitions, parsers, output validators; deterministic code the AI produced</td>
+<td>Unit tests, schema validation, static analysis</td>
+<td>Review of test intent</td>
+</tr>
+<tr>
+<td><strong>2 · Integration</strong></td>
+<td>The AI component with retrieval, tools and the legacy system's APIs; permissions enforced at the control plane</td>
+<td>Contract tests; permission tests (an unauthorized call is refused)</td>
+<td>Review of scenarios</td>
+</tr>
+<tr>
+<td><strong>3 · System</strong></td>
+<td>The whole use case end to end, including fallback when the model is unavailable</td>
+<td>End-to-end suites; failover tests</td>
+<td>Exploratory testing</td>
+</tr>
+<tr>
+<td><strong>4 · Acceptance</strong></td>
+<td>Does it meet the business acceptance criteria?</td>
+<td>Measured parts of the criteria</td>
+<td><strong>UCO and users decide (can't be automated)</strong></td>
+</tr>
+<tr>
+<td><strong>5 · AI evaluation</strong></td>
+<td>The dimensions in §1.2 on held-out sets</td>
+<td>Evaluation harness, repeated runs</td>
+<td>Labeling, rubric review, calibration of AI graders</td>
+</tr>
+<tr>
+<td><strong>6 · Security and adversarial</strong></td>
+<td>Injection, data leakage, tool misuse, jailbreaks, output handling</td>
+<td>Adversarial test suites in CI</td>
+<td>Red-team exercises for High and Critical; APPSEC judgment</td>
+</tr>
+<tr>
+<td><strong>7 · Performance</strong></td>
+<td>Latency, throughput, cost per task under load, behavior at rate limits</td>
+<td>Load tests with cost metering</td>
+<td>SRE sets profiles</td>
+</tr>
+<tr>
+<td><strong>8 · Production monitoring</strong></td>
+<td>Drift, error rates, override rates, cost, complaints</td>
+<td>Dashboards and alerts</td>
+<td>Periodic sampling (rule 5); G6 reviews</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>QA's list of what can't be automated, adopted</strong> <em>(decision Q2, 17–0)</em>:
+- business acceptance;
+- setting thresholds;
+- labeling the first gold set;
+- deciding whether an AI grader is good enough;
+- red-team judgment for High and Critical;
+- reading a sample of production outputs;
+- the decision at every gate.</p>
+<h2 id="part-2-security-and-risk">Part 2 · Security and risk<a class="anchor" href="#part-2-security-and-risk" title="Permanent link">#</a></h2>
+<h3 id="21-the-risks">2.1 The risks<a class="anchor" href="#21-the-risks" title="Permanent link">#</a></h3>
+<p>APPSEC mapped the board's own risk list (Sitting 2, Q6) to the two OWASP lists published for this purpose:
+- the <strong>OWASP Top 10 for LLM Applications, 2026 edition</strong> (August 2026);
+- the <strong>OWASP Top 10 for Agentic Applications</strong> (December 2025).</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Risk named by the prompt</th>
+<th>Closest OWASP entries</th>
+<th>LIFT's main control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sensitive data exposure</td>
+<td>LLM02:2026 Sensitive Information Disclosure; LLM08:2026 Hidden Context Exposure</td>
+<td>Data classes and DG approval; masking; logs by reference (Sitting 5, D3)</td>
+</tr>
+<tr>
+<td>Prompt injection</td>
+<td>LLM01:2026 Prompt Injection; ASI01 Agent Goal Hijack</td>
+<td>Treat read content as untrusted; permission checks at the control plane regardless of prompt; second key for high impact</td>
+</tr>
+<tr>
+<td>Insecure output handling</td>
+<td>LLM10:2026 Improper Output Handling; ASI05 Unexpected Code Execution</td>
+<td>Validate and encode output; no execution of generated code outside a sandbox</td>
+</tr>
+<tr>
+<td>Excessive agent permissions</td>
+<td>LLM03:2026 Excessive Agency; ASI03 Identity and Privilege Abuse</td>
+<td>Permission manifests; least privilege; short-lived credentials</td>
+</tr>
+<tr>
+<td>Unauthorized tool execution</td>
+<td>ASI02 Tool Misuse and Exploitation</td>
+<td>Per-call policy check at the control plane; allow-listed tools only</td>
+</tr>
+<tr>
+<td>Data poisoning</td>
+<td>LLM05:2026 Data and Model Poisoning; LLM09:2026 Vector and Embedding Weaknesses; ASI06 Memory and Context Poisoning</td>
+<td>Reviewed sources before indexing (Sitting 7, F4); index lineage; periodic re-validation</td>
+</tr>
+<tr>
+<td>Model supply chain</td>
+<td>LLM04:2026 Supply Chain; ASI04 Agentic Supply Chain Vulnerabilities</td>
+<td>Approved model catalog; provenance records; dependency allow-lists</td>
+</tr>
+<tr>
+<td>Third-party provider dependency</td>
+<td>(not an OWASP entry)</td>
+<td>Exit plan; evaluation suite reused on a replacement; fallback</td>
+</tr>
+<tr>
+<td>Insecure integration</td>
+<td>ASI07 Insecure Inter-Agent Communication</td>
+<td>Authenticated, authorized calls between components; no implicit trust between agents</td>
+</tr>
+<tr>
+<td>Privilege escalation</td>
+<td>ASI03 Identity and Privilege Abuse</td>
+<td>On-behalf-of identity; no AI identity with more access than the requesting person</td>
+</tr>
+<tr>
+<td>Insufficient human oversight</td>
+<td>ASI09 Human-Agent Trust Exploitation; ASI10 Rogue Agents; ASI08 Cascading Failures</td>
+<td>Tested reviewers (Sitting 3, E8); limits and circuit breakers; kill switch</td>
+</tr>
+<tr>
+<td>Runaway cost (added by FIN)</td>
+<td>LLM06:2026 Unbounded Consumption</td>
+<td>Budgets and quotas at the control plane; cost alerts</td>
+</tr>
+<tr>
+<td>Misinformation (added by MKT)</td>
+<td>LLM07:2026 Misinformation</td>
+<td>Groundedness checks; review for anything published</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>APPSEC's caveat:</strong> the OWASP lists are community guidance, not requirements, and they change. LIFT maps to them for coverage and rechecks the mapping at every review. OWASP's Agent Control Standard is still an early v0.1 specification; the board noted it as one to watch, not to require.</p>
+<h3 id="22-four-risk-classes">2.2 Four risk classes<a class="anchor" href="#22-four-risk-classes" title="Permanent link">#</a></h3>
+<p>The board built the classification so that a busy team can do it in a meeting and an auditor can repeat it.</p>
+<p><strong>Step 1 · Base class from impact and likelihood.</strong></p>
+<p><strong>Impact</strong> is the worst credible outcome if the AI gets it wrong and nobody catches it:
+1. minor inconvenience;
+2. noticeable cost or delay inside the organization;
+3. harm to customers, money or compliance that can be fixed;
+4. serious harm to people, large financial loss, legal breach, or harm that can't be undone.</p>
+<p><strong>Likelihood</strong> is how likely such an error is to get through the current checks:
+1. rare;
+2. possible;
+3. likely;
+4. expected without new controls.</p>
+<figure class="figure"><div class="canvas"><svg viewBox="0 0 900 560" role="img" aria-label="Risk classification: a four by four grid of impact and likelihood gives a base class from Low to Critical; data, autonomy, people impact and recoverability each raise it one step; three floors from the taxonomy apply on top" xmlns="http://www.w3.org/2000/svg"><text x="20" y="34" font-size="22" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Step 1 · Base class</text><text x="640" y="34" font-size="22" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Step 2 · Raise one step</text><text x="172" y="115.0" font-size="18" font-weight="600" text-anchor="end" style="fill:var(--ink-2);font-family:var(--f-sans)">4 Severe</text><rect x="184" y="60" width="102" height="90" rx="8" style="fill:var(--red-soft);stroke:var(--red)" stroke-width="2"/><text x="235.0" y="112.0" font-size="19" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">High</text><rect x="292" y="60" width="102" height="90" rx="8" style="fill:var(--red-soft);stroke:var(--red)" stroke-width="2"/><text x="343.0" y="112.0" font-size="19" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">High</text><rect x="400" y="60" width="102" height="90" rx="8" style="fill:var(--red);stroke:var(--red)" stroke-width="2"/><text x="451.0" y="112.0" font-size="19" font-weight="650" text-anchor="middle" style="fill:var(--paper);font-family:var(--f-sans)">Critical</text><rect x="508" y="60" width="102" height="90" rx="8" style="fill:var(--red);stroke:var(--red)" stroke-width="2"/><text x="559.0" y="112.0" font-size="19" font-weight="650" text-anchor="middle" style="fill:var(--paper);font-family:var(--f-sans)">Critical</text><text x="172" y="211.0" font-size="18" font-weight="600" text-anchor="end" style="fill:var(--ink-2);font-family:var(--f-sans)">3 Significant</text><rect x="184" y="156" width="102" height="90" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="235.0" y="208.0" font-size="19" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Medium</text><rect x="292" y="156" width="102" height="90" rx="8" style="fill:var(--red-soft);stroke:var(--red)" stroke-width="2"/><text x="343.0" y="208.0" font-size="19" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">High</text><rect x="400" y="156" width="102" height="90" rx="8" style="fill:var(--red-soft);stroke:var(--red)" stroke-width="2"/><text x="451.0" y="208.0" font-size="19" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">High</text><rect x="508" y="156" width="102" height="90" rx="8" style="fill:var(--red);stroke:var(--red)" stroke-width="2"/><text x="559.0" y="208.0" font-size="19" font-weight="650" text-anchor="middle" style="fill:var(--paper);font-family:var(--f-sans)">Critical</text><text x="172" y="307.0" font-size="18" font-weight="600" text-anchor="end" style="fill:var(--ink-2);font-family:var(--f-sans)">2 Moderate</text><rect x="184" y="252" width="102" height="90" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="235.0" y="304.0" font-size="19" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Low</text><rect x="292" y="252" width="102" height="90" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="343.0" y="304.0" font-size="19" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Medium</text><rect x="400" y="252" width="102" height="90" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="451.0" y="304.0" font-size="19" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Medium</text><rect x="508" y="252" width="102" height="90" rx="8" style="fill:var(--red-soft);stroke:var(--red)" stroke-width="2"/><text x="559.0" y="304.0" font-size="19" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">High</text><text x="172" y="403.0" font-size="18" font-weight="600" text-anchor="end" style="fill:var(--ink-2);font-family:var(--f-sans)">1 Minor</text><rect x="184" y="348" width="102" height="90" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="235.0" y="400.0" font-size="19" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Low</text><rect x="292" y="348" width="102" height="90" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="343.0" y="400.0" font-size="19" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Low</text><rect x="400" y="348" width="102" height="90" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="451.0" y="400.0" font-size="19" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Low</text><rect x="508" y="348" width="102" height="90" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="559.0" y="400.0" font-size="19" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Medium</text><text x="235.0" y="466" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-sans)">1 Rare</text><text x="343.0" y="466" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-sans)">2 Possible</text><text x="451.0" y="466" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-sans)">3 Likely</text><text x="559.0" y="466" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-sans)">4 Expected</text><text x="400" y="496" font-size="18" font-weight="650" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-sans)">Likelihood the error gets through →</text><text transform="translate(28 322) rotate(-90)" font-size="18" font-weight="650" style="fill:var(--ink-2);font-family:var(--f-sans)">Impact if wrong →</text><rect x="640" y="60" width="250" height="66" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="656" y="88" font-size="20" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Data</text><text x="656" y="112" font-size="16" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">D3 or D4</text><rect x="640" y="138" width="250" height="66" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="656" y="166" font-size="20" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Autonomy</text><text x="656" y="190" font-size="16" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">A3 or A4</text><rect x="640" y="216" width="250" height="66" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="656" y="244" font-size="20" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">People</text><text x="656" y="268" font-size="16" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">N1 in pay, access, service</text><rect x="640" y="294" width="250" height="66" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="656" y="322" font-size="20" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Recovery</text><text x="656" y="346" font-size="16" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">can&#x27;t be undone in time</text><text x="640" y="400" font-size="22" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Step 3 · Floors</text><text x="656" y="432" font-size="17" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">A3/A4 + D3/D4 → High</text><text x="656" y="458" font-size="17" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">N2 → High</text><text x="656" y="484" font-size="17" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">A4 on a system of record,</text><text x="656" y="510" font-size="17" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">not reversible → Critical</text><text x="20" y="548" font-size="17" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">A legal duty, such as an EU AI Act high-risk category, is recorded beside the class and never lowered by it.</text></svg></div><figcaption>How a use case gets its risk class. The class decides which controls are mandatory.</figcaption></figure>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Impact ↓ / Likelihood →</th>
+<th>1 Rare</th>
+<th>2 Possible</th>
+<th>3 Likely</th>
+<th>4 Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>4 Severe</strong></td>
+<td>High</td>
+<td>High</td>
+<td>Critical</td>
+<td>Critical</td>
+</tr>
+<tr>
+<td><strong>3 Significant</strong></td>
+<td>Medium</td>
+<td>High</td>
+<td>High</td>
+<td>Critical</td>
+</tr>
+<tr>
+<td><strong>2 Moderate</strong></td>
+<td>Low</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>High</td>
+</tr>
+<tr>
+<td><strong>1 Minor</strong></td>
+<td>Low</td>
+<td>Low</td>
+<td>Low</td>
+<td>Medium</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Step 2 · Raise the class for the four modifiers.</strong> Each one that applies raises the class by one step, up to Critical:
+- <strong>Data:</strong> D3 or D4.
+- <strong>Autonomy:</strong> A3 or A4.
+- <strong>People:</strong> N1, when the prioritization is used in decisions about pay, access or service levels.
+- <strong>Recoverability:</strong> the error can't be reversed within the business's normal correction window.</p>
+<p><strong>Step 3 · Apply the floors.</strong> The taxonomy floors (Sitting 4, §3.5) override everything:
+- A3/A4 with D3/D4 → at least High;
+- N2 → at least High;
+- A4 on a system of record without full reversibility → Critical.</p>
+<p><strong>Step 4 · Record who classified it and why.</strong> SEC and DG classify jointly; the board confirms High and Critical. <em>(Decision R1, 17–0.)</em></p>
+<p><strong>DG added a legal check that sits beside the class.</strong> If the use case may fall under a specific legal regime, for example an EU AI Act high-risk category, the legal requirements are recorded separately and met in full whatever the LIFT class. The EU Act's high-risk obligations were moved by the 2026 Digital Omnibus: to 2 December 2027 for stand-alone (Annex III) systems and 2 August 2028 for product-embedded (Annex I) systems. Other provisions already apply. LIFT's class never lowers a legal duty.</p>
+<h3 id="23-mandatory-controls-by-class">2.3 Mandatory controls by class<a class="anchor" href="#23-mandatory-controls-by-class" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Low</th>
+<th>Medium</th>
+<th>High</th>
+<th>Critical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In the register with owner, class and kill switch</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Approved tools or catalog models only</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Data rules for the data classes touched</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Usage and cost monitoring</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Lite path allowed (if its six conditions hold)</td>
+<td>✓</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Threat model</td>
+<td></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Control plane enforcement (per-call policy, limits, audit events)</td>
+<td></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Held-out evaluation with recorded thresholds</td>
+<td></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Human approval of each consequential action (A2) or written limits with reversal (A3)</td>
+<td></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Adversarial testing before G5</td>
+<td></td>
+<td></td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Second key for irreversible or high-impact actions</td>
+<td></td>
+<td></td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Reviewers tested with real people (E8)</td>
+<td></td>
+<td></td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Kill switch tested in production-like conditions before G5</td>
+<td></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Contest route and named decision-maker for N2</td>
+<td></td>
+<td></td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Independent red team, findings binding at G5</td>
+<td></td>
+<td></td>
+<td></td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Executive sponsor sign-off at G2–G5</td>
+<td></td>
+<td></td>
+<td></td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Shadow run before any action reaches production</td>
+<td></td>
+<td></td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Quarterly board review</td>
+<td></td>
+<td></td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Decision R2, 16–1; CH approved with conditions: the table is reviewed after the first ten use cases for controls nobody uses. SAL deferred again on the weight for Medium, and the point went to the red team.)</em></p>
+<h3 id="24-the-off-switch">2.4 The off switch<a class="anchor" href="#24-the-off-switch" title="Permanent link">#</a></h3>
+<p><strong>OPS</strong> set the requirement and the board adopted it whole <em>(decision R3, 17–0)</em>:
+1. <strong>Every AI use case has a kill switch at the control plane</strong>, operable by OPS, SEC or AO without a deployment. <span class="label l-mandatory">Mandatory</span>
+2. <strong>Three positions:</strong>
+   - <em>off</em> (the feature disappears);
+   - <em>degrade</em> (the AI may only suggest, A1, so a person does the work);
+   - <em>on</em>.
+3. <strong>Switching off never breaks the legacy application.</strong> The legacy path doesn't run through the AI (Sitting 5, §1). Where a workflow was changed to depend on the AI, the fallback is designed at stage 5 and tested at G5. <span class="label l-mandatory">Mandatory</span>
+4. <strong>Pending actions are handled explicitly.</strong> On switch-off, queued AI actions are held, not dropped or silently completed, and listed for a person to decide. <span class="label l-mandatory">Mandatory</span> for A3 and above.
+5. <strong>The switch is tested.</strong> The test is recorded before G5 and repeated after any change to the fallback. A switch that has never been tried counts as missing (maturity Level 4 depends on it). <span class="label l-mandatory">Mandatory</span>
+6. <strong>Turning it back on is a decision</strong>, logged with its reason, after the cause of the switch-off is understood.</p>
+<h2 id="3-decisions">3. Decisions<a class="anchor" href="#3-decisions" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Vote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>Five rules for evaluation, including held-out sets, uncertainty, baseline thresholds, calibrated AI graders, production sampling</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>Eight testing levels, with the list of checks that stay with people</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>Four risk classes from impact and likelihood, raised by four modifiers, with the taxonomy floors on top; legal duties recorded separately</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Mandatory controls by class</td>
+<td>16–1 (CH with conditions; SAL deferred, sent to the red team)</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>The off switch: three positions, legacy unaffected, pending actions held, tested before go-live</td>
+<td>17–0</td>
+</tr>
+</tbody>
+</table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../board/engineering-standard/"><span class="k">&#8592; Previous</span>Sitting 7: AI in engineering</a><a class="next" href="../../board/cicd-and-operations/"><span class="k">Next &#8594;</span>Sitting 9: AI-aware CI/CD and operations</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

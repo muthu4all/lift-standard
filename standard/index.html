@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The standard · LIFT 1.0</title>
+<meta name="description" content="LIFT 1.0 in 31 sections: governance, taxonomy, maturity, assessment, architecture, lifecycle, engineering, quality, security, CI/CD, operations, economics, RACI, templates and a first-year roadmap.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/standard/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="31 sections. One accountable role per decision.">
+<meta property="og:description" content="The LIFT standard for bringing AI into existing applications: Look, Identify, Fit, Tend.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/standard/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Overview</a></li>
+    <li><a class="link" href="../standard/" aria-current="page">Standard</a></li>
+    <li><a class="link" href="../board/">Board record</a></li>
+    <li><a class="link" href="../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<section class="hero solo">
+  <div>
+    <span class="eyebrow">The standard · LIFT 1.0</span>
+    <h1>Thirty-one sections. <span class="hl">One accountable role</span> per decision.</h1>
+    <p class="lede">The rules themselves, compiled from the board's fourteen sittings and the red team's changes. Each section is labeled Mandatory, Recommended, Optional or Conditional, and links back to the sitting where the board argued it, so you can see the reasoning and the dissent behind every rule.</p>
+    <div class="actions">
+      <a class="btn primary" href="../standard/foundations/">Start with the foundations</a>
+      <a class="btn" href="../LIFT-standard-1.0.md" download>Download the whole standard (Markdown)</a>
+    </div>
+  </div>
+</section>
+<section class="block" aria-label="Chapters">
+  <div class="note sim" style="margin-bottom:24px"><p style="margin:0"><b>Read this first.</b> LIFT 1.0 was adopted by a <em>simulated</em> board of constructed roles on 15 December 2026, with 16 in favor (11 of them with conditions), one deferring and none against. Following LIFT doesn't certify an organization against ISO/IEC 42001, the NIST AI RMF, the EU AI Act or any other standard or law. Every company and number in the examples is illustrative.</p></div>
+  <div class="grid g3 fit"><a class="card" href="../standard/foundations/"><span class="eyebrow">§1–5</span><h3 style="margin-top:10px">Foundations</h3><p>What LIFT is for, the problem it solves, what it aims at, where it applies and the principles behind every rule. Start here if you read nothing else.</p><span class="go">Read &#8594;</span></a><a class="card" href="../standard/taxonomy/"><span class="eyebrow">§6</span><h3 style="margin-top:10px">Definitions and taxonomy</h3><p>The words LIFT uses and the four questions that describe any AI use case: where the AI sits, how much it may do, what data it touches and whether it affects a person, plus the three floors no score can argue past.</p><span class="go">Read &#8594;</span></a><a class="card" href="../standard/governance/"><span class="eyebrow">§7–10</span><h3 style="margin-top:10px">Governance</h3><p>The AI Transformation Board: its charter and decision rights, who sits on it, the engineering core and specialists, the Starter profile for smaller organizations, and the quorum rules that stop decisions being made without the roles that matter.</p><span class="go">Read &#8594;</span></a><a class="card" href="../standard/maturity-and-assessment/"><span class="eyebrow">§11–14</span><h3 style="margin-top:10px">Maturity, assessment and prioritization</h3><p>The six-level maturity model with evidence-only criteria, how to assess a legacy application and its baseline, how to identify AI opportunities, and how to prioritize them with five risk gates before any scoring.</p><span class="go">Read &#8594;</span></a><a class="card" href="../standard/architecture/"><span class="eyebrow">§15–16</span><h3 style="margin-top:10px">Reference architecture and integration patterns</h3><p>Six layers and three planes, the minimum set for small use cases, a six-step build order that never changes the legacy application, a map of functions to tools most organizations already have, and three ways to plug AI in, with pattern 1 as the default.</p><span class="go">Read &#8594;</span></a><a class="card" href="../standard/lifecycle/"><span class="eyebrow">§17</span><h3 style="margin-top:10px">The adoption lifecycle</h3><p>Eleven stages in four phases, six gates with approvers by risk class, the Lite path with its service target and audit, mandatory risk gates before ranking, and the triggers that modify, suspend or roll back an AI feature.</p><span class="go">Read &#8594;</span></a><a class="card" href="../standard/engineering-quality-security/"><span class="eyebrow">§18–20</span><h3 style="margin-top:10px">Engineering, quality and security</h3><p>How AI may be used in development, what quality evaluation means when outputs vary, the risks mapped to OWASP&#x27;s 2026 lists, four risk classes with mandatory controls, and the off switch.</p><span class="go">Read &#8594;</span></a><a class="card" href="../standard/delivery-and-operations/"><span class="eyebrow">§21–23</span><h3 style="margin-top:10px">Delivery and operations</h3><p>An AI-aware pipeline that guards prompts, models, tools, permissions and data as well as code; what production deployment requires; and how far AI may go in running production, from read-only investigation to bounded, reversible automation.</p><span class="go">Read &#8594;</span></a><a class="card" href="../standard/economics-and-organization/"><span class="eyebrow">§24–27</span><h3 style="margin-top:10px">Economics and organization</h3><p>The cost and ROI framework with nine formulas, the operating model, the RACI matrix and training, and the toolkit: sixteen templates, four layers of rules across technologies, and waivers.</p><span class="go">Read &#8594;</span></a><a class="card" href="../standard/roadmap-and-close/"><span class="eyebrow">§28–31</span><h3 style="margin-top:10px">Roadmap, improvement and the board&#x27;s recommendation</h3><p>A first-year roadmap as planning horizons scaled to the organization, the continuous improvement process with versioning and event-triggered reviews, the board&#x27;s final recommendation with its dissent, and the conclusion.</p><span class="go">Read &#8594;</span></a><a class="card" href="../standard/appendices/"><span class="eyebrow">A–E</span><h3 style="margin-top:10px">Appendices</h3><p>The figures, an implementation checklist, how LIFT relates to NIST, ISO/IEC, OWASP and the EU AI Act, the sources checked with their versions and status, and the red-team change log.</p><span class="go">Read &#8594;</span></a></div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

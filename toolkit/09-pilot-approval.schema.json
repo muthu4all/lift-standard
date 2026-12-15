@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/lift-standard/toolkit/09-pilot-approval.schema.json",
+  "title": "Template 9: AI pilot approval checklist",
+  "description": "What must be true before real users touch an AI feature: a bounded pilot group, success and stop conditions written in advance, people trained, the off switch tested, and the legacy path untouched.",
+  "type": "object",
+  "properties": {
+    "poc_ref": {
+      "title": "Proof of concept evaluation",
+      "type": "string",
+      "description": "Reference to Template 8 (or the Lite-path note) (Mandatory)"
+    },
+    "pilot_group": {
+      "title": "Pilot group",
+      "type": "string",
+      "description": "Who, how many, and how they were chosen (Mandatory)"
+    },
+    "comparison": {
+      "title": "Comparison group",
+      "type": "string",
+      "description": "A similar group working without the AI, for the before-and-after method (Recommended)"
+    },
+    "period": {
+      "title": "Pilot period",
+      "type": "string",
+      "description": "Long enough to cover one business cycle (Mandatory)"
+    },
+    "success": {
+      "title": "Success criteria for G4",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "With thresholds, recorded now (Mandatory)"
+    },
+    "stop": {
+      "title": "Stop conditions",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What ends the pilot early (Sitting 6, P2) (Mandatory)"
+    },
+    "training": {
+      "title": "Users trained",
+      "type": "boolean",
+      "description": "Foundation path; Reviewer path where required (Mandatory)"
+    },
+    "kill_switch": {
+      "title": "Off switch tested in the pilot environment",
+      "type": "boolean",
+      "description": "Date and result (Mandatory)"
+    },
+    "legacy_path": {
+      "title": "Legacy path unchanged and confirmed working",
+      "type": "boolean",
+      "description": "(Mandatory)"
+    },
+    "monitoring": {
+      "title": "Monitoring in place",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Quality sample, cost, overrides, incidents (Mandatory)"
+    },
+    "support": {
+      "title": "Support during the pilot",
+      "type": "string",
+      "description": "Who users call, and response times (Mandatory)"
+    },
+    "feedback": {
+      "title": "How users give feedback",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "people": {
+      "title": "People-impact check done",
+      "type": "boolean",
+      "description": "Mandatory if PPL's trigger applies (Conditional)"
+    },
+    "decision": {
+      "title": "Decision",
+      "type": "string",
+      "enum": [
+        "approve",
+        "approve with conditions",
+        "reject"
+      ],
+      "description": "(Mandatory)"
+    },
+    "approvers": {
+      "title": "Approved by",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "(Mandatory)"
+    }
+  },
+  "required": [
+    "poc_ref",
+    "pilot_group",
+    "period",
+    "success",
+    "stop",
+    "training",
+    "kill_switch",
+    "legacy_path",
+    "monitoring",
+    "support",
+    "feedback",
+    "decision",
+    "approvers"
+  ],
+  "additionalProperties": false
+}

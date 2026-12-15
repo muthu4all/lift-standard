@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sitting 13: the red team · LIFT</title>
+<meta name="description" content="Before approving anything, the board attacked its own draft: ten members and outside advisors each took an area, fourteen hard questions were answered, the items parked earlier were settled, and fourteen changes were made to the standard. Each change is logged with its reason.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/board/red-team/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Sitting 13: the red team · LIFT">
+<meta property="og:description" content="Before approving anything, the board attacked its own draft: ten members and outside advisors each took an area, fourteen hard questions were answered, the items parked earlier were settled, and fourteen changes were made to the standard. Each change is logged with its reason.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/board/red-team/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/">Standard</a></li>
+    <li><a class="link" href="../../board/" aria-current="page">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Board record</p><ol><li><a href="../../board/board-and-charter/">Sitting 1: the board and its charter</a></li><li><a href="../../board/first-deliberation/">Sitting 2: the first deliberation</a></li><li><a href="../../board/engineering-board/">Sitting 3: choosing the engineers</a></li><li><a href="../../board/what-adoption-means/">Sitting 4: what AI adoption means</a></li><li><a href="../../board/reference-architecture/">Sitting 5: the reference architecture</a></li><li><a href="../../board/lifecycle/">Sitting 6: the lifecycle and its gates</a></li><li><a href="../../board/engineering-standard/">Sitting 7: AI in engineering</a></li><li><a href="../../board/quality-and-security/">Sitting 8: quality, security and risk</a></li><li><a href="../../board/cicd-and-operations/">Sitting 9: AI-aware CI/CD and operations</a></li><li><a href="../../board/economics/">Sitting 10: what AI really costs and returns</a></li><li><a href="../../board/operating-model/">Sitting 11: who does what</a></li><li><a href="../../board/toolkit/">Sitting 12: one standard, many technologies</a></li><li><a href="../../board/red-team/" aria-current="page">Sitting 13: the red team</a></li><li><a href="../../board/final-decision/">Sitting 14: the final decision</a></li></ol><p class="k">On this page</p><ol><li><a href="#1-how-the-review-was-run">1. How the review was run</a></li><li><a href="#2-the-fourteen-questions">2. The fourteen questions</a></li><li><a href="#3-items-parked-earlier-settled-here">3. Items parked earlier, settled here</a></li><li><a href="#4-the-change-log">4. The change log</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../board/">Board record</a> / Part L</p>
+    <h1>Sitting 13: the red team</h1>
+    <p class="summary">Before approving anything, the board attacked its own draft: ten members and outside advisors each took an area, fourteen hard questions were answered, the items parked earlier were settled, and fourteen changes were made to the standard. Each change is logged with its reason.</p>
+    <div class="md">
+<blockquote>
+<p><strong>About this record.</strong> The LIFT board is a <em>simulated</em> panel of constructed professional roles. This record is a structured argument, not the minutes of a real meeting.</p>
+</blockquote>
+<p><strong>Quorum check.</strong> 17 voting members present. The external AI red team, the independent evaluator and legal counsel took part as advisors, as did SRE, TEST, FinOps, INT, SFTA and the Legacy Platform Specialist. AUD observed and kept the change log.</p>
+<h2 id="1-how-the-review-was-run">1. How the review was run<a class="anchor" href="#1-how-the-review-was-run" title="Permanent link">#</a></h2>
+<p><strong>CH</strong> set one rule: <em>nobody challenges their own work</em>. Each area went to people who hadn't drafted it.</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Challenged by</th>
+<th>Drafted mainly by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business assumptions</td>
+<td>SAL, MKT</td>
+<td>CH, BPO</td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td>DEV, SF, INT</td>
+<td>EA, AIA</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>External AI red team, with OPS</td>
+<td>SEC, APPSEC</td>
+</tr>
+<tr>
+<td>Quality</td>
+<td>Independent evaluator, TEST</td>
+<td>QA</td>
+</tr>
+<tr>
+<td>Cost estimates</td>
+<td>FinOps, CTO</td>
+<td>FIN</td>
+</tr>
+<tr>
+<td>Operational complexity</td>
+<td>SRE, DEV</td>
+<td>OPS, PLAT</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>PLAT, SRE</td>
+<td>EA</td>
+</tr>
+<tr>
+<td>Adoption feasibility</td>
+<td>PPL, BPO</td>
+<td>CH, QA</td>
+</tr>
+<tr>
+<td>Engineering requirements</td>
+<td>Legacy Platform Specialist, TEST</td>
+<td>DEV, AIA</td>
+</tr>
+<tr>
+<td>Governance overhead</td>
+<td>AUD (no vote), CTO</td>
+<td>CH, DG</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each challenger brought a finding, how serious it is, and a proposed change. The board accepted, changed or rejected each one, and <strong>AUD logged the outcome</strong>.</p>
+<h2 id="2-the-fourteen-questions">2. The fourteen questions<a class="anchor" href="#2-the-fourteen-questions" title="Permanent link">#</a></h2>
+<h3 id="q1-is-this-too-complicated-for-small-projects">Q1 · Is this too complicated for small projects?<a class="anchor" href="#q1-is-this-too-complicated-for-small-projects" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>BPO:</strong> "A 300-person company with two AI use cases can't seat a 17-member board. If LIFT only fits large enterprises, small ones will skip it."</li>
+<li><strong>Finding:</strong> serious. The Lite path helps per use case, but the <em>governance</em> itself doesn't scale down.</li>
+<li><strong>Change RT1, accepted 17–0:</strong> a <strong>LIFT Starter</strong> profile.</li>
+<li>Organizations with no High or Critical use case may run a <strong>review group of five roles</strong>: BPO, AO, SEC, a combined DG and compliance role, and FIN.</li>
+<li>It takes the board's decisions for Low and Medium.</li>
+<li>Every mandatory control, floor and gate still applies; only <em>who sits</em> changes.</li>
+<li>The first High-risk use case triggers the full board for that case.</li>
+</ul>
+<h3 id="q2-will-it-create-unnecessary-bureaucracy">Q2 · Will it create unnecessary bureaucracy?<a class="anchor" href="#q2-will-it-create-unnecessary-bureaucracy" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>SAL:</strong> "Lite still means waiting for someone."</li>
+<li><strong>AUD:</strong> "Sixteen templates and six gates will be filled in for the sake of it unless something proves they're read."</li>
+<li><strong>Change RT2, accepted 16–1 (QA against, wanting the audit sample larger):</strong></li>
+<li>Lite-path decisions get a <strong>service target</strong> set by each organization, reported to the board every quarter. If it's missed, the case moves to the next standing approver automatically, never to "wait".</li>
+<li><strong>QA audits a random sample</strong> of Lite-path cases each quarter. QA sizes the sample, records how, and reports what it found. This settles QA's deferral from Sitting 6.</li>
+<li>Decision K4 (a template that never changes a decision is reviewed for removal) already answers AUD, and AUD will report on it.</li>
+</ul>
+<h3 id="q3-is-it-financially-practical">Q3 · Is it financially practical?<a class="anchor" href="#q3-is-it-financially-practical" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>FinOps:</strong> the standard's own overhead (board time, evaluation, platform) isn't in any business case.</li>
+<li><strong>Change RT3, accepted 17–0:</strong> the cost of running LIFT itself is a <strong>shared cost</strong> allocated across use cases by the I2 key, and reported to the sponsor twice a year. If governance cost is out of proportion to measured benefit, that's a finding for the annual review. This also answers FIN's earlier deferral on the gateway cost (D2): it's a running cost in formula 1.</li>
+</ul>
+<h3 id="q4-does-it-need-capabilities-most-organizations-dont-have">Q4 · Does it need capabilities most organizations don't have?<a class="anchor" href="#q4-does-it-need-capabilities-most-organizations-dont-have" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>PPL and PLAT:</strong> evaluation design, adversarial testing and a control plane are rare skills.</li>
+<li><strong>Change RT4, accepted 17–0:</strong> the standard now states, for each capability, a <strong>minimum way to meet it</strong>:</li>
+<li>evaluation can start as a labeled spreadsheet and a script in the existing CI;</li>
+<li>adversarial testing can use published community test sets before a red team is hired;</li>
+<li>the control plane can be built from an existing API gateway, identity service and logging (see RT6).</li>
+</ul>
+<p>The independent red team stays mandatory only for Critical.</p>
+<h3 id="q5-can-it-work-with-different-ai-providers">Q5 · Can it work with different AI providers?<a class="anchor" href="#q5-can-it-work-with-different-ai-providers" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>SF:</strong> platform-native AI and multi-provider gateways shouldn't be forced into one shape.</li>
+<li><strong>Finding:</strong> no change needed. Decision D2 already allows an equivalent abstraction, including a platform's own trust layer where it meets the control plane's functions. Evaluation suites are provider-neutral (Sitting 2, Q9).</li>
+<li><strong>SF's note, recorded:</strong> vendor trust features differ by feature. In Salesforce's own architecture guidance, the Trust Layer's data masking isn't applied to agents. Each platform feature is checked against the functions, not assumed.</li>
+</ul>
+<h3 id="q6-what-happens-when-a-model-becomes-unavailable">Q6 · What happens when a model becomes unavailable?<a class="anchor" href="#q6-what-happens-when-a-model-becomes-unavailable" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>SRE:</strong> "The off switch covers <em>we</em> turning it off. What about the provider turning it off: an outage, a deprecation, an account suspension?"</li>
+<li><strong>Change RT5, accepted 17–0:</strong></li>
+<li>For Medium and above, the design states what happens when the model is unavailable. The default is to <strong>fail to <em>degrade</em> or <em>off</em>, never to fail open</strong>.</li>
+<li>Where a fallback model is used, it's evaluated on the same held-out set before it's allowed to serve.</li>
+<li>A <strong>model-unavailability drill</strong> is added to G5 for Medium and above.</li>
+<li><strong>Deprecation notices</strong> from providers are tracked as model changes with a planned date.</li>
+</ul>
+<h3 id="q7-can-it-work-with-applications-that-have-no-documentation">Q7 · Can it work with applications that have no documentation?<a class="anchor" href="#q7-can-it-work-with-applications-that-have-no-documentation" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Legacy Platform Specialist:</strong> "Template 1 assumes someone can answer the questions. On half of the systems I've worked on, nobody can."</li>
+<li><strong>Change RT6, accepted 17–0:</strong> a <strong>knowledge recovery</strong> step inside stage 1 for undocumented applications.</li>
+<li>AI may explain the code at A0. A knowledge holder, or failing that two engineers independently, confirm a sample.</li>
+<li>Characterization tests come before any change.</li>
+<li>If <strong>no knowledge holder exists</strong>, the likelihood in the risk assessment is raised one step for any use case that changes the application.</li>
+</ul>
+<h3 id="q8-how-does-it-handle-incorrect-ai-generated-code">Q8 · How does it handle incorrect AI-generated code?<a class="anchor" href="#q8-how-does-it-handle-incorrect-ai-generated-code" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>TEST:</strong> mostly covered by F1–F3 (same review, no AI merges, tests count only with evidence).</li>
+<li><strong>Finding:</strong> one gap. Nothing checks whether AI-assisted code <em>in aggregate</em> fails more often, which was open question U3.</li>
+<li><strong>Change RT7, accepted 16–1 (DEV approve with conditions: the measure is reported by team, never by person):</strong> the change fail rate and escaped defects of changes with the disclosure flag are compared each quarter with those without. If flagged changes do worse, review sampling increases for that team.</li>
+</ul>
+<h3 id="q9-what-happens-when-ai-introduces-a-production-defect">Q9 · What happens when AI introduces a production defect?<a class="anchor" href="#q9-what-happens-when-ai-introduces-a-production-defect" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>OPS:</strong> the normal incident process applies, plus Template 15 for AI components.</li>
+<li><strong>Finding:</strong> no new rule. The board made one clarification: a defect in an AI-assisted change is handled like any other defect. The disclosure flag is used only for the RT7 measure, never in the incident review's findings about people (F2 condition).</li>
+</ul>
+<h3 id="q10-can-an-organization-adopt-this-without-replacing-its-tools">Q10 · Can an organization adopt this without replacing its tools?<a class="anchor" href="#q10-can-an-organization-adopt-this-without-replacing-its-tools" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>CTO:</strong> "If people read 'control plane' as 'buy a product', LIFT becomes a sales pitch."</li>
+<li><strong>Change RT8, accepted 17–0:</strong> the standard now speaks of <strong>functions, not products</strong>, throughout. A table maps each function to what organizations usually already have:</li>
+<li>identity → the existing identity provider;</li>
+<li>policy → API gateway rules;</li>
+<li>audit events → existing log pipeline;</li>
+<li>evaluation → CI jobs;</li>
+<li>register → an existing CMDB or a spreadsheet at Level 1.</li>
+</ul>
+<p>New tools are needed only when a function can't be met.</p>
+<h3 id="q11-what-happens-when-ai-usage-increases-costs">Q11 · What happens when AI usage increases costs?<a class="anchor" href="#q11-what-happens-when-ai-usage-increases-costs" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>FinOps:</strong> monitoring sees it after the fact.</li>
+<li><strong>Change RT9, accepted 17–0:</strong> each use case has a <strong>hard budget ceiling</strong> at the control plane, set by FIN at G4. At the ceiling, the use case <strong>degrades automatically</strong> to A1 suggestions or off, as its design states, and pages the owner. FIN can raise the ceiling, and the change is logged. This also covers runaway agent loops (Sitting 10, §6).</li>
+</ul>
+<h3 id="q12-will-it-still-be-useful-when-ai-technology-changes">Q12 · Will it still be useful when AI technology changes?<a class="anchor" href="#q12-will-it-still-be-useful-when-ai-technology-changes" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>AIA:</strong> model names, OWASP numbering and laws will change within a year.</li>
+<li><strong>Change RT10, accepted 17–0:</strong></li>
+<li>the standard is <strong>versioned</strong>: major for changed mandatory rules, minor for clarifications;</li>
+<li>each version lists what changed;</li>
+<li>besides the annual review, an <strong>event-triggered review</strong> is required within a set period when any of these happens:<ul>
+<li>a source the standard cites is revised (NIST's draft successor to the AI RMF is already out for comment);</li>
+<li>a law that applies changes;</li>
+<li>the board sees a new class of incident.</li>
+</ul>
+</li>
+<li>Rules name functions and risks, never products.</li>
+</ul>
+<h3 id="q13-which-recommendations-are-too-ambitious">Q13 · Which recommendations are too ambitious?<a class="anchor" href="#q13-which-recommendations-are-too-ambitious" title="Permanent link">#</a></h3>
+<p>The board went through its own list and agreed on three <em>(RT11, 15–2; CH and QA against the first point)</em>:
+1. <strong>Maturity Level 5</strong> (self-correcting) is now <span class="label l-optional">Optional</span>. Most organizations will never need it, and presenting it as the top of a ladder invites the race the board wanted to avoid. <em>(CH and QA wanted it kept as a goal. Their dissent is recorded.)</em>
+2. <strong>Quarterly board review of every High use case</strong> doesn't scale. It's now done by a <strong>standing sub-group</strong> of three voting members, with SEC or DG always one of them, and ratified by the board.
+3. <strong>Twelve evaluation dimensions</strong> are now explicitly scaled by class. A Low use case evaluates functional correctness, security basics and human acceptance only.</p>
+<h3 id="q14-which-critical-activities-have-been-overlooked">Q14 · Which critical activities have been overlooked?<a class="anchor" href="#q14-which-critical-activities-have-been-overlooked" title="Permanent link">#</a></h3>
+<p>The challengers found five <em>(RT12, 17–0)</em>:
+1. <strong>Contracts and procurement.</strong> The provider's terms on data use, training, retention, notice of model changes, data location and exit must be checked before G3. FIN and DG own a contract checklist, added to Template 6's consequences and Template 13's contingent costs.
+2. <strong>Unsanctioned AI use.</strong> Teams already use AI tools without approval. LIFT adds an <strong>amnesty route</strong>: existing use is registered without penalty within a set window. After that, unregistered use is a finding.
+3. <strong>Telling people they're dealing with AI.</strong> Where law or policy requires it, and as a default for customer-facing content, people are told when content was produced by AI. MKT and DG own it.
+4. <strong>Generated code and licensing.</strong> Code suggestions that closely match public code are flagged by tools where available, and license scanning covers AI-assisted changes.
+5. <strong>Records and legal hold.</strong> AI interaction logs kept by reference (D3) must still be retrievable for legal hold and investigations within their retention period.</p>
+<p>Two further points were raised and <strong>not</strong> adopted:
+- <strong>Environmental reporting</strong> of energy use was made <span class="label l-optional">Optional</span>, where providers publish the data. <strong>SEC</strong> and <strong>FIN</strong> found no reliable way to require it.
+- <strong>Mandatory AI literacy training for all staff</strong> was left to layer 3, because whether it's a legal duty depends on the jurisdiction. Where the EU AI Act's AI-literacy provision applies, layer 3 covers it.</p>
+<h2 id="3-items-parked-earlier-settled-here">3. Items parked earlier, settled here<a class="anchor" href="#3-items-parked-earlier-settled-here" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>From</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is the Lite path really light?</td>
+<td>SAL, Sitting 6 (P3)</td>
+<td>RT2: service target, reported quarterly; SAL to judge after the first two quarters</td>
+</tr>
+<tr>
+<td>Audit sample of Lite-path cases</td>
+<td>QA, Sitting 6 (P5)</td>
+<td>RT2: QA's random sample each quarter</td>
+</tr>
+<tr>
+<td>Cost of the gateway</td>
+<td>FIN, Sitting 5 (D2)</td>
+<td>RT3: a running cost in formula 1</td>
+</tr>
+<tr>
+<td>Weight of Medium controls</td>
+<td>SAL, Sitting 8 (R2)</td>
+<td><strong>Partly accepted (RT13, 16–1, SEC against):</strong> a one-page threat model is enough for Medium; the kill switch test stays mandatory</td>
+</tr>
+<tr>
+<td>Cost of re-evaluation per change</td>
+<td>FIN, Sitting 9 (H4)</td>
+<td>RT3 and RT14</td>
+</tr>
+<tr>
+<td>Re-evaluation automated before Level 3</td>
+<td>CTO, Sitting 9 (H4)</td>
+<td><strong>RT14, 17–0:</strong> "Evaluation suites run automatically in the pipeline for every change kind" added to Level 3's entry criteria</td>
+</tr>
+<tr>
+<td>Two-thirds majority for High</td>
+<td>SAL, Sitting 2 (X5)</td>
+<td>Kept; first-year review stands</td>
+</tr>
+<tr>
+<td>Waivers on Critical</td>
+<td>SEC, Sitting 12 (K2)</td>
+<td>Kept; SEC's dissent stands</td>
+</tr>
+<tr>
+<td>A Level 3 target date</td>
+<td>CH, Sitting 4</td>
+<td>Not adopted; CH's dissent stands</td>
+</tr>
+<tr>
+<td>TEST as a standing role</td>
+<td>QA, Sitting 3 (E3)</td>
+<td>Kept as a specialist; revisit at the first annual review</td>
+</tr>
+</tbody>
+</table></div>
+<p>All six open questions from Sitting 2 had been answered before this sitting:
+- U1 in Sitting 4 (C2);
+- U2 in Sittings 4 and 7;
+- U3 by the disclosure flag and now RT7;
+- U4 by the OWASP mapping in Sitting 8;
+- U5 in Sitting 5 (D2);
+- U6 in Sitting 5 (D3).</p>
+<h2 id="4-the-change-log">4. The change log<a class="anchor" href="#4-the-change-log" title="Permanent link">#</a></h2>
+<p>AUD's log. Every change below is in the compiled standard, at the section shown.</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Change</th>
+<th>Why</th>
+<th>Vote</th>
+<th>Standard section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RT1</td>
+<td>LIFT Starter: a five-role review group where nothing is High or Critical</td>
+<td>Small organizations couldn't seat the board</td>
+<td>17–0</td>
+<td>§8, §10</td>
+</tr>
+<tr>
+<td>RT2</td>
+<td>Lite-path service target; QA's quarterly random audit</td>
+<td>Waiting and rubber-stamping</td>
+<td>16–1</td>
+<td>§17</td>
+</tr>
+<tr>
+<td>RT3</td>
+<td>Cost of running LIFT allocated and reported</td>
+<td>Governance cost was invisible</td>
+<td>17–0</td>
+<td>§24</td>
+</tr>
+<tr>
+<td>RT4</td>
+<td>A minimum way to meet each capability</td>
+<td>Rare skills</td>
+<td>17–0</td>
+<td>§5, §19, §20</td>
+</tr>
+<tr>
+<td>RT5</td>
+<td>Fail to degrade or off on model unavailability; fallback evaluated; drill at G5; deprecations tracked</td>
+<td>Provider outages and retirements</td>
+<td>17–0</td>
+<td>§20, §22</td>
+</tr>
+<tr>
+<td>RT6</td>
+<td>Knowledge recovery for undocumented applications; likelihood raised with no knowledge holder</td>
+<td>Missing documentation</td>
+<td>17–0</td>
+<td>§12</td>
+</tr>
+<tr>
+<td>RT7</td>
+<td>Flagged vs unflagged changes compared quarterly, by team</td>
+<td>Aggregate code quality unmeasured (U3)</td>
+<td>16–1</td>
+<td>§18</td>
+</tr>
+<tr>
+<td>RT8</td>
+<td>Functions, not products; a map to existing tools</td>
+<td>Fear of forced purchases</td>
+<td>17–0</td>
+<td>§15</td>
+</tr>
+<tr>
+<td>RT9</td>
+<td>Hard budget ceiling with automatic degrade</td>
+<td>Cost seen too late</td>
+<td>17–0</td>
+<td>§23, §24</td>
+</tr>
+<tr>
+<td>RT10</td>
+<td>Versioning and event-triggered review</td>
+<td>Technology and law change</td>
+<td>17–0</td>
+<td>§29</td>
+</tr>
+<tr>
+<td>RT11</td>
+<td>Level 5 optional; High reviews by a sub-group; evaluation scaled by class</td>
+<td>Too ambitious</td>
+<td>15–2</td>
+<td>§11, §19, §29</td>
+</tr>
+<tr>
+<td>RT12</td>
+<td>Contracts, amnesty for unsanctioned use, AI disclosure to people, code licensing, legal hold</td>
+<td>Overlooked activities</td>
+<td>17–0</td>
+<td>§18, §20, §22, §24</td>
+</tr>
+<tr>
+<td>RT13</td>
+<td>One-page threat model for Medium</td>
+<td>Medium controls too heavy</td>
+<td>16–1</td>
+<td>§20</td>
+</tr>
+<tr>
+<td>RT14</td>
+<td>Automated re-evaluation in Level 3's entry criteria</td>
+<td>Prompt changes would queue</td>
+<td>17–0</td>
+<td>§11, §21</td>
+</tr>
+</tbody>
+</table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../board/toolkit/"><span class="k">&#8592; Previous</span>Sitting 12: one standard, many technologies</a><a class="next" href="../../board/final-decision/"><span class="k">Next &#8594;</span>Sitting 14: the final decision</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

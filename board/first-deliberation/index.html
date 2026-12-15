@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sitting 2: the first deliberation · LIFT</title>
+<meta name="description" content="Twelve questions about whether an organization needs a common AI adoption standard at all, argued from eleven points of view. What the board agreed, what it didn&#x27;t, and what it couldn&#x27;t decide without engineers.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/board/first-deliberation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Sitting 2: the first deliberation · LIFT">
+<meta property="og:description" content="Twelve questions about whether an organization needs a common AI adoption standard at all, argued from eleven points of view. What the board agreed, what it didn&#x27;t, and what it couldn&#x27;t decide without engineers.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/board/first-deliberation/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/">Standard</a></li>
+    <li><a class="link" href="../../board/" aria-current="page">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Board record</p><ol><li><a href="../../board/board-and-charter/">Sitting 1: the board and its charter</a></li><li><a href="../../board/first-deliberation/" aria-current="page">Sitting 2: the first deliberation</a></li><li><a href="../../board/engineering-board/">Sitting 3: choosing the engineers</a></li><li><a href="../../board/what-adoption-means/">Sitting 4: what AI adoption means</a></li><li><a href="../../board/reference-architecture/">Sitting 5: the reference architecture</a></li><li><a href="../../board/lifecycle/">Sitting 6: the lifecycle and its gates</a></li><li><a href="../../board/engineering-standard/">Sitting 7: AI in engineering</a></li><li><a href="../../board/quality-and-security/">Sitting 8: quality, security and risk</a></li><li><a href="../../board/cicd-and-operations/">Sitting 9: AI-aware CI/CD and operations</a></li><li><a href="../../board/economics/">Sitting 10: what AI really costs and returns</a></li><li><a href="../../board/operating-model/">Sitting 11: who does what</a></li><li><a href="../../board/toolkit/">Sitting 12: one standard, many technologies</a></li><li><a href="../../board/red-team/">Sitting 13: the red team</a></li><li><a href="../../board/final-decision/">Sitting 14: the final decision</a></li></ol><p class="k">On this page</p><ol><li><a href="#1-opening-positions">1. Opening positions</a></li><li><a href="#2-the-twelve-questions">2. The twelve questions</a></li><li><a href="#3-the-record">3. The record</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../board/">Board record</a> / Part A</p>
+    <h1>Sitting 2: the first deliberation</h1>
+    <p class="summary">Twelve questions about whether an organization needs a common AI adoption standard at all, argued from eleven points of view. What the board agreed, what it didn&#x27;t, and what it couldn&#x27;t decide without engineers.</p>
+    <div class="md">
+<blockquote>
+<p><strong>About this record.</strong> The LIFT board is a <em>simulated</em> panel of constructed professional roles. This record is a structured argument, not the minutes of a real meeting. It names no real person or organization as a participant, and no statistic below comes from the board. Where a number is needed, the record says what would have to be measured.</p>
+</blockquote>
+<p><strong>Quorum check.</strong> CH, CTO, QA, SF, SAL, MKT, FIN, SEC, DG, OPS and BPO were present: eleven voting members. No legacy platform owner attended, because no single application was under decision. The board therefore restricted itself to the standard as a whole and took <strong>no decision about any specific system</strong> (charter §4.5).</p>
+<h2 id="1-opening-positions">1. Opening positions<a class="anchor" href="#1-opening-positions" title="Permanent link">#</a></h2>
+<p>CH asked each member for an unprompted answer to one question before any discussion: <em>should this organization adopt a common AI adoption standard, and what is the one thing it must get right?</em></p>
+<ul>
+<li><strong>CH:</strong> Yes. Teams are already using AI, mostly without telling anyone. A standard is how we turn that into something we can measure, defend and repeat. It must get <em>speed</em> right: if the official route is slower than the unofficial one, people take the unofficial one.</li>
+<li><strong>CTO:</strong> Yes, but a thin one. I've watched three enterprise "frameworks" become shelfware. It must get <em>reuse</em> right: one way to integrate, one way to observe, one way to switch things off, whatever the application.</li>
+<li><strong>QA:</strong> Yes, and it's overdue. AI is already writing code that goes into our releases. It must get <em>verification</em> right: nothing is correct because a model produced it.</li>
+<li><strong>SF:</strong> Yes, with care. Half our business logic lives in a platform with its own limits, deployment model and permission model. It must get the <em>boundary</em> right between rules that apply everywhere and rules that only make sense on a given platform.</li>
+<li><strong>SAL:</strong> Yes, if it's quick. My sellers need better data and faster quotes this year. It must get <em>time to value</em> right.</li>
+<li><strong>MKT:</strong> Yes. It must get <em>customer data</em> right: consent, brand and accuracy. A wrong email to a hundred thousand people is a bad day that nobody can undo.</li>
+<li><strong>FIN:</strong> Not yet persuaded. I've seen no business case that separates cash from "hours saved." It must get <em>measurement</em> right, or I'll be asked to fund faith.</li>
+<li><strong>SEC:</strong> Yes, because the alternative is worse. Unmanaged AI use already exists, and it's the riskiest kind. It must get <em>permissions</em> right: no AI component should hold more access than the person it's acting for.</li>
+<li><strong>DG:</strong> Yes. It must get <em>data</em> right: what goes to which model, where it's stored, for how long, and who can see the answer.</li>
+<li><strong>OPS:</strong> Yes, if it includes us from the start, not at go-live. It must get <em>reversibility</em> right: every AI feature needs an off switch that leaves the application running.</li>
+<li><strong>BPO:</strong> Yes, but I'd rename the problem. We don't have an AI problem; we have process problems. It must get <em>problem-first</em> right: start from the bottleneck, not the model.</li>
+</ul>
+<p><strong>What CH noted:</strong> ten yeses with conditions and one "not yet." The conditions pull in different directions: speed (CH, SAL) against verification (QA, SEC, DG), and reuse (CTO) against platform reality (SF). The rest of the sitting worked through those tensions.</p>
+<h2 id="2-the-twelve-questions">2. The twelve questions<a class="anchor" href="#2-the-twelve-questions" title="Permanent link">#</a></h2>
+<h3 id="q1-why-do-organizations-need-a-common-ai-adoption-standard">Q1. Why do organizations need a common AI adoption standard?<a class="anchor" href="#q1-why-do-organizations-need-a-common-ai-adoption-standard" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>CTO:</strong> Because without one, each team re-solves the same problems: how to connect a model to an old system, how to log what it did, how to roll it back. That's waste, and each answer is a slightly different risk.</li>
+<li><strong>SEC:</strong> Because unofficial AI use is already happening, and a standard that is quicker to follow than to avoid is the only control that scales. Banning it hasn't worked anywhere I know of.</li>
+<li><strong>FIN:</strong> Because benefits are claimed in incompatible ways. One team counts minutes saved per ticket, another counts tickets avoided. Without a common baseline method, a portfolio view is impossible.</li>
+<li><strong>BPO</strong> challenged: a standard could also <em>become</em> the problem: if every change needs a board, the backlog grows. <strong>CH</strong> answered that this is a design constraint, not an argument against: the standard must scale its weight to the risk.</li>
+<li><strong>FIN</strong> asked who would check that a "governed" process actually ran as written. <strong>CH</strong> proposed inviting Internal Audit as a non-voting observer; the board agreed (charter §2.3).</li>
+<li><strong>AUD (observer, joining here):</strong> Because "we follow a process" has to be checkable. A common standard gives audit one thing to test, not forty.</li>
+</ul>
+<p><strong>Recorded:</strong> agreement that a common standard is needed <em>if</em> its weight scales with risk. This became a design rule (see §4, decision D3).</p>
+<h3 id="q2-what-problems-exist-in-traditional-legacy-development-and-maintenance">Q2. What problems exist in traditional legacy development and maintenance?<a class="anchor" href="#q2-what-problems-exist-in-traditional-legacy-development-and-maintenance" title="Permanent link">#</a></h3>
+<p>The board built this list together. Members added items from their own experience; none is presented as measured.</p>
+<ol>
+<li><strong>Lost knowledge.</strong> Key systems are understood by few people, some near retirement, and documentation is out of date or missing. <em>(CTO, OPS)</em></li>
+<li><strong>Thin test coverage.</strong> Regression testing is manual, slow and skipped under pressure. <em>(QA)</em></li>
+<li><strong>Fear of change.</strong> Teams avoid touching fragile code, so workarounds pile up around it. <em>(CTO, BPO)</em></li>
+<li><strong>Slow incident diagnosis.</strong> Logs are scattered, runbooks are stale, and the same incidents recur. <em>(OPS)</em></li>
+<li><strong>Bad data at the edges.</strong> Duplicates, stale records and integrations that silently drop fields. <em>(SAL, MKT, DG)</em></li>
+<li><strong>Hidden cost.</strong> Maintenance spend is spread across teams, contracts and overtime, and nobody holds the total per application. <em>(FIN)</em></li>
+<li><strong>Platform limits.</strong> Some platforms constrain what can be changed and how fast: governor limits, release windows, vendor upgrade cycles. <em>(SF)</em></li>
+<li><strong>Security debt.</strong> Old dependencies, shared accounts and secrets in configuration files. <em>(SEC)</em></li>
+</ol>
+<h3 id="q3-what-are-the-limits-of-current-practices">Q3. What are the limits of current practices?<a class="anchor" href="#q3-what-are-the-limits-of-current-practices" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>QA:</strong> Our quality gates check what we thought to test. They can't see risks nobody wrote down, and they assume a human wrote the change and understood it.</li>
+<li><strong>OPS:</strong> Monitoring tells us <em>that</em> something broke, rarely <em>why</em>. Diagnosis depends on whoever is on call knowing the system.</li>
+<li><strong>CTO:</strong> Modernization is all-or-nothing in most of our plans: rewrite or leave alone. We lack a middle path.</li>
+<li><strong>FIN:</strong> Our cost tracking is per project, not per application, so we can't see what an application costs to keep alive.</li>
+<li><strong>DG:</strong> Our data policies were written for databases and reports, not for systems that send excerpts of data to a model and get text back.</li>
+</ul>
+<p><strong>Recorded:</strong> current practices assume human authorship, human diagnosis and project-based costing. AI breaks the first, can help the second, and makes the third more urgent.</p>
+<h3 id="q4-where-can-ai-genuinely-improve-the-lifecycle">Q4. Where can AI genuinely improve the lifecycle?<a class="anchor" href="#q4-where-can-ai-genuinely-improve-the-lifecycle" title="Permanent link">#</a></h3>
+<p>Members proposed areas; the board then asked of each one "what's the evidence it helps, and how would we measure it here?"</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Proposed by</th>
+<th>Board's view</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explaining and documenting legacy code</td>
+<td>CTO, OPS</td>
+<td>Strong candidate: low risk if the output is reviewed, and it attacks lost knowledge directly. Measure: onboarding time, documentation coverage, reviewer correction rate.</td>
+</tr>
+<tr>
+<td>Drafting tests for untested code</td>
+<td>QA</td>
+<td>Strong candidate, with a caveat (Q6): tests must be checked against requirements, not just the code. Measure: coverage of agreed requirements, mutation score where feasible, defects escaping.</td>
+</tr>
+<tr>
+<td>Incident triage and log summarization</td>
+<td>OPS</td>
+<td>Strong candidate as <em>read-only</em> assistance. Measure: time to diagnose, accuracy of suggested cause against the confirmed cause.</td>
+</tr>
+<tr>
+<td>Code review assistance</td>
+<td>QA, SEC</td>
+<td>Useful as a second reviewer, never the only one. Measure: issues found per review, false-positive rate.</td>
+</tr>
+<tr>
+<td>CRM data clean-up and suggestions</td>
+<td>SAL, SF</td>
+<td>Promising, but touches customer data. Measure: duplicate rate, data completeness, seller time on admin.</td>
+</tr>
+<tr>
+<td>Campaign content drafting</td>
+<td>MKT</td>
+<td>Possible, with brand and consent checks before anything is sent. Measure: cycle time, approval rework, complaint and unsubscribe rates.</td>
+</tr>
+<tr>
+<td>Requirements clarification</td>
+<td>BPO</td>
+<td>Plausible. Measure: rework caused by unclear requirements.</td>
+</tr>
+<tr>
+<td>Modernization (code translation, refactoring)</td>
+<td>CTO</td>
+<td>Contested; see Q5 and Q7.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>FIN</strong> asked that every row carry its cost, not only its benefit. Agreed; that requirement is in the opportunity register.</p>
+<h3 id="q5-where-should-ai-not-be-introduced">Q5. Where should AI <em>not</em> be introduced?<a class="anchor" href="#q5-where-should-ai-not-be-introduced" title="Permanent link">#</a></h3>
+<p>This produced the sharpest exchange of the sitting.</p>
+<ul>
+<li><strong>SEC</strong> proposed a list of no-go areas: autonomous changes to production, anything holding payment or identity credentials, and anything making final decisions about people.</li>
+<li><strong>SAL</strong> objected that "final decisions about people" would ban lead scoring.</li>
+<li><strong>DG</strong> distinguished <em>prioritizing work for a person to act on</em> (lead scoring, ticket routing) from <em>deciding an outcome that affects a person</em> (denying a refund, blocking an account, rejecting an applicant). The first is in scope with controls; the second needs a named human decision-maker and a way for the affected person to contest it.</li>
+<li><strong>QA</strong> added: anywhere a deterministic rule already works and is tested. Replacing a correct rule with a probabilistic model adds risk and cost and gains nothing.</li>
+<li><strong>CTO</strong> added: anywhere the organization can't explain the decision to a regulator, auditor or customer afterward.</li>
+<li><strong>FIN</strong> added: anywhere the cost per transaction exceeds the value per transaction at expected volume.</li>
+</ul>
+<p><strong>Recorded as a working rule:</strong> AI isn't introduced where:
+- a tested deterministic method already meets the need;
+- an outcome about a person would be decided without a named human decision-maker and a route to contest it;
+- it would hold standing credentials for payments, identity or production change;
+- its decisions can't be reconstructed afterward;
+- its expected cost exceeds its expected value.</p>
+<p><strong>SAL dissented</strong> on the scope of the second item until "outcome" was defined. The definition goes to the engineering board and DG (open question U1).</p>
+<h3 id="q6-what-risks-arise-when-ai-is-embedded-in-existing-systems">Q6. What risks arise when AI is embedded in existing systems?<a class="anchor" href="#q6-what-risks-arise-when-ai-is-embedded-in-existing-systems" title="Permanent link">#</a></h3>
+<p>Each member named the risk they'd lose sleep over:</p>
+<ul>
+<li><strong>QA:</strong> <em>Plausible wrongness.</em> Generated code that compiles, passes generated tests and is still wrong, because the same misunderstanding shaped both.</li>
+<li><strong>SEC:</strong> <em>Excessive agency.</em> An AI component that can call tools with broad permissions, steered by text it read in a ticket, an email or a web page (prompt injection).</li>
+<li><strong>DG:</strong> <em>Leakage.</em> Sensitive data copied into prompts, logs, vector stores and vendor systems, outside the controls on the original database.</li>
+<li><strong>OPS:</strong> <em>Opaque failure.</em> An AI feature misbehaving in ways monitoring doesn't see: a slow drift in quality rather than an error.</li>
+<li><strong>FIN:</strong> <em>Runaway cost.</em> Usage-based pricing that grows with adoption, retries and longer prompts, without a ceiling.</li>
+<li><strong>CTO:</strong> <em>Lock-in.</em> Prompts, tools and evaluations written for one provider, which make switching expensive.</li>
+<li><strong>SF:</strong> <em>Platform mismatch.</em> AI-generated changes that ignore platform limits, deployment rules or the permission model, and fail only at scale.</li>
+<li><strong>MKT:</strong> <em>Brand and consent.</em> Content that's off-brand, inaccurate or sent to people who didn't agree to it.</li>
+<li><strong>BPO:</strong> <em>Process drift.</em> People trusting the AI's output and quietly stopping the checks they used to do.</li>
+<li><strong>SAL:</strong> <em>Silent abandonment.</em> Users ignoring a tool that doesn't help, while the license keeps running.</li>
+</ul>
+<p><strong>Recorded:</strong> the board kept all ten as categories for the risk assessment template, to be merged with recognized external risk lists (open question U4).</p>
+<h3 id="q7-how-can-organizations-preserve-their-existing-investments">Q7. How can organizations preserve their existing investments?<a class="anchor" href="#q7-how-can-organizations-preserve-their-existing-investments" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>CTO:</strong> By treating the legacy system as the system of record and adding AI <em>around</em> it first: reading through existing interfaces, writing back through existing validated paths. Deep change comes later, if evidence supports it.</li>
+<li><strong>OPS:</strong> By keeping the legacy path working when the AI is off. If disabling the AI breaks the application, we haven't preserved anything.</li>
+<li><strong>QA:</strong> By building the missing regression tests before changing anything, even with AI help, so that the investment is protected by evidence rather than by fear.</li>
+<li><strong>FIN:</strong> By comparing every modernization proposal with "keep and maintain" at the same level of detail. Replacement is often presented with optimistic costs against a pessimistic status quo.</li>
+<li><strong>SF:</strong> Platform investments include configuration, data and trained users, not only code. Those are preserved by using the platform's own extension points.</li>
+</ul>
+<p><strong>Recorded:</strong> a design principle that LIFT prefers <em>incremental, reversible, around-the-edges</em> integration, and treats replacement as an option requiring a like-for-like comparison. <strong>Agreed unanimously.</strong></p>
+<h3 id="q8-how-can-ai-adoption-remain-technology-independent">Q8. How can AI adoption remain technology-independent?<a class="anchor" href="#q8-how-can-ai-adoption-remain-technology-independent" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>CTO:</strong> Standardize the <em>interfaces and evidence</em>, not the products: what a model gateway must do, what must be logged, how evaluation runs. Let teams pick products that meet those.</li>
+<li><strong>SEC:</strong> But some independence costs security. Every extra provider is another contract, another data flow, another set of keys. Independence isn't free.</li>
+<li><strong>SF:</strong> Platform-native AI features can be the safest option inside that platform, because they inherit its permission model. Independence shouldn't mean refusing them; it should mean being able to leave.</li>
+<li><strong>FIN:</strong> Then measure independence as an <em>exit cost</em>, estimated before adoption and revisited every year.</li>
+</ul>
+<p><strong>Recorded:</strong> LIFT will define capabilities and evidence, not products. Platform-native AI is allowed when it meets the same evidence requirements and has a documented exit path. <strong>SEC's reservation</strong> about the cost of multiple providers was noted for the engineering board.</p>
+<h3 id="q9-how-can-organizations-avoid-vendor-lock-in">Q9. How can organizations avoid vendor lock-in?<a class="anchor" href="#q9-how-can-organizations-avoid-vendor-lock-in" title="Permanent link">#</a></h3>
+<p>Members agreed on five practical defenses; the board marked them as candidate requirements, to be tested by the engineering board:
+1. Keep prompts, tool definitions, evaluation sets and test data in the organization's own source control, in plain formats.
+2. Route model calls through an internal gateway or abstraction where volume justifies it, so providers can be switched behind it.
+3. Keep evaluation suites provider-neutral, so a replacement model can be tested against the same bar.
+4. Prefer open, documented integration protocols over proprietary connectors where both exist.
+5. Write exit terms into contracts: data return, deletion and notice periods.</p>
+<p><strong>CTO cautioned</strong> that a gateway for a single low-volume use case is over-engineering. The rule must be conditional on scale (open question U5).</p>
+<h3 id="q10-how-can-the-framework-adapt-to-different-projects">Q10. How can the framework adapt to different projects?<a class="anchor" href="#q10-how-can-the-framework-adapt-to-different-projects" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>BPO</strong> and <strong>SAL</strong> pushed for a <em>Lite path</em>: a small, low-risk use case (for example, code explanation for a team, using approved tools, with no production data) shouldn't go through ten documented stages.</li>
+<li><strong>QA</strong> agreed on fewer documents but not on fewer checks: the Lite path still needs a baseline and a measurement.</li>
+<li><strong>SEC</strong> and <strong>DG</strong> agreed, provided the Lite path is defined by risk class and data class, not by the project's size or its sponsor's seniority.</li>
+<li><strong>CTO:</strong> separate universal rules from technology-specific and industry-specific ones, so a mainframe team and a Salesforce team share the core and differ only where they must.</li>
+</ul>
+<p><strong>Recorded:</strong> LIFT will have three layers of rules: universal, technology-specific and industry-specific. Project adaptation is recorded rather than improvised, and weight scales with risk. The Lite path is to be designed and then tested by the red team.</p>
+<h3 id="q11-how-can-financial-benefits-be-demonstrated">Q11. How can financial benefits be demonstrated?<a class="anchor" href="#q11-how-can-financial-benefits-be-demonstrated" title="Permanent link">#</a></h3>
+<p><strong>FIN</strong> set out the conditions, and the board debated each:
+1. <strong>A baseline before any change</strong>, measured the same way as the "after." <em>Agreed.</em>
+2. <strong>Total cost, not license cost:</strong> integration, review time, evaluation, monitoring, training and exit. <em>Agreed.</em>
+3. <strong>Capacity isn't cash.</strong> Hours saved count as financial benefit only when the organization shows what it did with them: avoided hiring, reduced contractor spend, more delivered work of known value. <em>Debated.</em>
+   - <strong>SAL</strong> argued that more selling time <em>is</em> value.
+   - <strong>FIN</strong> replied: only if it produces more sales, and that can be measured.
+   - <strong>PPL</strong>, invited in at this point, said the board must also say what happens to the people whose hours are saved, or the measurement will be resisted.
+   - The board added PPL as a voting member here (charter §2.3).
+4. <strong>A stop rule.</strong> If the measured benefit doesn't appear by an agreed checkpoint, the use case is stopped or redesigned. <em>Agreed.</em> <strong>SAL</strong> asked that the checkpoint be long enough to get past the learning curve. <em>Agreed in principle; duration to be set per use case.</em></p>
+<h3 id="q12-how-should-the-framework-evolve-as-ai-changes">Q12. How should the framework evolve as AI changes?<a class="anchor" href="#q12-how-should-the-framework-evolve-as-ai-changes" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>CTO:</strong> Version the standard, and keep technology-specific guidance out of the core, so a new model generation changes an appendix rather than the standard.</li>
+<li><strong>QA:</strong> Re-evaluate production use cases when the underlying model changes, even if "nothing changed" in our code.</li>
+<li><strong>SEC:</strong> Track external risk lists and regulation, and review the controls when they change.</li>
+<li><strong>AUD</strong> (observer): each version must say what changed and why, so audit can compare practice against the version in force at the time.</li>
+</ul>
+<p><strong>Recorded:</strong> a quarterly review in year one, a version note for every change, and a mandatory re-evaluation trigger on model, prompt or permission changes (to be specified in CI/CD).</p>
+<h2 id="3-the-record">3. The record<a class="anchor" href="#3-the-record" title="Permanent link">#</a></h2>
+<h3 id="31-areas-of-agreement">3.1 Areas of agreement<a class="anchor" href="#31-areas-of-agreement" title="Permanent link">#</a></h3>
+<ol>
+<li>A common standard is needed, and its weight must scale with risk.</li>
+<li>The standard is problem-first: every use case starts from a measured business or engineering problem.</li>
+<li>AI output is never presumed correct. Verification is part of every use case.</li>
+<li>Incremental, reversible integration around existing systems is the default; replacement needs a like-for-like comparison.</li>
+<li>Every AI feature has an off switch that leaves the underlying application working.</li>
+<li>The standard defines capabilities and evidence, not products.</li>
+<li>Benefits need a baseline, total cost and a stop rule. Capacity freed isn't cash until shown to be.</li>
+</ol>
+<h3 id="32-areas-of-disagreement">3.2 Areas of disagreement<a class="anchor" href="#32-areas-of-disagreement" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Disagreement</th>
+<th>Positions</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X1</td>
+<td>Speed versus verification for low-risk tools</td>
+<td>CH, SAL: approve approved tools for teams quickly. QA, SEC: even Low risk needs a baseline and review rules.</td>
+<td>Narrowed: Lite path with fewer documents, same checks. To red team.</td>
+</tr>
+<tr>
+<td>X2</td>
+<td>Scope of "decisions about people"</td>
+<td>SAL: too broad, would catch lead scoring. DG: prioritizing work differs from deciding outcomes.</td>
+<td>Open: definition needed (U1).</td>
+</tr>
+<tr>
+<td>X3</td>
+<td>How far to go for vendor independence</td>
+<td>CTO, FIN: measure exit cost; gateway at scale. SEC: each provider adds risk. SF: platform-native AI can be safest.</td>
+<td>Open, to the engineering board (U5).</td>
+</tr>
+<tr>
+<td>X4</td>
+<td>Whether saved selling time counts as benefit</td>
+<td>SAL: yes. FIN: only when converted into measurable revenue or cost.</td>
+<td>FIN's rule adopted; SAL's dissent recorded.</td>
+</tr>
+<tr>
+<td>X5</td>
+<td>Two-thirds majority for High-risk items</td>
+<td>SAL: too slow. Others: proportionate.</td>
+<td>Kept; review after the first year.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="33-unresolved-questions">3.3 Unresolved questions<a class="anchor" href="#33-unresolved-questions" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>U1:</strong> a working definition of an "outcome affecting a person", and of the human role it needs.</li>
+<li><strong>U2:</strong> what counts as an <em>approved tool</em> for engineers, and who maintains that list.</li>
+<li><strong>U3:</strong> how to measure AI-generated code quality separately from human-written code, and whether to try.</li>
+<li><strong>U4:</strong> which external risk lists and standards to align with, and how (sources must be verified, not assumed).</li>
+<li><strong>U5:</strong> when a model gateway or abstraction layer is required.</li>
+<li><strong>U6:</strong> where logs of prompts and outputs may be stored, for how long, and whether they may contain personal data.</li>
+</ul>
+<h3 id="34-assumptions-to-validate">3.4 Assumptions to validate<a class="anchor" href="#34-assumptions-to-validate" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>A1:</strong> that AI-drafted documentation of legacy code is accurate enough to save reviewer time. <em>Validate by comparing reviewed drafts with expert-written documents on a sample.</em></li>
+<li><strong>A2:</strong> that AI-drafted tests find defects that existing tests miss. <em>Validate with mutation testing or seeded defects.</em></li>
+<li><strong>A3:</strong> that engineers will review AI output carefully under deadline pressure. <em>Validate by sampling reviews and measuring defects that escape.</em></li>
+<li><strong>A4:</strong> that usage costs stay predictable as adoption grows. <em>Validate with cost per successful task tracked from the pilot onward.</em></li>
+<li><strong>A5:</strong> that users will adopt the tools at all. <em>Validate with usage and retention, not licenses issued.</em></li>
+</ul>
+<h3 id="35-risks-needing-investigation">3.5 Risks needing investigation<a class="anchor" href="#35-risks-needing-investigation" title="Permanent link">#</a></h3>
+<p>Prompt injection through tickets, emails and documents read by AI; sensitive data in prompts and logs; generated code with known-vulnerable patterns or dependencies; cost growth; vendor discontinuation of a model in use; erosion of human review over time; platform-specific failures at scale.</p>
+<h3 id="36-decisions-made-in-this-sitting">3.6 Decisions made in this sitting<a class="anchor" href="#36-decisions-made-in-this-sitting" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Vote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>Adopt the charter, amended to add PPL (voting) and AUD (observer)</td>
+<td>Unanimous</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Adopt the seven agreements in §3.1 as LIFT's draft guiding principles</td>
+<td>Unanimous; FIN "approve with conditions": principle 7 must carry formulas (Part I)</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Weight scales with risk: a Lite path will be designed for Low-risk use cases</td>
+<td>10 approve, QA and SEC approve with conditions (same checks, fewer documents)</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>The working "no-go" rule from Q5 stands until U1 is resolved</td>
+<td>11 approve, SAL defers pending U1</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Requirements are labeled Mandatory, Recommended, Optional or Conditional</td>
+<td>Unanimous</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>Convene a third sitting to decide which engineering specialists join</td>
+<td>Unanimous</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="37-decisions-that-need-technical-specialists">3.7 Decisions that need technical specialists<a class="anchor" href="#37-decisions-that-need-technical-specialists" title="Permanent link">#</a></h3>
+<ul>
+<li>The reference architecture and its integration patterns.</li>
+<li>Gateway and abstraction rules (U5) and the logging design (U6).</li>
+<li>The method for evaluating AI output (U3, A1, A2).</li>
+<li>CI/CD controls for prompts, models, tools and permissions.</li>
+<li>Security controls for tool execution and prompt injection.</li>
+<li>Platform-specific rules: Salesforce, mainframe, ERP.</li>
+</ul>
+<p>These went to <a href="../../board/engineering-board/">Sitting 3</a>.</p>
+    </div>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../board/board-and-charter/"><span class="k">&#8592; Previous</span>Sitting 1: the board and its charter</a><a class="next" href="../../board/engineering-board/"><span class="k">Next &#8594;</span>Sitting 3: choosing the engineers</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

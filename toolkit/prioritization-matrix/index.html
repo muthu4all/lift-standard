@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Template 4: AI use case prioritization matrix · LIFT</title>
+<meta name="description" content="Five risk gates every idea must pass before it&#x27;s scored, then a simple value-by-feasibility score with written reasons, so the board can compare ideas without a big saving buying its way past a hard risk.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/toolkit/prioritization-matrix/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Template 4: AI use case prioritization matrix · LIFT">
+<meta property="og:description" content="Five risk gates every idea must pass before it&#x27;s scored, then a simple value-by-feasibility score with written reasons, so the board can compare ideas without a big saving buying its way past a hard risk.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/toolkit/prioritization-matrix/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/toolkit.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/toolkit.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/">Standard</a></li>
+    <li><a class="link" href="../../board/">Board record</a></li>
+    <li><a class="link" href="../../toolkit/" aria-current="page">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Toolkit</p><ol><li><a href="../../toolkit/application-discovery/">Template 1: Application discovery questionnaire</a></li><li><a href="../../toolkit/legacy-assessment/">Template 2: Legacy application assessment checklist</a></li><li><a href="../../toolkit/opportunity-form/">Template 3: AI opportunity identification form</a></li><li><a href="../../toolkit/prioritization-matrix/" aria-current="page">Template 4: AI use case prioritization matrix</a></li><li><a href="../../toolkit/risk-assessment/">Template 5: AI risk assessment</a></li><li><a href="../../toolkit/architecture-decision-record/">Template 6: AI architecture decision record</a></li><li><a href="../../toolkit/data-readiness/">Template 7: Data readiness assessment</a></li><li><a href="../../toolkit/poc-evaluation/">Template 8: AI proof of concept evaluation</a></li><li><a href="../../toolkit/pilot-approval/">Template 9: AI pilot approval checklist</a></li><li><a href="../../toolkit/production-readiness/">Template 10: AI production readiness checklist</a></li><li><a href="../../toolkit/test-evaluation-strategy/">Template 11: AI test and evaluation strategy</a></li><li><a href="../../toolkit/cicd-governance/">Template 12: AI CI/CD governance checklist</a></li><li><a href="../../toolkit/cost-roi/">Template 13: AI cost and ROI calculator</a></li><li><a href="../../toolkit/production-monitoring/">Template 14: AI production monitoring checklist</a></li><li><a href="../../toolkit/incident-rollback/">Template 15: AI incident and rollback procedure</a></li><li><a href="../../toolkit/continuous-improvement/">Template 16: AI continuous improvement review</a></li></ol><p class="k">On this page</p><ol><li><a href="#purpose">Purpose</a></li><li><a href="#fields">Fields</a></li><li><a href="#instructions">Instructions</a></li><li><a href="#example-illustrative">Example (illustrative)</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../toolkit/">Toolkit</a> / Template 4</p>
+    <h1>Template 4: AI use case prioritization matrix</h1>
+    <p class="summary">Five risk gates every idea must pass before it&#x27;s scored, then a simple value-by-feasibility score with written reasons, so the board can compare ideas without a big saving buying its way past a hard risk.</p>
+    <div class="md">
+<h2 id="purpose">Purpose<a class="anchor" href="#purpose" title="Permanent link">#</a></h2>
+<p>To rank opportunities in a way the board can defend. The five risk gates (Sitting 6, P1) come <strong>first</strong>: an idea that fails one isn't scored, however large its benefit.</p>
+<p><strong>Stage:</strong> 4, Prioritize (closes at G2). <strong>Owner:</strong> the use-case owner (UCO), often the BPO, with EA, FIN, SEC and DG. <strong>Reviewed by:</strong> the G2 approver for the risk class.</p>
+<figure class="figure"><div class="canvas"><svg viewBox="0 0 900 560" role="img" aria-label="Prioritization matrix: five risk gates must all pass before an idea is scored; scored ideas are placed by value and feasibility into four quadrants, do first, prepare then do, quick help, and drop or park" xmlns="http://www.w3.org/2000/svg"><text x="20" y="34" font-size="24" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Five gates first. Then score.</text><rect x="20" y="64" width="230" height="56" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="36" y="99" font-size="18" font-weight="600" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">1  Named owner</text><rect x="20" y="134" width="230" height="56" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="36" y="169" font-size="18" font-weight="600" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">2  Data allowed</text><rect x="20" y="204" width="230" height="56" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="36" y="239" font-size="18" font-weight="600" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">3  Within appetite</text><rect x="20" y="274" width="230" height="56" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="36" y="309" font-size="18" font-weight="600" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">4  Floors applied</text><rect x="20" y="344" width="230" height="56" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="36" y="379" font-size="18" font-weight="600" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">5  No better non-AI way</text><text x="20" y="440" font-size="18" font-weight="650" text-anchor="start" style="fill:var(--red);font-family:var(--f-sans)">Any “no”: prepare or reject.</text><text x="20" y="466" font-size="18" font-weight="650" text-anchor="start" style="fill:var(--red);font-family:var(--f-sans)">Not scored at all.</text><text x="20" y="500" font-size="17" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">LM-03 stopped at gate 3.</text><path d="M256 240 L300 240" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M300 240 L289.2 245.2 L289.2 234.8 Z" style="fill:var(--ink-2)"/><rect x="343.0" y="67.0" width="254.0" height="194.0" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="358.0" y="98.0" font-size="20" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Prepare, then do</text><rect x="603.0" y="67.0" width="254.0" height="194.0" rx="10" style="fill:var(--acc-soft);stroke:var(--rule-2)" stroke-width="2"/><text x="618.0" y="98.0" font-size="20" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Do first</text><rect x="343.0" y="267.0" width="254.0" height="194.0" rx="10" style="fill:var(--sheet-2);stroke:var(--rule-2)" stroke-width="2"/><text x="358.0" y="298.0" font-size="20" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Drop or park</text><rect x="603.0" y="267.0" width="254.0" height="194.0" rx="10" style="fill:var(--amber-soft);stroke:var(--rule-2)" stroke-width="2"/><text x="618.0" y="298.0" font-size="20" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Quick help</text><circle cx="756.0" cy="160.0" r="10" style="fill:var(--acc)"/><text x="772.0" y="166.0" font-size="16" font-weight="700" text-anchor="start" style="fill:var(--ink);font-family:var(--f-mono)">LM-07</text><circle cx="714.4" cy="224.0" r="10" style="fill:var(--acc)"/><text x="730.4" y="230.0" font-size="16" font-weight="700" text-anchor="start" style="fill:var(--ink);font-family:var(--f-mono)">LM-11</text><text x="600.0" y="494" font-size="18" font-weight="650" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-sans)">Feasibility →</text><text transform="translate(328 294.0) rotate(-90)" font-size="18" font-weight="650" style="fill:var(--ink-2);font-family:var(--f-sans)">Value →</text><text x="20" y="548" font-size="18" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">Risk class doesn&#x27;t move a dot. It sets the controls and who approves.</text></svg></div><figcaption>Ideas are scored only after they pass the five risk gates. The dots are the illustrative Larkmere examples in Template 4.</figcaption></figure>
+<h2 id="fields">Fields<a class="anchor" href="#fields" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>opp_id</td>
+<td>Opportunity ID</td>
+<td>text</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>From Template 3</td>
+</tr>
+<tr>
+<td>gate_owner</td>
+<td>Gate 1 · Named use-case owner</td>
+<td>yes/no</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>A named UCO who accepts accountability</td>
+</tr>
+<tr>
+<td>gate_data</td>
+<td>Gate 2 · Data use allowed</td>
+<td>yes/no</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>DG approves this data class for this purpose</td>
+</tr>
+<tr>
+<td>gate_appetite</td>
+<td>Gate 3 · Within risk appetite</td>
+<td>yes/no</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>The risk class is within the organization's appetite for this application</td>
+</tr>
+<tr>
+<td>gate_floor</td>
+<td>Gate 4 · Floors applied</td>
+<td>yes/no</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>Yes once any taxonomy floor that applies has set the class (Sitting 4, §3.5)</td>
+</tr>
+<tr>
+<td>gate_non_ai</td>
+<td>Gate 5 · No better non-AI alternative</td>
+<td>yes/no</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>No rule, search or script gives most of the benefit for much less cost or risk</td>
+</tr>
+<tr>
+<td>value_score</td>
+<td>Value score (1–5)</td>
+<td>number</td>
+<td><span class="label l-conditional">Conditional</span></td>
+<td>Only if all five gates are yes</td>
+</tr>
+<tr>
+<td>value_reason</td>
+<td>Value reason</td>
+<td>long text</td>
+<td><span class="label l-conditional">Conditional</span></td>
+<td>Why that score, with numbers from Templates 2 and 13</td>
+</tr>
+<tr>
+<td>feasibility_score</td>
+<td>Feasibility score (1–5)</td>
+<td>number</td>
+<td><span class="label l-conditional">Conditional</span></td>
+<td>Data readiness, integration pattern, skills, time</td>
+</tr>
+<tr>
+<td>feasibility_reason</td>
+<td>Feasibility reason</td>
+<td>long text</td>
+<td><span class="label l-conditional">Conditional</span></td>
+<td></td>
+</tr>
+<tr>
+<td>risk_class</td>
+<td>Provisional risk class</td>
+<td>choice (Low / Medium / High / Critical)</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>From Template 5</td>
+</tr>
+<tr>
+<td>quadrant</td>
+<td>Quadrant</td>
+<td>choice (do first / prepare, then do / quick help / drop or park)</td>
+<td><span class="label l-conditional">Conditional</span></td>
+<td></td>
+</tr>
+<tr>
+<td>decision</td>
+<td>Decision</td>
+<td>choice (proceed / prepare / park / reject)</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td></td>
+</tr>
+<tr>
+<td>decided_by</td>
+<td>Decided by</td>
+<td>role</td>
+<td><span class="label l-mandatory">Mandatory</span></td>
+<td>The G2 approver for the risk class</td>
+</tr>
+<tr>
+<td>dissent</td>
+<td>Dissent</td>
+<td>long text</td>
+<td><span class="label l-optional">Optional</span></td>
+<td>Recorded if any approver disagreed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="instructions">Instructions<a class="anchor" href="#instructions" title="Permanent link">#</a></h2>
+<ol>
+<li>Answer the five gates first, with evidence (Sitting 6, P1). Any "no" stops scoring; the decision is "prepare" (fix the gap) or "reject".</li>
+<li>Score value and feasibility from 1 to 5 against the definitions the board publishes. Always write the reason; a score without a reason isn't accepted at G2.</li>
+<li>Score ideas together in one session, so they're compared with each other, not each with a hope.</li>
+<li>Risk class doesn't change the score. It changes the controls and the approver.</li>
+</ol>
+<h2 id="example-illustrative">Example (illustrative)<a class="anchor" href="#example-illustrative" title="Permanent link">#</a></h2>
+<p><em>Larkmere is fictional. Three ideas from one session; every value is illustrative.</em></p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>LM-OPP-07 drafted replies</th>
+<th>LM-OPP-03 refund approvals by AI</th>
+<th>LM-OPP-11 test generation for the storefront</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gate 1 · Named use-case owner</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Gate 2 · Data use allowed</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Gate 3 · Within risk appetite</td>
+<td>yes</td>
+<td><strong>no</strong>: refusing a refund is N2, so High by floor, and Larkmere's appetite excludes AI refusals until a contest route exists</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Gate 4 · Floors applied</td>
+<td>yes</td>
+<td>yes (N2 floor → High)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Gate 5 · No better non-AI alternative</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Value score (1–5)</td>
+<td>4</td>
+<td>not scored</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Value reason</td>
+<td>Overflow contract cost and first-reply time at peak</td>
+<td></td>
+<td>Regression testing takes 3 days per release</td>
+</tr>
+<tr>
+<td>Feasibility score (1–5)</td>
+<td>4</td>
+<td>not scored</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Feasibility reason</td>
+<td>Pattern 1 in the service console; approved articles exist</td>
+<td></td>
+<td>Existing test framework; code is D2</td>
+</tr>
+<tr>
+<td>Provisional risk class</td>
+<td>High</td>
+<td>High</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Quadrant</td>
+<td>do first</td>
+<td></td>
+<td>do first</td>
+</tr>
+<tr>
+<td>Decision</td>
+<td>proceed</td>
+<td>prepare (design the contest route, then return)</td>
+<td>proceed</td>
+</tr>
+<tr>
+<td>Decided by</td>
+<td>Board (two-thirds)</td>
+<td>Board</td>
+<td>Board (majority)</td>
+</tr>
+<tr>
+<td>Dissent</td>
+<td>SAL: wanted refund approvals first</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+    </div>
+    <div class="downloads"><b>Download this template</b><a href="../../toolkit/04-prioritization-matrix.md" download>Markdown</a><a href="../../toolkit/04-prioritization-matrix.schema.json" download>JSON Schema</a></div><nav class="pager" aria-label="Previous and next"><a class="prev" href="../../toolkit/opportunity-form/"><span class="k">&#8592; Previous</span>Template 3: AI opportunity identification form</a><a class="next" href="../../toolkit/risk-assessment/"><span class="k">Next &#8594;</span>Template 5: AI risk assessment</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

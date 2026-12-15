@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/lift-standard/toolkit/13-cost-roi.schema.json",
+  "title": "Template 13: AI cost and ROI calculator",
+  "description": "The business case in numbers, using the nine formulas from Sitting 10: full cost of ownership, benefits split into cash, converted capacity and released capacity, payback, the cost-increase checks and the do-not-proceed conditions.",
+  "type": "object",
+  "properties": {
+    "basis": {
+      "title": "Basis",
+      "type": "string",
+      "enum": [
+        "estimate",
+        "pilot",
+        "production"
+      ],
+      "description": "(Mandatory)"
+    },
+    "period": {
+      "title": "Period and horizon",
+      "type": "string",
+      "description": "Usually a quarter, over at least 12 months (Mandatory)"
+    },
+    "one_time": {
+      "title": "One-time cost",
+      "type": "number",
+      "description": "Data preparation, integration, development, evaluation sets, security review, training, change management (Mandatory)"
+    },
+    "amortization": {
+      "title": "Amortization periods",
+      "type": "number",
+      "description": "(Mandatory)"
+    },
+    "running": {
+      "title": "Running cost per period",
+      "type": "number",
+      "description": "Including human review, evaluation reruns and governance (Mandatory)"
+    },
+    "review_cost": {
+      "title": "Human intervention cost per period",
+      "type": "number",
+      "description": "Formula 8 (Mandatory)"
+    },
+    "contingent": {
+      "title": "Contingent costs",
+      "type": "string",
+      "description": "Vendor change, exit, failures (formula 9), as ranges (Mandatory)"
+    },
+    "price_date": {
+      "title": "Provider price list and date",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "cash_benefit": {
+      "title": "Cash benefit per period",
+      "type": "number",
+      "description": "With evidence (Mandatory)"
+    },
+    "converted": {
+      "title": "Converted capacity value per period",
+      "type": "number",
+      "description": "Only hours shown to be redeployed, at the loaded rate (Mandatory)"
+    },
+    "released": {
+      "title": "Released capacity per period",
+      "type": "string",
+      "description": "Hours, reported only (Mandatory)"
+    },
+    "net_savings": {
+      "title": "Net savings per period",
+      "type": "number",
+      "description": "Formula 1 (Mandatory)"
+    },
+    "roi": {
+      "title": "ROI over the horizon",
+      "type": "number",
+      "description": "Formula 2 (Mandatory)"
+    },
+    "payback": {
+      "title": "Payback period",
+      "type": "string",
+      "description": "Formula 3; \"no payback\" if benefit doesn't exceed running cost (Mandatory)"
+    },
+    "unit_costs": {
+      "title": "Unit costs",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Formulas 4–7, whichever apply (Conditional)"
+    },
+    "sensitivity": {
+      "title": "Sensitivity",
+      "type": "string",
+      "description": "The one assumption that would turn the result negative (Mandatory)"
+    },
+    "cost_checks": {
+      "title": "Cost-increase checks",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The eight situations in Sitting 10, §6 (Mandatory)"
+    },
+    "do_not_proceed": {
+      "title": "Do-not-proceed conditions",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The seven in Sitting 10, I4; each \"clear\" or \"applies\" (Mandatory)"
+    },
+    "signed": {
+      "title": "Signed by FIN",
+      "type": "string",
+      "description": "(Mandatory)"
+    }
+  },
+  "required": [
+    "basis",
+    "period",
+    "one_time",
+    "amortization",
+    "running",
+    "review_cost",
+    "contingent",
+    "price_date",
+    "cash_benefit",
+    "converted",
+    "released",
+    "net_savings",
+    "roi",
+    "payback",
+    "sensitivity",
+    "cost_checks",
+    "do_not_proceed",
+    "signed"
+  ],
+  "additionalProperties": false
+}

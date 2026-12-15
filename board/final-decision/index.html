@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sitting 14: the final decision · LIFT</title>
+<meta name="description" content="Each of the seventeen voting members states a final position, with reasons, conditions, outstanding risks and required improvements. Sixteen approve, eleven of them with conditions; Sales defers pending evidence. The standard is adopted as version 1.0, with its disagreements kept in the record.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/board/final-decision/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Sitting 14: the final decision · LIFT">
+<meta property="og:description" content="Each of the seventeen voting members states a final position, with reasons, conditions, outstanding risks and required improvements. Sixteen approve, eleven of them with conditions; Sales defers pending evidence. The standard is adopted as version 1.0, with its disagreements kept in the record.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/board/final-decision/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/">Standard</a></li>
+    <li><a class="link" href="../../board/" aria-current="page">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Board record</p><ol><li><a href="../../board/board-and-charter/">Sitting 1: the board and its charter</a></li><li><a href="../../board/first-deliberation/">Sitting 2: the first deliberation</a></li><li><a href="../../board/engineering-board/">Sitting 3: choosing the engineers</a></li><li><a href="../../board/what-adoption-means/">Sitting 4: what AI adoption means</a></li><li><a href="../../board/reference-architecture/">Sitting 5: the reference architecture</a></li><li><a href="../../board/lifecycle/">Sitting 6: the lifecycle and its gates</a></li><li><a href="../../board/engineering-standard/">Sitting 7: AI in engineering</a></li><li><a href="../../board/quality-and-security/">Sitting 8: quality, security and risk</a></li><li><a href="../../board/cicd-and-operations/">Sitting 9: AI-aware CI/CD and operations</a></li><li><a href="../../board/economics/">Sitting 10: what AI really costs and returns</a></li><li><a href="../../board/operating-model/">Sitting 11: who does what</a></li><li><a href="../../board/toolkit/">Sitting 12: one standard, many technologies</a></li><li><a href="../../board/red-team/">Sitting 13: the red team</a></li><li><a href="../../board/final-decision/" aria-current="page">Sitting 14: the final decision</a></li></ol><p class="k">On this page</p><ol><li><a href="#1-the-tally">1. The tally</a></li><li><a href="#2-each-members-final-position">2. Each member&#x27;s final position</a></li><li><a href="#3-what-the-board-recorded">3. What the board recorded</a></li><li><a href="#4-decision">4. Decision</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../board/">Board record</a> / Part L</p>
+    <h1>Sitting 14: the final decision</h1>
+    <p class="summary">Each of the seventeen voting members states a final position, with reasons, conditions, outstanding risks and required improvements. Sixteen approve, eleven of them with conditions; Sales defers pending evidence. The standard is adopted as version 1.0, with its disagreements kept in the record.</p>
+    <div class="md">
+<blockquote>
+<p><strong>About this record.</strong> The LIFT board is a <em>simulated</em> panel of constructed professional roles. This record is a structured argument, not the minutes of a real meeting. No real person or organization approved LIFT.</p>
+</blockquote>
+<p><strong>Quorum check.</strong> 17 voting members present, all mandatory roles included. AUD observed.</p>
+<p><strong>The rule CH read out first:</strong> "Nobody changes their position to make the tally look better. If you have a condition, state it. If you're not convinced, say so."</p>
+<h2 id="1-the-tally">1. The tally<a class="anchor" href="#1-the-tally" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Position</th>
+<th>Members</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Approve</strong></td>
+<td>CH, OPS, EA, AIA, APPSEC</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Approve with conditions</strong></td>
+<td>CTO, QA, SF, MKT, FIN, SEC, DG, BPO, PPL, DEV, PLAT</td>
+<td>11</td>
+</tr>
+<tr>
+<td><strong>Defer pending evidence</strong></td>
+<td>SAL</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Reject</strong></td>
+<td>none</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sixteen of seventeen approve in some form, above the two-thirds the charter requires. <strong>LIFT is adopted as version 1.0.</strong> The conditions below are part of the decision: each has an owner and is checked at the first annual review.</p>
+<figure class="figure"><div class="canvas"><svg viewBox="0 0 1160 800" role="img" aria-label="The LIFT board: an executive sponsor over the board chair; business and governance members, conditional members and an engineering core vote; internal audit observes; specialists, project-specific roles and external advisors advise" xmlns="http://www.w3.org/2000/svg"><rect x="470" y="16" width="220" height="52" rx="10" style="fill:var(--sheet);stroke:var(--ink-2)" stroke-width="2"/><text x="580" y="49" font-size="20" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Executive sponsor</text><path d="M580 68 L580 104" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M580 104 L574.8 93.2 L585.2 93.2 Z" style="fill:var(--ink-2)"/><rect x="20" y="108" width="1120" height="400" rx="16" style="fill:var(--sheet);stroke:var(--acc)" stroke-width="2.5"/><text x="44" y="144" font-size="24" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">AI Transformation Board</text><rect x="470" y="124" width="220" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="580.0" y="154" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Chair</text><text x="44" y="196" font-size="19" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">Business and governance · voting</text><rect x="44" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="90.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">CTO</text><rect x="148" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="194.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">QA</text><rect x="252" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="298.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">FIN</text><rect x="356" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="402.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">SEC</text><rect x="460" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="506.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">DG</text><rect x="564" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="610.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">OPS</text><rect x="668" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="714.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">BPO</text><rect x="772" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="818.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">PPL</text><text x="44" y="296" font-size="19" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">Conditional · voting when affected</text><rect x="44" y="308" width="92" height="46" rx="8" style="fill:var(--plum-soft);stroke:var(--plum)" stroke-width="2"/><text x="90.0" y="338" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">SF</text><rect x="148" y="308" width="92" height="46" rx="8" style="fill:var(--plum-soft);stroke:var(--plum)" stroke-width="2"/><text x="194.0" y="338" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">SAL</text><rect x="252" y="308" width="92" height="46" rx="8" style="fill:var(--plum-soft);stroke:var(--plum)" stroke-width="2"/><text x="298.0" y="338" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">MKT</text><rect x="356" y="308" width="188" height="46" rx="8" style="fill:var(--plum-soft);stroke:var(--plum)" stroke-width="2"/><text x="450.0" y="338" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Platform owner</text><text x="44" y="396" font-size="19" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">Engineering core · voting</text><rect x="44" y="408" width="92" height="46" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="90.0" y="438" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">EA</text><rect x="148" y="408" width="92" height="46" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="194.0" y="438" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">DEV</text><rect x="252" y="408" width="116" height="46" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="310.0" y="438" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">AI arch.</text><rect x="380" y="408" width="152" height="46" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="456.0" y="438" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">AI platform</text><rect x="544" y="408" width="92" height="46" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="590.0" y="438" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">AppSec</text><rect x="850" y="380" width="270" height="104" rx="10" style="fill:var(--sheet-2);stroke:var(--rule-2)" stroke-width="2" stroke-dasharray="7 6"/><text x="985" y="416" font-size="20" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Internal Audit</text><text x="985" y="444" font-size="18" font-weight="400" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-sans)">observer, no vote</text><text x="985" y="468" font-size="17" font-weight="400" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-sans)">audits what it didn&#x27;t decide</text><text x="20" y="560" font-size="19" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">Specialists · advise, mandatory by trigger</text><rect x="20" y="570" width="68" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="54.0" y="600" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Data</text><rect x="98" y="570" width="68" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="132.0" y="600" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Test</text><rect x="176" y="570" width="57" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="204.5" y="600" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">SRE</text><rect x="243" y="570" width="145" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="315.5" y="600" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Integration</text><rect x="398" y="570" width="167" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="481.5" y="600" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Human factors</text><rect x="575" y="570" width="90" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="620.0" y="600" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">FinOps</text><text x="20" y="644" font-size="19" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">Project-specific</text><rect x="20" y="654" width="167" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="103.5" y="684" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Salesforce TA</text><rect x="197" y="654" width="233" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="313.5" y="684" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Platform specialist</text><rect x="440" y="654" width="200" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="540.0" y="684" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Knowledge holder</text><text x="20" y="728" font-size="19" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">External advisors</text><rect x="20" y="738" width="145" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="92.5" y="768" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">AI red team</text><rect x="175" y="738" width="167" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="258.5" y="768" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Legal counsel</text><rect x="352" y="738" width="255" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="479.5" y="768" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Independent evaluator</text><rect x="617" y="738" width="167" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="700.5" y="768" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Accessibility</text><path d="M1100 560 L1100 512" style="stroke:var(--ink-2)" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/><path d="M1100 512 L1105.2 522.8 L1094.8 522.8 Z" style="fill:var(--ink-2)"/><text x="1090" y="548" font-size="18" font-weight="500" text-anchor="end" style="fill:var(--ink-2);font-family:var(--f-sans)">advise</text></svg></div><figcaption>The board after Sitting 3. Amber marks the engineering core added for AI work. Codes are explained in the member table.</figcaption></figure>
+<h2 id="2-each-members-final-position">2. Each member's final position<a class="anchor" href="#2-each-members-final-position" title="Permanent link">#</a></h2>
+<h3 id="ch-board-chair-approve">CH · Board Chair — <strong>Approve</strong><a class="anchor" href="#ch-board-chair-approve" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Reasons:</strong> the standard scales its weight to risk, measures before it claims, and keeps its disagreements visible.</li>
+<li><strong>Outstanding risk:</strong> the board becomes a bottleneck despite the sub-group and the Starter profile.</li>
+<li><strong>Required improvement:</strong> a first-year report on time spent at each gate.</li>
+<li><strong>Dissent kept:</strong> wanted Level 5 kept as a goal and a stated Level 3 ambition; outvoted on both.</li>
+</ul>
+<h3 id="cto-technology-approve-with-conditions">CTO · Technology — <strong>Approve with conditions</strong><a class="anchor" href="#cto-technology-approve-with-conditions" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Conditions:</strong> the functions-not-products table (RT8) stays in every version, and the evaluation automation in Level 3's entry criteria (RT14) is funded before anyone claims Level 3.</li>
+<li><strong>Outstanding risk:</strong> the platform team can't keep up with demand.</li>
+<li><strong>Mandatory controls insisted on:</strong> pinned model versions; provider updates treated as model changes.</li>
+</ul>
+<h3 id="qa-quality-approve-with-conditions">QA · Quality — <strong>Approve with conditions</strong><a class="anchor" href="#qa-quality-approve-with-conditions" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Conditions:</strong> the quarterly Lite-path audit (RT2) starts in the first quarter; TEST's status is revisited at the first annual review.</li>
+<li><strong>Outstanding risk:</strong> evaluation sets get stale and too easy.</li>
+<li><strong>Dissent kept:</strong> wanted a larger audit sample than the board set, and Level 5 kept as a goal.</li>
+</ul>
+<h3 id="sf-salesforce-platform-approve-with-conditions">SF · Salesforce Platform — <strong>Approve with conditions</strong><a class="anchor" href="#sf-salesforce-platform-approve-with-conditions" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Condition:</strong> each Salesforce release is checked for changes to platform AI features, and each feature that counts as part of the control plane is checked against its functions again. SF noted again that the Trust Layer's masking doesn't apply to agents in Salesforce's current guidance.</li>
+<li><strong>Outstanding risk:</strong> platform features change faster than the technology layer is updated.</li>
+</ul>
+<h3 id="sal-sales-defer-pending-evidence">SAL · Sales — <strong>Defer pending evidence</strong><a class="anchor" href="#sal-sales-defer-pending-evidence" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Reasons:</strong></li>
+<li>"I don't oppose the standard. I don't yet believe it will be quick enough for sellers. The Lite path service target is a promise, not evidence."</li>
+<li>"My dissents on pattern 1 first, the two-thirds rule and the do-not-proceed list stand."</li>
+<li><strong>Evidence that would change the position:</strong> two quarters of Lite-path service data meeting the target, and at least one seller-facing use case through G4 within a period SAL will judge reasonable.</li>
+<li><strong>Outstanding risk:</strong> sellers adopt unsanctioned tools because the sanctioned route is slow.</li>
+</ul>
+<h3 id="mkt-marketing-approve-with-conditions">MKT · Marketing — <strong>Approve with conditions</strong><a class="anchor" href="#mkt-marketing-approve-with-conditions" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Condition:</strong> the AI disclosure rule for customer-facing content (RT12) has an owner and a written policy before the first P use case that generates customer content reaches G5.</li>
+<li><strong>Outstanding risk:</strong> consent rules for using customer data in AI vary by market.</li>
+</ul>
+<h3 id="fin-finance-approve-with-conditions">FIN · Finance — <strong>Approve with conditions</strong><a class="anchor" href="#fin-finance-approve-with-conditions" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Conditions:</strong></li>
+<li>the cost of running LIFT (RT3) is reported from the first half-year;</li>
+<li>the evaluation cost per change is measured during the first year;</li>
+<li>new roles are costed in formula 1.</li>
+<li><strong>Outstanding risk:</strong> released capacity is quietly presented as savings in slide decks, outside the template.</li>
+<li><strong>Mandatory controls insisted on:</strong> FIN signs the numbers; hard budget ceilings (RT9).</li>
+</ul>
+<h3 id="sec-cybersecurity-approve-with-conditions">SEC · Cybersecurity — <strong>Approve with conditions</strong><a class="anchor" href="#sec-cybersecurity-approve-with-conditions" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Conditions:</strong> adversarial test sets are refreshed against the current OWASP lists at every event-triggered review, and a waiver register is reported quarterly.</li>
+<li><strong>Dissent kept:</strong> no waivers for Critical; source code (D2) off the Lite path; a one-page threat model isn't enough for Medium.</li>
+<li><strong>Outstanding risk:</strong> prompt injection through content the AI reads remains only partly solvable; controls limit the damage rather than prevent every attack.</li>
+</ul>
+<h3 id="dg-data-governance-and-compliance-approve-with-conditions">DG · Data Governance and Compliance — <strong>Approve with conditions</strong><a class="anchor" href="#dg-data-governance-and-compliance-approve-with-conditions" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Conditions:</strong></li>
+<li>layer 3 is maintained with counsel;</li>
+<li>the EU AI Act dates are rechecked at every event-triggered review, given the 2026 amendments;</li>
+<li>the legal-hold rule (RT12) is tested once in the first year.</li>
+<li><strong>Outstanding risk:</strong> a use case that crosses jurisdictions picks up duties nobody listed.</li>
+</ul>
+<h3 id="ops-operations-approve">OPS · Operations — <strong>Approve</strong><a class="anchor" href="#ops-operations-approve" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Reasons:</strong></li>
+<li>OPS acceptance can't be outvoted;</li>
+<li>the off switch is tested before go-live;</li>
+<li>model unavailability now has a drill (RT5).</li>
+<li><strong>Outstanding risk:</strong> on-call teams get AI alerts without the context to act on them.</li>
+<li><strong>Required improvement:</strong> runbooks for every High use case reviewed after their first real incident.</li>
+</ul>
+<h3 id="bpo-business-process-owner-approve-with-conditions">BPO · Business Process Owner — <strong>Approve with conditions</strong><a class="anchor" href="#bpo-business-process-owner-approve-with-conditions" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Condition:</strong> the Starter profile (RT1) is offered to business units that run separately, not only to small companies.</li>
+<li><strong>Outstanding risk:</strong> business owners treat the use-case owner role as a signature rather than accountability.</li>
+</ul>
+<h3 id="ppl-people-and-change-approve-with-conditions">PPL · People and Change — <strong>Approve with conditions</strong><a class="anchor" href="#ppl-people-and-change-approve-with-conditions" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Condition:</strong> AUD checks every year that nobody is measured by volume of AI use (J3), and reports any case found.</li>
+<li><strong>Outstanding risk:</strong> workforce effects described as "capacity conversion" without the plain statement the business case requires.</li>
+</ul>
+<h3 id="ea-enterprise-architecture-approve">EA · Enterprise Architecture — <strong>Approve</strong><a class="anchor" href="#ea-enterprise-architecture-approve" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Reasons:</strong> one standard with four layers, and functions not products.</li>
+<li><strong>Outstanding risk:</strong> technology-layer documents written once and never updated.</li>
+<li><strong>Required improvement:</strong> each technology layer names an owner and a review date.</li>
+</ul>
+<h3 id="dev-development-approve-with-conditions">DEV · Development — <strong>Approve with conditions</strong><a class="anchor" href="#dev-development-approve-with-conditions" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Conditions:</strong></li>
+<li>the disclosure flag stays blameless;</li>
+<li>the RT7 comparison is reported by team, never by person;</li>
+<li>templates that never change a decision are removed at the first annual review (K4).</li>
+<li><strong>Dissent kept:</strong> sixteen templates are still too many for most teams.</li>
+</ul>
+<h3 id="aia-ai-architect-approve">AIA · AI Architect — <strong>Approve</strong><a class="anchor" href="#aia-ai-architect-approve" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Reasons:</strong> evaluation rules with held-out sets, calibrated graders and pre-recorded thresholds are the core of the standard, and they survived the red team.</li>
+<li><strong>Outstanding risk:</strong> multi-agent systems will need rules this version only touches (ASI07, ASI08).</li>
+<li><strong>Required improvement:</strong> a section on multi-agent coordination in version 1.1 or 2.0.</li>
+</ul>
+<h3 id="plat-ai-platform-engineer-approve-with-conditions">PLAT · AI Platform Engineer — <strong>Approve with conditions</strong><a class="anchor" href="#plat-ai-platform-engineer-approve-with-conditions" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Condition:</strong> the platform is staffed to meet the service target before the Lite path is promised to teams.</li>
+<li><strong>Outstanding risk:</strong> the platform becomes the queue DEV warned about in Sitting 11.</li>
+</ul>
+<h3 id="appsec-application-security-approve">APPSEC · Application Security — <strong>Approve</strong><a class="anchor" href="#appsec-application-security-approve" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Reasons:</strong> permission manifests, permission diffs in the pipeline and the per-call policy at the control plane cover the agentic risks the board could foresee.</li>
+<li><strong>Outstanding risk:</strong> tools change their permissions in updates without notice.</li>
+<li><strong>Required improvement:</strong> permission manifests are compared with what the tool actually does, at each release.</li>
+</ul>
+<h3 id="aud-internal-audit-observer-no-vote-statement">AUD · Internal Audit (observer, no vote) — <strong>Statement</strong><a class="anchor" href="#aud-internal-audit-observer-no-vote-statement" title="Permanent link">#</a></h3>
+<ul>
+<li>"The standard is auditable: every decision has one accountable role, every gate leaves evidence, and dissent is recorded."</li>
+<li>"I will audit, in the first year:</li>
+<li>the Lite-path sample;</li>
+<li>the waiver register;</li>
+<li>the 'do not proceed' decisions;</li>
+<li>the no-usage-metrics rule;</li>
+<li>whether templates are read."</li>
+<li>"I note that the board approved its own standard. An independent review of version 1.0 by people who weren't on it would strengthen it."</li>
+</ul>
+<h2 id="3-what-the-board-recorded">3. What the board recorded<a class="anchor" href="#3-what-the-board-recorded" title="Permanent link">#</a></h2>
+<h3 id="31-final-recommendation">3.1 Final recommendation<a class="anchor" href="#31-final-recommendation" title="Permanent link">#</a></h3>
+<p>Adopt LIFT version 1.0, with the conditions above, starting with the <a href="../../standard/roadmap-and-close/">roadmap</a>. Begin with one application and one Low or Medium use case per participating unit, not with a program of many.</p>
+<h3 id="32-areas-of-agreement">3.2 Areas of agreement<a class="anchor" href="#32-areas-of-agreement" title="Permanent link">#</a></h3>
+<ol>
+<li>AI adoption is measured against a baseline or it isn't claimed.</li>
+<li>Weight scales with risk, but mandatory checks don't disappear on the Lite path.</li>
+<li>AI never merges, approves, deploys or makes R3 production changes on its own.</li>
+<li>The legacy path survives switching the AI off.</li>
+<li>Released capacity is never counted as savings.</li>
+<li>Dissent is recorded, and the standard is reviewed against it.</li>
+</ol>
+<h3 id="33-unresolved-disagreements">3.3 Unresolved disagreements<a class="anchor" href="#33-unresolved-disagreements" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Disagreement</th>
+<th>Positions</th>
+<th>Where it's revisited</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Speed of the sanctioned route</td>
+<td>SAL: too slow for sellers. Most: proportionate, with the service target</td>
+<td>After two quarters of service data</td>
+</tr>
+<tr>
+<td>Two-thirds for High</td>
+<td>SAL: too slow. Others: proportionate</td>
+<td>First annual review</td>
+</tr>
+<tr>
+<td>Waivers on Critical</td>
+<td>SEC: none. Majority: allowed with expiry</td>
+<td>First annual review</td>
+</tr>
+<tr>
+<td>Source code on the Lite path</td>
+<td>SEC: exclude. Majority: include with approved-tool terms</td>
+<td>First annual review</td>
+</tr>
+<tr>
+<td>Level 5 and a Level 3 date</td>
+<td>CH, QA: keep as goals. Majority: optional, no dates</td>
+<td>First annual review</td>
+</tr>
+<tr>
+<td>Number of templates</td>
+<td>DEV: too many. Majority: keep, prune by use</td>
+<td>First annual review, with AUD's data</td>
+</tr>
+<tr>
+<td>Do-not-proceed list</td>
+<td>SAL: will be used to kill ideas. Majority: needed, with AUD's sample</td>
+<td>AUD's annual report</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="34-mandatory-controls-the-board-singled-out">3.4 Mandatory controls the board singled out<a class="anchor" href="#34-mandatory-controls-the-board-singled-out" title="Permanent link">#</a></h3>
+<p>The board named the controls it regards as the minimum for any use case at Medium or above, whatever else is tailored:
+- the register entry;
+- the risk class with its floors;
+- the off switch, tested;
+- held-out evaluation with recorded thresholds;
+- the control plane functions;
+- human approval of consequential actions;
+- pinned versions;
+- FIN-signed numbers;
+- one accountable role per decision.</p>
+<h3 id="35-outstanding-risks">3.5 Outstanding risks<a class="anchor" href="#35-outstanding-risks" title="Permanent link">#</a></h3>
+<ol>
+<li>Prompt injection through content the AI reads, only partly solvable.</li>
+<li>Platform capacity becoming the bottleneck.</li>
+<li>Stale evaluation sets.</li>
+<li>Law changing faster than layer 3.</li>
+<li>Unsanctioned use if the sanctioned route is slow.</li>
+<li>Workforce effects hidden in capacity language.</li>
+<li>The board approving its own standard without independent review.</li>
+</ol>
+<h3 id="36-required-improvements-for-the-next-version">3.6 Required improvements for the next version<a class="anchor" href="#36-required-improvements-for-the-next-version" title="Permanent link">#</a></h3>
+<ol>
+<li>Multi-agent coordination (AIA).</li>
+<li>A technology layer for each stack in use, with owners (EA).</li>
+<li>First-year data on gate time, Lite-path service, template use and governance cost (CH, AUD, FIN).</li>
+<li>An independent review of version 1.0 (AUD).</li>
+<li>An update for NIST's AI RMF successor once it's final (DG).</li>
+</ol>
+<h2 id="4-decision">4. Decision<a class="anchor" href="#4-decision" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Vote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1</td>
+<td>The red-team changes RT1–RT14</td>
+<td>As logged in Sitting 13</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>Adopt LIFT version 1.0 with the members' conditions as part of the decision</td>
+<td>16 approve (5 approve, 11 with conditions), 1 defer (SAL), 0 reject</td>
+</tr>
+</tbody>
+</table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../board/red-team/"><span class="k">&#8592; Previous</span>Sitting 13: the red team</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

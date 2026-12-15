@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sitting 12: one standard, many technologies · LIFT</title>
+<meta name="description" content="How LIFT stays one standard across Java, .NET, mainframe, Salesforce, ERP, monoliths and microservices: four layers that may add rules but never remove them, a waiver process with an expiry date, and the sixteen templates that make the standard usable on a real project.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/board/toolkit/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Sitting 12: one standard, many technologies · LIFT">
+<meta property="og:description" content="How LIFT stays one standard across Java, .NET, mainframe, Salesforce, ERP, monoliths and microservices: four layers that may add rules but never remove them, a waiver process with an expiry date, and the sixteen templates that make the standard usable on a real project.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/board/toolkit/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/">Standard</a></li>
+    <li><a class="link" href="../../board/" aria-current="page">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Board record</p><ol><li><a href="../../board/board-and-charter/">Sitting 1: the board and its charter</a></li><li><a href="../../board/first-deliberation/">Sitting 2: the first deliberation</a></li><li><a href="../../board/engineering-board/">Sitting 3: choosing the engineers</a></li><li><a href="../../board/what-adoption-means/">Sitting 4: what AI adoption means</a></li><li><a href="../../board/reference-architecture/">Sitting 5: the reference architecture</a></li><li><a href="../../board/lifecycle/">Sitting 6: the lifecycle and its gates</a></li><li><a href="../../board/engineering-standard/">Sitting 7: AI in engineering</a></li><li><a href="../../board/quality-and-security/">Sitting 8: quality, security and risk</a></li><li><a href="../../board/cicd-and-operations/">Sitting 9: AI-aware CI/CD and operations</a></li><li><a href="../../board/economics/">Sitting 10: what AI really costs and returns</a></li><li><a href="../../board/operating-model/">Sitting 11: who does what</a></li><li><a href="../../board/toolkit/" aria-current="page">Sitting 12: one standard, many technologies</a></li><li><a href="../../board/red-team/">Sitting 13: the red team</a></li><li><a href="../../board/final-decision/">Sitting 14: the final decision</a></li></ol><p class="k">On this page</p><ol><li><a href="#1-the-question">1. The question</a></li><li><a href="#2-four-layers">2. Four layers</a></li><li><a href="#3-the-toolkit">3. The toolkit</a></li><li><a href="#4-decisions">4. Decisions</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../board/">Board record</a> / Part K</p>
+    <h1>Sitting 12: one standard, many technologies</h1>
+    <p class="summary">How LIFT stays one standard across Java, .NET, mainframe, Salesforce, ERP, monoliths and microservices: four layers that may add rules but never remove them, a waiver process with an expiry date, and the sixteen templates that make the standard usable on a real project.</p>
+    <div class="md">
+<blockquote>
+<p><strong>About this record.</strong> The LIFT board is a <em>simulated</em> panel of constructed professional roles. This record is a structured argument, not the minutes of a real meeting.</p>
+</blockquote>
+<p><strong>Quorum check.</strong> 17 voting members present. SFTA, the Legacy Platform Specialist and INT attended as advisors. AUD observed.</p>
+<h2 id="1-the-question">1. The question<a class="anchor" href="#1-the-question" title="Permanent link">#</a></h2>
+<p>The prompt listed twelve kinds of application:
+- by language: Java, .NET, Python, PHP;
+- by platform: mainframe, Salesforce, SAP and other ERP;
+- by structure: monoliths, microservices, custom enterprise applications;
+- by hosting: cloud and on-premises.</p>
+<p>The question was how to serve all of them without writing twelve frameworks.</p>
+<p><strong>EA</strong> proposed the answer the board adopted, after one change from DEV:</p>
+<blockquote>
+<p>Most of what matters is the same everywhere: risk, gates, evaluation, the off switch, cost. What changes by technology is <em>how</em> you plug in, test and deploy. So write the common part once and let each technology add its own part, never subtract.</p>
+</blockquote>
+<p><strong>DEV's change:</strong> the technology layer must be written by people who work on that technology, not by the board. The board approves it, but it doesn't write it.</p>
+<h2 id="2-four-layers">2. Four layers<a class="anchor" href="#2-four-layers" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What it holds</th>
+<th>Who writes it</th>
+<th>Who approves it</th>
+<th>May it remove a rule from the layer above?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 · Universal mandatory standards</strong></td>
+<td>Taxonomy and floors; risk classes and controls; gates; evaluation rules; pipeline gates; the off switch; production action levels; the economics model; the RACI</td>
+<td>The board</td>
+<td>The board</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td><strong>2 · Technology-specific implementation standards</strong></td>
+<td>How layer 1 is met on a given stack: integration options, test approach, deployment constraints, platform features that count as controls</td>
+<td>Engineers who work on that stack, with the project-specific board member</td>
+<td>EA and APPSEC, then the board</td>
+<td><strong>No.</strong> It may add rules or show how one is met</td>
+</tr>
+<tr>
+<td><strong>3 · Industry-specific compliance extensions</strong></td>
+<td>Requirements from law, regulators and sector rules</td>
+<td>DG with legal counsel</td>
+<td>DG and the board</td>
+<td><strong>No.</strong> It may only add</td>
+</tr>
+<tr>
+<td><strong>4 · Project-specific adaptations</strong></td>
+<td>Thresholds, review cadences, optional template fields, local tools from the approved list</td>
+<td>The project (AO and BPO)</td>
+<td>The gate approver for the project's risk class</td>
+<td><strong>No.</strong> It may tighten or fill in, and anything looser needs a waiver</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Decision K1, 17–0.)</em></p>
+<h3 id="21-what-layer-2-covers-per-technology">2.1 What layer 2 covers per technology<a class="anchor" href="#21-what-layer-2-covers-per-technology" title="Permanent link">#</a></h3>
+<p>The board set the <strong>headings</strong> every technology standard must answer, so they can be compared:</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Heading</th>
+<th>Example questions</th>
+<th>Notes from the advisors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Integration</strong></td>
+<td>Which of patterns 1–3 are possible? Where are the APIs, events and replicas?</td>
+<td>Mainframe: often batch files and screen flows; replicas first. Salesforce: platform events and APIs; governor limits. ERP: vendor extension points before core changes. Microservices: events are usually already there.</td>
+</tr>
+<tr>
+<td><strong>Code assistance</strong></td>
+<td>Which tools support the language? What context file conventions apply?</td>
+<td>Older languages get weaker assistance; more weight on explanation checks with knowledge holders.</td>
+</tr>
+<tr>
+<td><strong>Testing</strong></td>
+<td>How are characterization tests and evaluation suites run?</td>
+<td>Mainframe: test environments are scarce; book them early. Salesforce: org-based test runs and coverage rules.</td>
+</tr>
+<tr>
+<td><strong>Deployment</strong></td>
+<td>How do prompts, models and permissions move through the pipeline?</td>
+<td>On-premises: model hosting and update control sit with the organization; provider-side updates don't apply. Cloud: pin versions (Sitting 9, H3).</td>
+</tr>
+<tr>
+<td><strong>Data residency</strong></td>
+<td>Where can data be processed?</td>
+<td>On-premises systems often carry rules that rule out some hosted models.</td>
+</tr>
+<tr>
+<td><strong>Platform AI features</strong></td>
+<td>Which built-in AI features exist, and which LIFT controls do they meet?</td>
+<td>Counted as the control plane only where they meet its functions (Sitting 5, D2).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-what-layer-3-adds">2.2 What layer 3 adds<a class="anchor" href="#22-what-layer-3-adds" title="Permanent link">#</a></h3>
+<p>DG gave examples of the kinds of extension expected, without claiming to list every law:
+- <strong>Where the EU AI Act applies:</strong> its high-risk obligations, with the dates set by the 2026 Digital Omnibus (Sitting 8, R1).
+- <strong>Financial services:</strong> supervisors' model risk management expectations, and record-keeping and outsourcing rules.
+- <strong>Health:</strong> health privacy law, for example HIPAA in the United States, and clinical safety rules where AI touches care.
+- <strong>Public sector:</strong> transparency, procurement and appeal rights for decisions about citizens.
+- <strong>Any sector:</strong> privacy law where personal data is processed, and accessibility law for user-facing changes.</p>
+<p><strong>Legal counsel's written note, recorded:</strong> layer 3 is maintained with counsel and reviewed whenever the law changes, not only at the annual review.</p>
+<h3 id="23-waivers">2.3 Waivers<a class="anchor" href="#23-waivers" title="Permanent link">#</a></h3>
+<p><strong>Decision K2</strong> <em>(16–1; SEC against, asking for no waivers at all on Critical)</em>:
+- A project that can't meet a mandatory rule asks for a <strong>waiver</strong>. The request states:
+  - the rule;
+  - the reason;
+  - the compensating control;
+  - the residual risk;
+  - an <strong>expiry date</strong> no later than the next G6 review.
+- <strong>Who approves:</strong>
+  - SEC and DG for Low and Medium;
+  - the board for High;
+  - the board plus the sponsor for Critical.
+- Waivers are listed in the register, and <strong>AUD reports the list to the board every quarter</strong>.
+- Waivers can't override a legal duty, the taxonomy floors or the off switch.</p>
+<p>SEC's dissent is recorded. The board kept waivers for Critical because a hard ban would push teams to argue their use case into a lower class instead.</p>
+<h2 id="3-the-toolkit">3. The toolkit<a class="anchor" href="#3-the-toolkit" title="Permanent link">#</a></h2>
+<p>The board adopted sixteen templates, one or more for each lifecycle stage <em>(decision K3, 17–0)</em>. Each has:
+- a <strong>purpose</strong>;
+- <strong>typed fields</strong>, each labeled Mandatory, Conditional or Optional;
+- <strong>instructions</strong>;
+- an <strong>illustrative completed example</strong> from one of three fictional organizations:
+  - <strong>Larkmere</strong>, a retailer with a storefront and a Salesforce service org;
+  - <strong>Corvalle Bank</strong>, with a deposit ledger written in COBOL in 1991;
+  - <strong>Velmora Public Services</strong>, a public agency.</p>
+<p>The field table in each template is the single source for its JSON Schema, so tools can read and check filled-in templates.</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Stage</th>
+<th>Templates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Look</strong></td>
+<td>1 Discovery · 2 Baseline</td>
+<td>1 Application discovery questionnaire · 2 Legacy application assessment checklist · 7 Data readiness assessment</td>
+</tr>
+<tr>
+<td><strong>Identify</strong></td>
+<td>3 Opportunities · 4 Prioritize</td>
+<td>3 AI opportunity identification form · 4 AI use case prioritization matrix · 5 AI risk assessment · 13 AI cost and ROI calculator</td>
+</tr>
+<tr>
+<td><strong>Fit</strong></td>
+<td>5 Design · 6 Proof · 7 Pilot</td>
+<td>6 AI architecture decision record · 11 AI test and evaluation strategy · 8 AI proof of concept evaluation · 9 AI pilot approval checklist</td>
+</tr>
+<tr>
+<td><strong>Tend</strong></td>
+<td>8 Readiness · 9 Deploy · 10 Monitor · 11 Retire</td>
+<td>10 AI production readiness checklist · 12 AI CI/CD governance checklist · 14 AI production monitoring checklist · 15 AI incident and rollback procedure · 16 AI continuous improvement review</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>DEV objected:</strong> "Sixteen forms is how a standard dies. People will fill them in to get past a gate and never read them again."</p>
+<p>The board's answers <em>(decision K4, 17–0)</em>:
+1. <strong>On the Lite path,</strong> templates 2, 7, 8 and 11 are optional, and the rest need only their mandatory fields.
+2. <strong>Fields already in the register</strong> are filled in from it automatically and aren't typed twice. <span class="label l-recommended">Recommended</span>
+3. <strong>Each template is read at a gate,</strong> by the approver, who records one sentence on what in it changed their view. If nothing ever does, the template is a candidate for removal at the annual review.</p>
+<h2 id="4-decisions">4. Decisions<a class="anchor" href="#4-decisions" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Vote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1</td>
+<td>Four layers; lower layers may add or fill in, never remove; technology layers written by practitioners</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>Waivers with compensating controls and an expiry date; never over a legal duty, floor or the off switch</td>
+<td>16–1 (SEC against for Critical)</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>Sixteen templates with typed fields, instructions and illustrative examples; schemas generated from the fields</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>K4</td>
+<td>Lighter templates on the Lite path; register auto-fill; templates that never change a decision are reviewed for removal</td>
+<td>17–0</td>
+</tr>
+</tbody>
+</table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../board/operating-model/"><span class="k">&#8592; Previous</span>Sitting 11: who does what</a><a class="next" href="../../board/red-team/"><span class="k">Next &#8594;</span>Sitting 13: the red team</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

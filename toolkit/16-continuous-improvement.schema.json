@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/lift-standard/toolkit/16-continuous-improvement.schema.json",
+  "title": "Template 16: AI continuous improvement review",
+  "description": "The periodic review that decides whether an AI use case is kept, changed, suspended or retired: results against the business case, quality and incidents, cost, people's experience, risk class still right, and the decision with its reasons.",
+  "type": "object",
+  "properties": {
+    "period": {
+      "title": "Review period",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "outcomes": {
+      "title": "Outcomes against the business case",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Each success metric: baseline, target, actual (Mandatory)"
+    },
+    "economics": {
+      "title": "Economics update",
+      "type": "string",
+      "description": "Template 13 with production data (Mandatory)"
+    },
+    "quality": {
+      "title": "Quality and incidents",
+      "type": "string",
+      "description": "From Template 14 and Template 15 (Mandatory)"
+    },
+    "people": {
+      "title": "Users' experience",
+      "type": "string",
+      "description": "Feedback, trust signals, workload effects (Mandatory)"
+    },
+    "risk_recheck": {
+      "title": "Risk class still right",
+      "type": "boolean",
+      "description": "Template 5 revisited (Mandatory)"
+    },
+    "waivers": {
+      "title": "Open waivers",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Mandatory if any exist; each renewed or closed (Conditional)"
+    },
+    "changes": {
+      "title": "Changes since the last review",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Prompts, models, tools, data, with their evaluations (Mandatory)"
+    },
+    "improvements": {
+      "title": "Improvement options",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Including \"less AI\" where a rule now does the job (Mandatory)"
+    },
+    "decision": {
+      "title": "Decision",
+      "type": "string",
+      "enum": [
+        "keep",
+        "modify",
+        "suspend",
+        "retire"
+      ],
+      "description": "(Mandatory)"
+    },
+    "reasons": {
+      "title": "Reasons",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "next_review": {
+      "title": "Next review",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "approvers": {
+      "title": "Approved by",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "(Mandatory)"
+    }
+  },
+  "required": [
+    "period",
+    "outcomes",
+    "economics",
+    "quality",
+    "people",
+    "risk_recheck",
+    "changes",
+    "improvements",
+    "decision",
+    "reasons",
+    "next_review",
+    "approvers"
+  ],
+  "additionalProperties": false
+}

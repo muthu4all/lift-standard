@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The adoption lifecycle · LIFT</title>
+<meta name="description" content="Eleven stages in four phases, six gates with approvers by risk class, the Lite path with its service target and audit, mandatory risk gates before ranking, and the triggers that modify, suspend or roll back an AI feature.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/standard/lifecycle/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="The adoption lifecycle · LIFT">
+<meta property="og:description" content="Eleven stages in four phases, six gates with approvers by risk class, the Lite path with its service target and audit, mandatory risk gates before ranking, and the triggers that modify, suspend or roll back an AI feature.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/standard/lifecycle/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/" aria-current="page">Standard</a></li>
+    <li><a class="link" href="../../board/">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Standard</p><ol><li><a href="../../standard/foundations/">Foundations</a></li><li><a href="../../standard/taxonomy/">Definitions and taxonomy</a></li><li><a href="../../standard/governance/">Governance</a></li><li><a href="../../standard/maturity-and-assessment/">Maturity, assessment and prioritization</a></li><li><a href="../../standard/architecture/">Reference architecture and integration patterns</a></li><li><a href="../../standard/lifecycle/" aria-current="page">The adoption lifecycle</a></li><li><a href="../../standard/engineering-quality-security/">Engineering, quality and security</a></li><li><a href="../../standard/delivery-and-operations/">Delivery and operations</a></li><li><a href="../../standard/economics-and-organization/">Economics and organization</a></li><li><a href="../../standard/roadmap-and-close/">Roadmap, improvement and the board&#x27;s recommendation</a></li><li><a href="../../standard/appendices/">Appendices</a></li></ol><p class="k">On this page</p><ol><li><a href="#17-standard-ai-adoption-lifecycle">17. Standard AI adoption lifecycle</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../standard/">Standard</a> / §17</p>
+    <h1>The adoption lifecycle</h1>
+    <p class="summary">Eleven stages in four phases, six gates with approvers by risk class, the Lite path with its service target and audit, mandatory risk gates before ranking, and the triggers that modify, suspend or roll back an AI feature.</p>
+    <div class="md">
+<h2 id="17-standard-ai-adoption-lifecycle">17. Standard AI adoption lifecycle<a class="anchor" href="#17-standard-ai-adoption-lifecycle" title="Permanent link">#</a></h2>
+<figure class="figure"><div class="canvas"><svg viewBox="0 0 900 560" role="img" aria-label="The LIFT lifecycle: eleven stages in four phase rows, Look, Identify, Fit and Tend, with gates G1 to G5 between them and a periodic gate G6 that sends a use case back to design or on to retirement" xmlns="http://www.w3.org/2000/svg"><text x="20" y="34" font-size="24" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Eleven stages. Six gates. Weight follows risk.</text><text x="20" y="120" font-size="44" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">L</text><rect x="84" y="70" width="164" height="76" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="98" y="100" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">1</text><text x="98" y="130" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Discovery</text><path d="M250 108 L279 108" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M279 108 L268.2 113.2 L268.2 102.8 Z" style="fill:var(--ink-2)"/><rect x="282" y="70" width="164" height="76" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="296" y="100" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">2</text><text x="296" y="130" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Baseline</text><path d="M448 108 L458 108" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M476 91 L493 108 L476 125 L459 108 Z" style="fill:var(--amber);stroke:var(--amber-ink)" stroke-width="1.5"/><text x="476" y="85" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--amber-ink);font-family:var(--f-mono)">G1</text><path d="M476 125 L476 167 L124 167 L124 184" fill="none" style="stroke:var(--ink-2)" stroke-width="2.5"/><path d="M124 172 L124 186" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M124 186 L118.8 175.2 L129.2 175.2 Z" style="fill:var(--ink-2)"/><text x="20" y="238" font-size="44" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">I</text><rect x="84" y="188" width="164" height="76" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="98" y="218" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">3</text><text x="98" y="248" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Opportunities</text><path d="M250 226 L279 226" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M279 226 L268.2 231.2 L268.2 220.8 Z" style="fill:var(--ink-2)"/><rect x="282" y="188" width="164" height="76" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="296" y="218" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">4</text><text x="296" y="248" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Prioritize</text><path d="M448 226 L458 226" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M476 209 L493 226 L476 243 L459 226 Z" style="fill:var(--amber);stroke:var(--amber-ink)" stroke-width="1.5"/><text x="476" y="203" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--amber-ink);font-family:var(--f-mono)">G2</text><path d="M476 243 L476 285 L124 285 L124 302" fill="none" style="stroke:var(--ink-2)" stroke-width="2.5"/><path d="M124 290 L124 304" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M124 304 L118.8 293.2 L129.2 293.2 Z" style="fill:var(--ink-2)"/><text x="20" y="356" font-size="44" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">F</text><rect x="84" y="306" width="164" height="76" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="98" y="336" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">5</text><text x="98" y="366" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Design</text><path d="M250 344 L279 344" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M279 344 L268.2 349.2 L268.2 338.8 Z" style="fill:var(--ink-2)"/><rect x="282" y="306" width="164" height="76" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="296" y="336" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">6</text><text x="296" y="366" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Proof</text><path d="M463.0 327 L480.0 344 L463.0 361 L446.0 344 Z" style="fill:var(--amber);stroke:var(--amber-ink)" stroke-width="1.5"/><text x="463.0" y="321" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--amber-ink);font-family:var(--f-mono)">G3</text><rect x="480" y="306" width="164" height="76" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="494" y="336" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">7</text><text x="494" y="366" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Pilot</text><path d="M646 344 L656 344" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M674 327 L691 344 L674 361 L657 344 Z" style="fill:var(--amber);stroke:var(--amber-ink)" stroke-width="1.5"/><text x="674" y="321" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--amber-ink);font-family:var(--f-mono)">G4</text><path d="M674 361 L674 403 L124 403 L124 420" fill="none" style="stroke:var(--ink-2)" stroke-width="2.5"/><path d="M124 408 L124 422" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M124 422 L118.8 411.2 L129.2 411.2 Z" style="fill:var(--ink-2)"/><text x="20" y="474" font-size="44" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">T</text><rect x="84" y="424" width="164" height="76" rx="10" style="fill:var(--sheet);stroke:var(--acc)" stroke-width="2"/><text x="98" y="454" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">8</text><text x="98" y="484" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Readiness</text><path d="M265.0 445 L282.0 462 L265.0 479 L248.0 462 Z" style="fill:var(--amber);stroke:var(--amber-ink)" stroke-width="1.5"/><text x="265.0" y="439" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--amber-ink);font-family:var(--f-mono)">G5</text><rect x="282" y="424" width="164" height="76" rx="10" style="fill:var(--sheet);stroke:var(--acc)" stroke-width="2"/><text x="296" y="454" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">9</text><text x="296" y="484" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Deploy</text><path d="M448 462 L477 462" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M477 462 L466.2 467.2 L466.2 456.8 Z" style="fill:var(--ink-2)"/><rect x="480" y="424" width="164" height="76" rx="10" style="fill:var(--sheet);stroke:var(--acc)" stroke-width="2"/><text x="494" y="454" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">10</text><text x="494" y="484" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Monitor</text><path d="M646 462 L675 462" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M675 462 L664.2 467.2 L664.2 456.8 Z" style="fill:var(--ink-2)"/><rect x="678" y="424" width="164" height="76" rx="10" style="fill:var(--sheet);stroke:var(--acc)" stroke-width="2"/><text x="692" y="454" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">11</text><text x="692" y="484" font-size="19" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">Retire</text><path d="M562 502 L562 528" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M562 528 L556.8 517.2 L567.2 517.2 Z" style="fill:var(--ink-2)"/><path d="M562 531 L579 548 L562 565 L545 548 Z" style="fill:var(--amber);stroke:var(--amber-ink)" stroke-width="1.5"/><text x="562" y="525" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--amber-ink);font-family:var(--f-mono)"></text><text x="538" y="555" font-size="17" font-weight="700" text-anchor="end" style="fill:var(--amber-ink);font-family:var(--f-mono)">G6</text><text x="590" y="544" font-size="18" font-weight="650" text-anchor="start" style="fill:var(--amber-ink);font-family:var(--f-sans)">at every review:</text><text x="590" y="566" font-size="18" font-weight="650" text-anchor="start" style="fill:var(--amber-ink);font-family:var(--f-sans)">keep · back to 5 · suspend · 11</text></svg></div><figcaption>The LIFT lifecycle. Amber diamonds are gates; who approves each depends on the risk class.</figcaption></figure>
+<h3 id="171-stages">17.1 Stages<a class="anchor" href="#171-stages" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Stage</th>
+<th>Output</th>
+<th>Template</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Look</strong></td>
+<td>1 Discovery</td>
+<td>Application profile (with knowledge recovery where undocumented)</td>
+<td>1, 7</td>
+</tr>
+<tr>
+<td></td>
+<td>2 Baseline</td>
+<td>Baseline with definitions; integration facts</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Identify</strong></td>
+<td>3 Opportunities</td>
+<td>Opportunity forms</td>
+<td>3</td>
+</tr>
+<tr>
+<td></td>
+<td>4 Prioritize</td>
+<td>Risk classes; prioritized roadmap</td>
+<td>4, 5, 13</td>
+</tr>
+<tr>
+<td><strong>Fit</strong></td>
+<td>5 Design</td>
+<td>Architecture decisions; test and evaluation strategy; thresholds recorded</td>
+<td>6, 11</td>
+</tr>
+<tr>
+<td></td>
+<td>6 Proof</td>
+<td>Proof of concept evaluation against pre-written criteria</td>
+<td>8</td>
+</tr>
+<tr>
+<td></td>
+<td>7 Pilot</td>
+<td>Pilot validation report against the baseline and a comparison group where possible</td>
+<td>9</td>
+</tr>
+<tr>
+<td><strong>Tend</strong></td>
+<td>8 Readiness</td>
+<td>Readiness checklist; OPS acceptance</td>
+<td>10, 12</td>
+</tr>
+<tr>
+<td></td>
+<td>9 Deploy</td>
+<td>Staged rollout; release record</td>
+<td>12</td>
+</tr>
+<tr>
+<td></td>
+<td>10 Monitor</td>
+<td>Monitoring; periodic review</td>
+<td>14, 15, 16</td>
+</tr>
+<tr>
+<td></td>
+<td>11 Retire</td>
+<td>Data deleted, credentials revoked, legacy path confirmed</td>
+<td>16</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each stage is defined in full, with objective, entry criteria, activities, roles, tools, inputs, outputs, acceptance criteria, risks, approval and exit criteria, in <a href="../../board/lifecycle/">Sitting 6</a>. That definition is part of this standard. <span class="label l-mandatory">Mandatory</span></p>
+<h3 id="172-gates">17.2 Gates<a class="anchor" href="#172-gates" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>After</th>
+<th>Question</th>
+<th>Low</th>
+<th>Medium</th>
+<th>High</th>
+<th>Critical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>G1</strong></td>
+<td>2</td>
+<td>Do we know this application and its numbers?</td>
+<td>AO</td>
+<td>AO + QA</td>
+<td>AO + QA</td>
+<td>AO + QA</td>
+</tr>
+<tr>
+<td><strong>G2</strong></td>
+<td>4</td>
+<td>Worth doing, and is the class right?</td>
+<td>Standing approver</td>
+<td>Board (majority)</td>
+<td>Board (⅔, no hold)</td>
+<td>Board (⅔, no hold) + sponsor</td>
+</tr>
+<tr>
+<td><strong>G3</strong></td>
+<td>6</td>
+<td>Did the proof meet its criteria within its ceiling?</td>
+<td>UCO + QA</td>
+<td>UCO + QA + AIA</td>
+<td>Board (⅔)</td>
+<td>Board (⅔) + sponsor</td>
+</tr>
+<tr>
+<td><strong>G4</strong></td>
+<td>7</td>
+<td>Real benefit, acceptable failures, accepted by users?</td>
+<td>UCO + QA</td>
+<td>Board (majority)</td>
+<td>Board (⅔, no hold)</td>
+<td>Board (⅔, no hold) + sponsor</td>
+</tr>
+<tr>
+<td><strong>G5</strong></td>
+<td>8</td>
+<td>Ready, and will OPS run it?</td>
+<td>Checklist + OPS</td>
+<td>OPS + QA + APPSEC</td>
+<td>Board (⅔) + OPS acceptance</td>
+<td>Board (⅔) + OPS acceptance + sponsor</td>
+</tr>
+<tr>
+<td><strong>G6</strong></td>
+<td>10, periodic</td>
+<td>Keep, modify, suspend or retire?</td>
+<td>UCO</td>
+<td>UCO + FIN</td>
+<td>Board (or sub-group, §10.5)</td>
+<td>Board + sponsor</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every gate decision goes in the decision log with its evidence. A use case may move back a gate at any time. <span class="label l-mandatory">Mandatory</span></p>
+<h3 id="173-the-lite-path">17.3 The Lite path<a class="anchor" href="#173-the-lite-path" title="Permanent link">#</a></h3>
+<p>A use case takes the Lite path only if <strong>all six</strong> hold: risk class Low; autonomy A0–A2; data D0–D2 (with approved-tool terms that exclude training on the organization's data and state where data is held); people impact N0; an approved tool or pre-approved pattern; no writes to a system of record. <span class="label l-mandatory">Mandatory</span></p>
+<p>On the Lite path, stages 1–2 are one page, 3–4 one form, stage 5 picks a pre-approved pattern, stage 6 is skipped, stage 7 is a time-boxed measured pilot, 8–9 a checklist, and stage 10 a monthly look at usage, cost and one quality signal. Templates 2, 7, 8 and 11 are optional, the rest need only mandatory fields. <strong>The checks don't change; only the paperwork does.</strong></p>
+<ul>
+<li><strong>Service target.</strong> Lite-path decisions are made within a service target the organization sets and reports quarterly; when it's missed, the case moves to the next standing approver automatically. <span class="label l-mandatory">Mandatory</span> <em>(RT2.)</em></li>
+<li><strong>Audit.</strong> QA audits a random sample of Lite-path cases each quarter and reports the findings. <span class="label l-mandatory">Mandatory</span> <em>(RT2.)</em></li>
+<li>If any condition stops holding, the use case leaves the Lite path at the next gate.</li>
+</ul>
+<p><em>Dissent: SEC holds that D2 (source code) should be excluded from the Lite path.</em></p>
+<h3 id="174-risk-gates-before-ranking">17.4 Risk gates before ranking<a class="anchor" href="#174-risk-gates-before-ranking" title="Permanent link">#</a></h3>
+<p>The five risk gates in §14 are applied before any candidate is scored at stage 4. <span class="label l-mandatory">Mandatory</span></p>
+<h3 id="175-modify-suspend-or-roll-back">17.5 Modify, suspend or roll back<a class="anchor" href="#175-modify-suspend-or-roll-back" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A quality measure below its G4 threshold</td>
+<td>Modify; suspend if it doesn't recover by the set date</td>
+</tr>
+<tr>
+<td>A security event involving the AI component</td>
+<td>Suspend at once; board review within 5 working days</td>
+</tr>
+<tr>
+<td>Cost per successful task above the G4 ceiling, or the hard budget ceiling reached</td>
+<td>Automatic degrade at the ceiling (§23.4); modify; FIN decides on suspension</td>
+</tr>
+<tr>
+<td>A model, prompt, tool or permission change fails re-evaluation</td>
+<td>Roll back to the last passing version</td>
+</tr>
+<tr>
+<td>Benefit absent at the G4 checkpoint</td>
+<td>Redesign or retire</td>
+</tr>
+<tr>
+<td>N2 outcomes overturned on contest above the G4 rate</td>
+<td>Suspend the autonomy step; return to A2 or lower</td>
+</tr>
+<tr>
+<td>The provider discontinues, deprecates or materially changes a model, or it becomes unavailable</td>
+<td>Fail to degrade or off; re-evaluate the replacement; fall back if it fails (RT5)</td>
+</tr>
+</tbody>
+</table></div>
+    </div>
+    <div class="downloads"><b>The whole standard in one file</b><a href="../../LIFT-standard-1.0.md" download>Markdown, LIFT 1.0</a></div><nav class="pager" aria-label="Previous and next"><a class="prev" href="../../standard/architecture/"><span class="k">&#8592; Previous</span>Reference architecture and integration patterns</a><a class="next" href="../../standard/engineering-quality-security/"><span class="k">Next &#8594;</span>Engineering, quality and security</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

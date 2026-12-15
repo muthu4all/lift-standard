@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maturity, assessment and prioritization · LIFT</title>
+<meta name="description" content="The six-level maturity model with evidence-only criteria, how to assess a legacy application and its baseline, how to identify AI opportunities, and how to prioritize them with five risk gates before any scoring.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/standard/maturity-and-assessment/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Maturity, assessment and prioritization · LIFT">
+<meta property="og:description" content="The six-level maturity model with evidence-only criteria, how to assess a legacy application and its baseline, how to identify AI opportunities, and how to prioritize them with five risk gates before any scoring.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/standard/maturity-and-assessment/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/standard.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/" aria-current="page">Standard</a></li>
+    <li><a class="link" href="../../board/">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Standard</p><ol><li><a href="../../standard/foundations/">Foundations</a></li><li><a href="../../standard/taxonomy/">Definitions and taxonomy</a></li><li><a href="../../standard/governance/">Governance</a></li><li><a href="../../standard/maturity-and-assessment/" aria-current="page">Maturity, assessment and prioritization</a></li><li><a href="../../standard/architecture/">Reference architecture and integration patterns</a></li><li><a href="../../standard/lifecycle/">The adoption lifecycle</a></li><li><a href="../../standard/engineering-quality-security/">Engineering, quality and security</a></li><li><a href="../../standard/delivery-and-operations/">Delivery and operations</a></li><li><a href="../../standard/economics-and-organization/">Economics and organization</a></li><li><a href="../../standard/roadmap-and-close/">Roadmap, improvement and the board&#x27;s recommendation</a></li><li><a href="../../standard/appendices/">Appendices</a></li></ol><p class="k">On this page</p><ol><li><a href="#11-enterprise-ai-adoption-maturity-model">11. Enterprise AI adoption maturity model</a></li><li><a href="#12-legacy-application-assessment-framework">12. Legacy application assessment framework</a></li><li><a href="#13-ai-opportunity-identification">13. AI opportunity identification</a></li><li><a href="#14-ai-use-case-prioritization">14. AI use case prioritization</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../standard/">Standard</a> / §11–14</p>
+    <h1>Maturity, assessment and prioritization</h1>
+    <p class="summary">The six-level maturity model with evidence-only criteria, how to assess a legacy application and its baseline, how to identify AI opportunities, and how to prioritize them with five risk gates before any scoring.</p>
+    <div class="md">
+<h2 id="11-enterprise-ai-adoption-maturity-model">11. Enterprise AI adoption maturity model<a class="anchor" href="#11-enterprise-ai-adoption-maturity-model" title="Permanent link">#</a></h2>
+<figure class="figure"><div class="canvas"><svg viewBox="0 0 900 600" role="img" aria-label="The LIFT maturity model: six levels from 0 Unmanaged to 5 Self-correcting, each with the evidence needed to claim it" xmlns="http://www.w3.org/2000/svg"><text x="20" y="34" font-size="24" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Maturity rewards evidence,</text><text x="20" y="64" font-size="24" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">not the amount of AI in use.</text><rect x="20" y="300" width="132" height="240" rx="10" style="fill:var(--red-soft);stroke:var(--red)" stroke-width="2"/><text x="34" y="346" font-size="40" font-weight="700" text-anchor="start" style="fill:var(--red);font-family:var(--f-serif)">0</text><text x="34" y="380" font-size="21" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Unmanaged</text><text x="34" y="420" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">AI in use,</text><text x="34" y="444" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">nobody knows</text><text x="34" y="468" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">where</text><rect x="164" y="254" width="132" height="286" rx="10" style="fill:var(--gray-soft);stroke:var(--gray)" stroke-width="2"/><text x="178" y="300" font-size="40" font-weight="700" text-anchor="start" style="fill:var(--gray);font-family:var(--f-serif)">1</text><text x="178" y="334" font-size="21" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Sanctioned</text><text x="178" y="374" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">approved</text><text x="178" y="398" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">tools, data</text><text x="178" y="422" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">rules, a</text><text x="178" y="446" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">register</text><rect x="308" y="208" width="132" height="332" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="322" y="254" font-size="40" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">2</text><text x="322" y="288" font-size="21" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Measured</text><text x="322" y="328" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">one use case</text><text x="322" y="352" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">measured</text><text x="322" y="376" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">against its</text><text x="322" y="400" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">baseline</text><rect x="452" y="162" width="132" height="378" rx="10" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="466" y="208" font-size="40" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">3</text><text x="466" y="242" font-size="21" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Repeatable</text><text x="466" y="282" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">shared control</text><text x="466" y="306" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">plane and</text><text x="466" y="330" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">CI/CD gates</text><rect x="596" y="116" width="132" height="424" rx="10" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="610" y="162" font-size="40" font-weight="700" text-anchor="start" style="fill:var(--amber);font-family:var(--f-serif)">4</text><text x="610" y="196" font-size="21" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Governed</text><text x="610" y="222" font-size="21" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">autonomy</text><text x="610" y="262" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">off switch and</text><text x="610" y="286" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">reviewers</text><text x="610" y="310" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">tested</text><rect x="740" y="70" width="132" height="470" rx="10" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="754" y="116" font-size="40" font-weight="700" text-anchor="start" style="fill:var(--amber);font-family:var(--f-serif)">5</text><text x="754" y="150" font-size="21" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Self-</text><text x="754" y="176" font-size="21" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">correcting</text><text x="754" y="216" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">re-evaluation</text><text x="754" y="240" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">and stop rules</text><text x="754" y="264" font-size="17" font-weight="400" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">run</text><text x="20" y="580" font-size="19" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">Claimed only with evidence. An organization can fall back a rung.</text></svg></div><figcaption>The LIFT maturity model. Amber marks the levels where AI acts on its own under tested controls.</figcaption></figure>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>Means</th>
+<th>Claimed when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong></td>
+<td>Unmanaged</td>
+<td>AI is used, or may be, without inventory, rules or owners</td>
+<td>(starting point)</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>Sanctioned</td>
+<td>People use approved tools under written rules</td>
+<td>An approved tools list with an owner; data rules by class; a register; disclosure and review rules for engineering; an amnesty for existing use has run</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Measured</td>
+<td>At least one use case went through the gates and was measured</td>
+<td>A use case through stage 10 with a benefit report against its baseline, signed by FIN</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Repeatable</td>
+<td>AI in several activities across several applications on shared foundations</td>
+<td>A shared control plane; shared evaluation suites; <strong>evaluation runs automatically in the pipeline for every change kind</strong> (RT14); costs tagged per use case</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>Governed autonomy</td>
+<td>AI acts (A3+) where justified, under tested controls</td>
+<td>Every A3/A4 use case has a tested off switch, tested reviewers, a second key for irreversible actions, and a track record approved at a gate</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>Self-correcting</td>
+<td>The portfolio is managed by evidence and the standard improves from it</td>
+<td>Changes trigger re-evaluation automatically; stop rules run; the portfolio is reviewed on evidence. <span class="label l-optional">Optional</span> (RT11)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rules:</strong> <span class="label l-mandatory">Mandatory</span>
+1. A level is claimed only with its evidence, and only for the scope where the evidence exists.
+2. There are no level targets by date.
+3. An organization can fall back a level when evidence lapses.
+4. Levels describe capability, not the amount of AI in use.</p>
+<p><em>Why: <a href="../../board/what-adoption-means/">Sitting 4</a> and <a href="../../board/red-team/">Sitting 13</a>.</em></p>
+<h2 id="12-legacy-application-assessment-framework">12. Legacy application assessment framework<a class="anchor" href="#12-legacy-application-assessment-framework" title="Permanent link">#</a></h2>
+<p>Before any AI proposal for an application:
+1. <strong>Discovery</strong> (Template 1): purpose, owners, users, technology, every interface including batch, data classes, change process, documentation, knowledge holders, known problems, regulatory scope. <span class="label l-mandatory">Mandatory</span>
+2. <strong>Baseline</strong> (Template 2): change lead time, deployment frequency, change fail rate, failed-deployment recovery time (the DORA delivery measures), incidents, defects, test automation, maintenance cost, and the business process metrics for P and O use cases, over at least one full business cycle, with each definition written beside its number. <span class="label l-mandatory">Mandatory</span>
+3. <strong>Integration facts:</strong> APIs, events, replicas, batch, test environments and which patterns (§16) are possible. <span class="label l-mandatory">Mandatory</span>
+4. <strong>Data readiness</strong> (Template 7) for any use case that reads organizational data. <span class="label l-conditional">Conditional</span></p>
+<p><strong>Undocumented applications.</strong> Where documentation is missing or outdated, stage 1 includes <strong>knowledge recovery</strong>: AI may explain the code at A0, a knowledge holder (or, failing that, two engineers independently) confirms a sample, and characterization tests are written before any change. If no knowledge holder exists, the likelihood in the risk assessment is raised one step for any use case that changes the application. <span class="label l-mandatory">Mandatory</span> <em>(RT6.)</em></p>
+<p>G1 passes when the application and its numbers are known well enough to change it.</p>
+<h2 id="13-ai-opportunity-identification">13. AI opportunity identification<a class="anchor" href="#13-ai-opportunity-identification" title="Permanent link">#</a></h2>
+<p>Each opportunity is described on one form (Template 3): the problem in business terms with baseline numbers, placement, what the AI would do, proposed autonomy, data classes, people impact, <strong>why AI and not a rule, search or script</strong>, success metrics with baselines, and the expected kind of benefit. <span class="label l-mandatory">Mandatory</span></p>
+<p>Rules:
+1. Write the problem first. A weak problem stops here.
+2. Name the non-AI alternative honestly.
+3. Propose the lowest autonomy that delivers the benefit.
+4. Workforce effects are stated plainly and bring in PPL. <span class="label l-conditional">Conditional</span>
+5. Ideas without a measurable outcome may be kept with an "idea" status outside the register; they can't be prioritized until they have one.</p>
+<h2 id="14-ai-use-case-prioritization">14. AI use case prioritization<a class="anchor" href="#14-ai-use-case-prioritization" title="Permanent link">#</a></h2>
+<figure class="figure"><div class="canvas"><svg viewBox="0 0 900 560" role="img" aria-label="Prioritization matrix: five risk gates must all pass before an idea is scored; scored ideas are placed by value and feasibility into four quadrants, do first, prepare then do, quick help, and drop or park" xmlns="http://www.w3.org/2000/svg"><text x="20" y="34" font-size="24" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Five gates first. Then score.</text><rect x="20" y="64" width="230" height="56" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="36" y="99" font-size="18" font-weight="600" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">1  Named owner</text><rect x="20" y="134" width="230" height="56" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="36" y="169" font-size="18" font-weight="600" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">2  Data allowed</text><rect x="20" y="204" width="230" height="56" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="36" y="239" font-size="18" font-weight="600" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">3  Within appetite</text><rect x="20" y="274" width="230" height="56" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="36" y="309" font-size="18" font-weight="600" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">4  Floors applied</text><rect x="20" y="344" width="230" height="56" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="36" y="379" font-size="18" font-weight="600" text-anchor="start" style="fill:var(--ink);font-family:var(--f-sans)">5  No better non-AI way</text><text x="20" y="440" font-size="18" font-weight="650" text-anchor="start" style="fill:var(--red);font-family:var(--f-sans)">Any “no”: prepare or reject.</text><text x="20" y="466" font-size="18" font-weight="650" text-anchor="start" style="fill:var(--red);font-family:var(--f-sans)">Not scored at all.</text><text x="20" y="500" font-size="17" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">LM-03 stopped at gate 3.</text><path d="M256 240 L300 240" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M300 240 L289.2 245.2 L289.2 234.8 Z" style="fill:var(--ink-2)"/><rect x="343.0" y="67.0" width="254.0" height="194.0" rx="10" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="358.0" y="98.0" font-size="20" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Prepare, then do</text><rect x="603.0" y="67.0" width="254.0" height="194.0" rx="10" style="fill:var(--acc-soft);stroke:var(--rule-2)" stroke-width="2"/><text x="618.0" y="98.0" font-size="20" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Do first</text><rect x="343.0" y="267.0" width="254.0" height="194.0" rx="10" style="fill:var(--sheet-2);stroke:var(--rule-2)" stroke-width="2"/><text x="358.0" y="298.0" font-size="20" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Drop or park</text><rect x="603.0" y="267.0" width="254.0" height="194.0" rx="10" style="fill:var(--amber-soft);stroke:var(--rule-2)" stroke-width="2"/><text x="618.0" y="298.0" font-size="20" font-weight="650" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Quick help</text><circle cx="756.0" cy="160.0" r="10" style="fill:var(--acc)"/><text x="772.0" y="166.0" font-size="16" font-weight="700" text-anchor="start" style="fill:var(--ink);font-family:var(--f-mono)">LM-07</text><circle cx="714.4" cy="224.0" r="10" style="fill:var(--acc)"/><text x="730.4" y="230.0" font-size="16" font-weight="700" text-anchor="start" style="fill:var(--ink);font-family:var(--f-mono)">LM-11</text><text x="600.0" y="494" font-size="18" font-weight="650" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-sans)">Feasibility →</text><text transform="translate(328 294.0) rotate(-90)" font-size="18" font-weight="650" style="fill:var(--ink-2);font-family:var(--f-sans)">Value →</text><text x="20" y="548" font-size="18" font-weight="500" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-sans)">Risk class doesn&#x27;t move a dot. It sets the controls and who approves.</text></svg></div><figcaption>Ideas are scored only after they pass the five risk gates. The dots are the illustrative Larkmere examples in Template 4.</figcaption></figure>
+<p><strong>Five risk gates come first.</strong> A candidate is scored only if it passes all five: <span class="label l-mandatory">Mandatory</span>
+1. a named use-case owner;
+2. DG allows its data use;
+3. its risk class is within the organization's appetite for the application;
+4. any floor that applies has set its class;
+5. no non-AI alternative gives most of the benefit for much less cost or risk.</p>
+<p><strong>Then score</strong> value and feasibility from 1 to 5, each with a written reason, in one session with the other candidates (Template 4). Value draws on the cost and ROI estimate (Template 13). Feasibility covers data readiness, integration pattern, skills and time. Risk class doesn't change the score; it changes controls and approvers.</p>
+<p>The output is a <strong>prioritized AI adoption roadmap</strong> for the application, approved at G2.</p>
+<p><em>Why: <a href="../../board/lifecycle/">Sitting 6</a>.</em></p>
+    </div>
+    <div class="downloads"><b>The whole standard in one file</b><a href="../../LIFT-standard-1.0.md" download>Markdown, LIFT 1.0</a></div><nav class="pager" aria-label="Previous and next"><a class="prev" href="../../standard/governance/"><span class="k">&#8592; Previous</span>Governance</a><a class="next" href="../../standard/architecture/"><span class="k">Next &#8594;</span>Reference architecture and integration patterns</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

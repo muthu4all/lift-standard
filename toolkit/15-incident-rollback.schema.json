@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/lift-standard/toolkit/15-incident-rollback.schema.json",
+  "title": "Template 15: AI incident and rollback procedure",
+  "description": "What happens when an AI feature misbehaves: how it's detected and classified, when to degrade or switch it off, how pending actions are held, how to roll back to the pinned version, who is told, and how the cause is found without blaming the flag.",
+  "type": "object",
+  "properties": {
+    "opp_id": {
+      "title": "Use case ID",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "detected": {
+      "title": "Detected by and when",
+      "type": "string",
+      "description": "Alert, sample, complaint, user report (Mandatory)"
+    },
+    "kind": {
+      "title": "Kind",
+      "type": "string",
+      "enum": [
+        "quality",
+        "security",
+        "cost",
+        "availability",
+        "fairness",
+        "legal"
+      ],
+      "description": "(Mandatory)"
+    },
+    "severity": {
+      "title": "Severity",
+      "type": "string",
+      "enum": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "description": "The organization's own scale (Mandatory)"
+    },
+    "switch_position": {
+      "title": "Off switch position set",
+      "type": "string",
+      "enum": [
+        "on",
+        "degrade",
+        "off"
+      ],
+      "description": "With the time and who set it (Mandatory)"
+    },
+    "pending_actions": {
+      "title": "Pending AI actions",
+      "type": "string",
+      "description": "Mandatory for A3 and above: held, listed, decided by a person (Conditional)"
+    },
+    "rollback": {
+      "title": "Rollback",
+      "type": "string",
+      "description": "What was rolled back (prompt, model, tool, index), to which version, when (Mandatory)"
+    },
+    "legacy_ok": {
+      "title": "Legacy path confirmed working",
+      "type": "boolean",
+      "description": "(Mandatory)"
+    },
+    "affected": {
+      "title": "Who and what was affected",
+      "type": "string",
+      "description": "Customers, records, decisions; with counts (Mandatory)"
+    },
+    "remedy": {
+      "title": "Remedy for those affected",
+      "type": "string",
+      "description": "Mandatory where people or records were affected (Conditional)"
+    },
+    "notified": {
+      "title": "Who was told",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Internal, regulators, customers, where required (Mandatory)"
+    },
+    "cause": {
+      "title": "Cause",
+      "type": "string",
+      "description": "Found in a blameless review (Mandatory)"
+    },
+    "actions": {
+      "title": "Follow-up actions",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "With owners and dates (Mandatory)"
+    },
+    "reenable": {
+      "title": "Re-enable decision",
+      "type": "string",
+      "description": "Who decided, on what evidence (Sitting 8, R3 rule 6) (Mandatory)"
+    },
+    "cost": {
+      "title": "Cost of the incident",
+      "type": "number",
+      "description": "Formula 9, actual (Mandatory)"
+    }
+  },
+  "required": [
+    "opp_id",
+    "detected",
+    "kind",
+    "severity",
+    "switch_position",
+    "rollback",
+    "legacy_ok",
+    "affected",
+    "notified",
+    "cause",
+    "actions",
+    "reenable",
+    "cost"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/lift-standard/toolkit/10-production-readiness.schema.json",
+  "title": "Template 10: AI production readiness checklist",
+  "description": "The checklist operations signs before an AI feature goes live: controls for its risk class in place, evaluation passed, runbooks and on-call ready, costs tagged, and the off switch tested by the people who will use it.",
+  "type": "object",
+  "properties": {
+    "risk_class": {
+      "title": "Confirmed risk class",
+      "type": "string",
+      "enum": [
+        "Low",
+        "Medium",
+        "High",
+        "Critical"
+      ],
+      "description": "(Mandatory)"
+    },
+    "controls_done": {
+      "title": "Mandatory controls for the class in place",
+      "type": "boolean",
+      "description": "Each control listed with its evidence (Mandatory)"
+    },
+    "pilot_result": {
+      "title": "G4 result",
+      "type": "string",
+      "description": "Reference and outcome (Mandatory)"
+    },
+    "eval_passed": {
+      "title": "Release evaluation passed",
+      "type": "boolean",
+      "description": "Pipeline gates 3 and 4 (Sitting 9, H2) (Mandatory)"
+    },
+    "register": {
+      "title": "Register entry complete",
+      "type": "boolean",
+      "description": "Owner, class, versions, kill switch (Mandatory)"
+    },
+    "runbooks": {
+      "title": "Runbooks written and tested",
+      "type": "boolean",
+      "description": "Including the incident procedure (Template 15) (Mandatory)"
+    },
+    "on_call": {
+      "title": "On-call arrangements",
+      "type": "string",
+      "description": "Who, when, escalation (Mandatory)"
+    },
+    "kill_switch": {
+      "title": "Off switch tested by OPS",
+      "type": "boolean",
+      "description": "Date, who, result (Mandatory)"
+    },
+    "monitoring": {
+      "title": "Monitoring and alerts live",
+      "type": "boolean",
+      "description": "From Template 14 (Mandatory)"
+    },
+    "cost_tags": {
+      "title": "Costs tagged to the use case",
+      "type": "boolean",
+      "description": "(Mandatory)"
+    },
+    "capacity": {
+      "title": "Capacity and rate limits checked",
+      "type": "boolean",
+      "description": "Including provider quotas at peak (Mandatory)"
+    },
+    "rollout": {
+      "title": "Rollout plan",
+      "type": "string",
+      "description": "Staged, with stop conditions (Mandatory)"
+    },
+    "support_ready": {
+      "title": "Support teams briefed",
+      "type": "boolean",
+      "description": "Including what to tell users (Mandatory)"
+    },
+    "shadow": {
+      "title": "Shadow run completed",
+      "type": "boolean",
+      "description": "Mandatory for High and Critical (Conditional)"
+    },
+    "accessibility": {
+      "title": "Accessibility tested",
+      "type": "boolean",
+      "description": "Mandatory for user-facing changes (Conditional)"
+    },
+    "ops_accepts": {
+      "title": "OPS accepts",
+      "type": "boolean",
+      "description": "(Mandatory)"
+    },
+    "approvers": {
+      "title": "Approved by",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "(Mandatory)"
+    }
+  },
+  "required": [
+    "risk_class",
+    "controls_done",
+    "pilot_result",
+    "eval_passed",
+    "register",
+    "runbooks",
+    "on_call",
+    "kill_switch",
+    "monitoring",
+    "cost_tags",
+    "capacity",
+    "rollout",
+    "support_ready",
+    "ops_accepts",
+    "approvers"
+  ],
+  "additionalProperties": false
+}

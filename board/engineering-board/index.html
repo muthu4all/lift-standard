@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sitting 3: choosing the engineers · LIFT</title>
+<meta name="description" content="Twelve candidate engineering roles, judged one at a time: why each is needed, what it decides, when it&#x27;s mandatory, and what to do without it. The result is a small core, a bench of specialists and a list of gaps.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/board/engineering-board/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Sitting 3: choosing the engineers · LIFT">
+<meta property="og:description" content="Twelve candidate engineering roles, judged one at a time: why each is needed, what it decides, when it&#x27;s mandatory, and what to do without it. The result is a small core, a bench of specialists and a list of gaps.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/board/engineering-board/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/">Standard</a></li>
+    <li><a class="link" href="../../board/" aria-current="page">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Board record</p><ol><li><a href="../../board/board-and-charter/">Sitting 1: the board and its charter</a></li><li><a href="../../board/first-deliberation/">Sitting 2: the first deliberation</a></li><li><a href="../../board/engineering-board/" aria-current="page">Sitting 3: choosing the engineers</a></li><li><a href="../../board/what-adoption-means/">Sitting 4: what AI adoption means</a></li><li><a href="../../board/reference-architecture/">Sitting 5: the reference architecture</a></li><li><a href="../../board/lifecycle/">Sitting 6: the lifecycle and its gates</a></li><li><a href="../../board/engineering-standard/">Sitting 7: AI in engineering</a></li><li><a href="../../board/quality-and-security/">Sitting 8: quality, security and risk</a></li><li><a href="../../board/cicd-and-operations/">Sitting 9: AI-aware CI/CD and operations</a></li><li><a href="../../board/economics/">Sitting 10: what AI really costs and returns</a></li><li><a href="../../board/operating-model/">Sitting 11: who does what</a></li><li><a href="../../board/toolkit/">Sitting 12: one standard, many technologies</a></li><li><a href="../../board/red-team/">Sitting 13: the red team</a></li><li><a href="../../board/final-decision/">Sitting 14: the final decision</a></li></ol><p class="k">On this page</p><ol><li><a href="#1-the-question">1. The question</a></li><li><a href="#2-the-candidates">2. The candidates</a></li><li><a href="#3-the-engineering-board-structure">3. The engineering board structure</a></li><li><a href="#4-is-this-enough">4. Is this enough?</a></li><li><a href="#5-decisions">5. Decisions</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../board/">Board record</a> / Part B</p>
+    <h1>Sitting 3: choosing the engineers</h1>
+    <p class="summary">Twelve candidate engineering roles, judged one at a time: why each is needed, what it decides, when it&#x27;s mandatory, and what to do without it. The result is a small core, a bench of specialists and a list of gaps.</p>
+    <div class="md">
+<blockquote>
+<p><strong>About this record.</strong> The LIFT board is a <em>simulated</em> panel of constructed professional roles. This record is a structured argument, not the minutes of a real meeting.</p>
+</blockquote>
+<p><strong>Quorum check.</strong> Twelve voting members were present (CH, CTO, QA, SF, SAL, MKT, FIN, SEC, DG, OPS, BPO, PPL). AUD observed. SF, SAL and MKT voted because the decision affects every platform and process. No application was under decision, so no legacy platform owner was required.</p>
+<h2 id="1-the-question">1. The question<a class="anchor" href="#1-the-question" title="Permanent link">#</a></h2>
+<p>CH framed the sitting with one rule from the first deliberation: <em>don't add every engineer.</em> Each role that joins makes meetings slower and quorum harder. A role earns a seat only if the standard can't be written credibly, or a decision can't be taken responsibly, without it.</p>
+<p>The board judged each candidate on seven points:
+1. why it's needed;
+2. what problems it solves;
+3. what it can influence;
+4. whether it's mandatory for every project;
+5. whether it's needed only for certain technologies;
+6. which seat it gets: permanent, advisory or project-specific;
+7. what happens if the organization doesn't have the skill.</p>
+<h2 id="2-the-candidates">2. The candidates<a class="anchor" href="#2-the-candidates" title="Permanent link">#</a></h2>
+<h3 id="21-enterprise-architect-ea">2.1 Enterprise Architect (EA)<a class="anchor" href="#21-enterprise-architect-ea" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Why:</strong> someone has to own the reference architecture and its integration patterns, and keep forty teams from inventing forty versions of them. <em>(CTO)</em></li>
+<li><strong>Solves:</strong> inconsistent integration; AI bolted directly onto databases; architecture decisions nobody recorded.</li>
+<li><strong>Influences:</strong> pattern selection, architecture decision records, platform standards, the reference architecture itself.</li>
+<li><strong>Mandatory for all projects:</strong> yes, as the approver of the solution design (stage 5) for anything above Low risk.</li>
+<li><strong>Technology-specific:</strong> no.</li>
+<li><strong>Seat:</strong> <strong>core permanent, voting.</strong></li>
+<li><strong>Without the skill:</strong> the CTO's office covers it, or a fractional architect does. A standard with no architecture owner can't stay coherent.</li>
+<li><strong>Debate:</strong> none. Unanimous.</li>
+</ul>
+<h3 id="22-application-development-lead-dev">2.2 Application Development Lead (DEV)<a class="anchor" href="#22-application-development-lead-dev" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Why:</strong> the people who'll follow the engineering standard need a voice in writing it, or it'll be written for an imaginary team. <em>(QA, BPO)</em></li>
+<li><strong>Solves:</strong> unworkable code review rules; unrealistic expectations of coding assistants; technical debt that keeps growing unseen.</li>
+<li><strong>Influences:</strong> the AI-enabled development standard (Part F), review rules, refactoring policy, use of coding assistants.</li>
+<li><strong>Mandatory for all projects:</strong> yes, as the owner of how a team builds and reviews.</li>
+<li><strong>Technology-specific:</strong> no; the lead for the affected application joins for its items.</li>
+<li><strong>Seat:</strong> <strong>core permanent, voting.</strong> One standing lead, plus the lead for the application under decision.</li>
+<li><strong>Without the skill:</strong> every organization with software has this role, perhaps under another title.</li>
+<li><strong>Debate:</strong> <strong>FIN</strong> asked whether DEV and EA overlap. <strong>CTO:</strong> EA decides <em>what shape</em> systems take; DEV decides <em>how teams work</em>. Kept separate.</li>
+</ul>
+<h3 id="23-ai-ml-architect-aia">2.3 AI / ML Architect (AIA)<a class="anchor" href="#23-ai-ml-architect-aia" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Why:</strong> model selection, retrieval design, agent design and model evaluation are a distinct skill. Without it, the board can't judge whether a design is sound or whether a simpler non-AI method would do. <em>(CTO, QA)</em></li>
+<li><strong>Solves:</strong> unsuitable model choices; retrieval designs that leak data or retrieve the wrong things; agents given tools they don't need; AI used where rules would do.</li>
+<li><strong>Influences:</strong> the AI enablement layer; the "is AI the right tool?" check at stage 5; evaluation methods; model routing.</li>
+<li><strong>Mandatory for all projects:</strong> for any use case that builds AI into an application or its operations. Not for engineers' use of approved assistants alone.</li>
+<li><strong>Technology-specific:</strong> no.</li>
+<li><strong>Seat:</strong> <strong>core permanent, voting.</strong></li>
+<li><strong>Without the skill:</strong> a fractional or external architect, under a contract that bars them from approving their own firm's products. <strong>FIN</strong> insisted on that condition; agreed.</li>
+<li><strong>Debate:</strong> <strong>FIN</strong> questioned a permanent seat for an organization at maturity Level 1 or 2. <strong>CH</strong> proposed that the seat be permanent and the person may be part-time. Agreed.</li>
+</ul>
+<h3 id="24-llmops-mlops-engineer-llmops">2.4 LLMOps / MLOps Engineer (LLMOPS)<a class="anchor" href="#24-llmops-mlops-engineer-llmops" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Why:</strong> models, prompts and evaluations need deployment, versioning, monitoring and cost control, just as code does.</li>
+<li><strong>Solves:</strong> prompt changes deployed without testing; silent model version changes; costs nobody watches.</li>
+<li><strong>Influences:</strong> the CI/CD standard for AI artifacts; evaluation pipelines; cost and performance monitoring.</li>
+<li><strong>Mandatory for all projects:</strong> no. Needed when AI runs in production.</li>
+<li><strong>Technology-specific:</strong> no.</li>
+<li><strong>Debate:</strong></li>
+<li><strong>CTO</strong> proposed merging this role with the DevOps/Platform Engineer while the AI estate is small, to avoid a separate team with too little to do.</li>
+<li><strong>QA</strong> objected that evaluation pipelines need specific skills.</li>
+<li><strong>OPS</strong> sided with merging: one platform team, one on-call, one set of pipelines.</li>
+<li>
+<p>The board agreed a merged role, the <strong>AI Platform Engineer</strong> (§2.6). It splits into a separate LLMOps role when any one of these split triggers fires:</p>
+<ol>
+<li>more than five AI use cases are in production;</li>
+<li>any self-hosted or fine-tuned model is in production;</li>
+<li>evaluation pipelines can't run within the release cadence.</li>
+</ol>
+<p>The triggers are the board's initial settings, to be revised with experience.
+- <strong>Seat:</strong> <strong>specialist</strong> until a split trigger fires, then <strong>core permanent.</strong>
+- <strong>Without the skill:</strong> the platform team learns it, with external help for the first production deployment.</p>
+</li>
+</ul>
+<h3 id="25-data-engineer-data-architect-data">2.5 Data Engineer / Data Architect (DATA)<a class="anchor" href="#25-data-engineer-data-architect-data" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Why:</strong> retrieval quality, data lineage, access control on knowledge stores and data quality decide whether AI answers are right and lawful. <em>(DG)</em></li>
+<li><strong>Solves:</strong> knowledge bases built from stale or unauthorized documents; vector stores that ignore the source's access rules; missing lineage.</li>
+<li><strong>Influences:</strong> the data and knowledge layer, the data readiness assessment, retrieval design (with AIA).</li>
+<li><strong>Mandatory for all projects:</strong> no. <strong>Mandatory when</strong> a use case retrieves from organizational data (retrieval-augmented generation, search), builds pipelines, or trains or tunes a model.</li>
+<li><strong>Technology-specific:</strong> no.</li>
+<li><strong>Seat:</strong> <strong>specialist, advisory.</strong> Mandatory at stages 5–8 for the use cases above.</li>
+<li><strong>Without the skill:</strong> the use case is limited to data the application already exposes through governed interfaces, until the skill is found.</li>
+<li><strong>Debate:</strong> <strong>DG</strong> argued for a permanent seat. <strong>CTO</strong> replied that many early use cases touch no new data. DG accepted specialist status, <strong>with a recorded condition</strong>: DG can require DATA at any gate. Agreed.</li>
+</ul>
+<h3 id="26-devops-platform-engineer-ai-platform-engineer-plat">2.6 DevOps / Platform Engineer → AI Platform Engineer (PLAT)<a class="anchor" href="#26-devops-platform-engineer-ai-platform-engineer-plat" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Why:</strong> AI must ship through the organization's existing pipelines, environments and release controls, not around them. <em>(OPS, QA)</em></li>
+<li><strong>Solves:</strong> AI components deployed by hand; no rollback; prompts and model settings changed directly in production.</li>
+<li><strong>Influences:</strong> AI-aware CI/CD (Part H), environment promotion, feature flags and kill switches, deployment and rollback, plus LLMOps duties until the split (§2.4).</li>
+<li><strong>Mandatory for all projects:</strong> yes, for anything that reaches production.</li>
+<li><strong>Technology-specific:</strong> no.</li>
+<li><strong>Seat:</strong> <strong>core permanent, voting.</strong></li>
+<li><strong>Without the skill:</strong> production use cases wait. The board won't approve production deployment that bypasses a pipeline.</li>
+</ul>
+<h3 id="27-test-automation-engineer-test">2.7 Test Automation Engineer (TEST)<a class="anchor" href="#27-test-automation-engineer-test" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Why:</strong> AI-assisted test generation is likely to be one of the first and most valuable use cases. Judging generated tests needs someone who knows what a good test is. <em>(QA)</em></li>
+<li><strong>Solves:</strong> generated tests that only mirror the code; regression suites that grow without catching more; missing test data.</li>
+<li><strong>Influences:</strong> the test and evaluation strategy, regression automation, test data management, AI output validation.</li>
+<li><strong>Mandatory for all projects:</strong> no. <strong>Mandatory at any gate where AI-generated tests are used as evidence</strong> of quality.</li>
+<li><strong>Technology-specific:</strong> no.</li>
+<li><strong>Seat:</strong> <strong>specialist, advisory</strong>, with the gate condition above.</li>
+<li><strong>Without the skill:</strong> AI-generated tests can't count as release evidence until reviewed by someone with test design skills.</li>
+<li><strong>Debate:</strong></li>
+<li><strong>QA</strong> argued for a permanent voting seat: "testing is where AI will be used first and trusted too soon."</li>
+<li><strong>CTO</strong> and <strong>FIN</strong> argued that QA already represents quality at the board, and a second quality seat would double-count.</li>
+<li>The vote: specialist status, <strong>9 to 3</strong> (QA, SEC and DG for a permanent seat).</li>
+<li><strong>QA's dissent is recorded</strong>, to be revisited at the first annual review.</li>
+</ul>
+<h3 id="28-site-reliability-engineer-sre">2.8 Site Reliability Engineer (SRE)<a class="anchor" href="#28-site-reliability-engineer-sre" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Why:</strong> production AI needs service objectives, monitoring of quality as well as uptime, incident handling and safe degradation. <em>(OPS)</em></li>
+<li><strong>Solves:</strong> AI features that degrade without alarms; no fallback when a model provider is down; incidents nobody can diagnose.</li>
+<li><strong>Influences:</strong> production readiness (stage 8), service objectives, monitoring design, incident and rollback procedures.</li>
+<li><strong>Mandatory for all projects:</strong> no. <strong>Mandatory from stage 8</strong> (production readiness) onward for any use case in production.</li>
+<li><strong>Technology-specific:</strong> no.</li>
+<li><strong>Seat:</strong> <strong>specialist, advisory.</strong> Mandatory at stages 8–10.</li>
+<li><strong>Without the skill:</strong> OPS covers it with the AI Platform Engineer. The board accepted this for Low and Medium risk only.</li>
+</ul>
+<h3 id="29-integration-architect-int">2.9 Integration Architect (INT)<a class="anchor" href="#29-integration-architect-int" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Why:</strong> most legacy AI work is integration: APIs, events, middleware, batch, adapters around systems that weren't designed for it. <em>(CTO, SF)</em></li>
+<li><strong>Solves:</strong> point-to-point connections; AI writing directly into databases; out-of-sync data between the AI side and the system of record.</li>
+<li><strong>Influences:</strong> the integration and connectivity layer; the choice between integration patterns 1 and 2; adapter design.</li>
+<li><strong>Mandatory for all projects:</strong> no. <strong>Mandatory when</strong> a use case adds a new integration to a legacy system, writes back to a system of record, or uses events or message brokers.</li>
+<li><strong>Technology-specific:</strong> partly. The knowledge needed differs by platform (mainframe, ERP, CRM).</li>
+<li><strong>Seat:</strong> <strong>specialist, advisory.</strong></li>
+<li><strong>Without the skill:</strong> EA covers it, plus the platform specialist (§2.11, §2.13).</li>
+<li><strong>Debate:</strong> <strong>CTO</strong> proposed merging INT into the EA role. <strong>SF</strong> objected that EA covers breadth and integration needs depth. Kept separate as a specialist.</li>
+</ul>
+<h3 id="210-application-security-engineer-appsec">2.10 Application Security Engineer (APPSEC)<a class="anchor" href="#210-application-security-engineer-appsec" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Why:</strong> AI adds attack surfaces that need hands-on testing: prompt injection, insecure output handling, tool permission abuse, poisoned retrieval content, vulnerable generated code. <em>(SEC)</em></li>
+<li><strong>Solves:</strong> security reviews that check the code but not the prompts and tools; agents with excess permission; generated code with known-vulnerable patterns.</li>
+<li><strong>Influences:</strong> threat models, security testing, tool permission boundaries, secure coding rules for AI-generated code.</li>
+<li><strong>Mandatory for all projects:</strong> yes, for risk classification and for anything above Low risk.</li>
+<li><strong>Technology-specific:</strong> no.</li>
+<li><strong>Seat:</strong> <strong>core permanent, voting.</strong></li>
+<li><strong>Without the skill:</strong> external security testers for High and Critical use cases. Low and Medium proceed with SEC's review.</li>
+<li><strong>Debate:</strong> none. Unanimous, with SEC noting that this is the one specialist the board can't do without.</li>
+</ul>
+<h3 id="211-salesforce-technical-architect-developer-sfta">2.11 Salesforce Technical Architect / Developer (SFTA)<a class="anchor" href="#211-salesforce-technical-architect-developer-sfta" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Why:</strong> Salesforce has its own deployment model, limits, test rules and permission model. Generic advice fails there in specific ways. <em>(SF)</em></li>
+<li><strong>Solves:</strong> AI-generated changes that break platform limits; automations that conflict with existing Flows; permission sets widened for an AI feature.</li>
+<li><strong>Influences:</strong> Salesforce-specific implementation standards (technology-specific layer), Salesforce release approval.</li>
+<li><strong>Mandatory for all projects:</strong> no. <strong>Mandatory when</strong> the application runs on Salesforce or depends materially on it (charter §4.3).</li>
+<li><strong>Technology-specific:</strong> yes.</li>
+<li><strong>Seat:</strong> <strong>project-specific.</strong></li>
+<li><strong>Without the skill:</strong> a Salesforce partner, under the same no-self-approval condition as AIA.</li>
+<li><strong>Debate:</strong> <strong>CTO</strong> asked why Salesforce gets a named role and other platforms don't. The board answered by adding a general rule: <strong>every major platform in the estate gets a project-specific technical role on the same terms</strong> (§2.13).</li>
+</ul>
+<h3 id="212-ux-human-factors-specialist-hf">2.12 UX / Human Factors Specialist (HF)<a class="anchor" href="#212-ux-human-factors-specialist-hf" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Why:</strong> many AI controls are human ones: review, approval, override, contest. They only work if the interface makes them easy and the person has time to use them. <em>(BPO, PPL)</em></li>
+<li><strong>Solves:</strong> approval screens people click through; AI suggestions presented with more confidence than they deserve; inaccessible AI features.</li>
+<li><strong>Influences:</strong> human-in-the-loop design, review and approval workflows, accessibility, user acceptance testing.</li>
+<li><strong>Mandatory for all projects:</strong> no. <strong>Mandatory when</strong> a use case changes a user-facing workflow, relies on human review as a control, or faces customers or the public.</li>
+<li><strong>Technology-specific:</strong> no.</li>
+<li><strong>Seat:</strong> <strong>specialist, advisory.</strong></li>
+<li><strong>Without the skill:</strong> BPO and PPL run user acceptance with the actual users. The board accepted this for internal tools only.</li>
+<li><strong>Debate:</strong> <strong>QA</strong> pointed out that human review is the control the board leans on most and is the one most likely to erode. This seat was argued for more strongly than expected, and the board recorded that <strong>any control that depends on a human reviewer must be tested with real reviewers</strong>, not assumed.</li>
+</ul>
+<h3 id="213-roles-the-board-added">2.13 Roles the board added<a class="anchor" href="#213-roles-the-board-added" title="Permanent link">#</a></h3>
+<p>The board found three gaps the candidate list didn't cover:</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Added role</th>
+<th>Why</th>
+<th>Seat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Legacy Platform Specialist</strong> (mainframe, ERP, other major platforms)</td>
+<td>Same reasoning as SFTA: each major platform has its own limits and knowledge, often held by few people. Generalized from §2.11.</td>
+<td>Project-specific, mandatory when the platform is affected</td>
+</tr>
+<tr>
+<td><strong>Legacy Knowledge Holder</strong></td>
+<td>For old systems, the person who knows <em>why</em> the code does what it does may not be an engineer of record; sometimes they're near retirement or a contractor. Their review is the main defense against confidently wrong AI explanations.</td>
+<td>Project-specific, advisory; FIN to fund their time explicitly</td>
+</tr>
+<tr>
+<td><strong>FinOps Practitioner</strong></td>
+<td>AI costs are usage-based and move daily. FIN can set budgets but needs someone to watch cost per task, set alerts and attribute spend to use cases.</td>
+<td>Specialist, attached to FIN; mandatory from stage 7</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>External advisors</strong>, used when the skill doesn't exist in-house or independence is needed:
+- adversarial testers (AI red-teamers) for High and Critical use cases;
+- legal counsel on AI regulation in each jurisdiction where the use case operates;
+- an independent evaluator for vendor claims, during proof of concept;
+- accessibility auditors for public-facing use cases.</p>
+<p>Every external advisor is bound by the same condition: they may not approve their own firm's products or services.</p>
+<h2 id="3-the-engineering-board-structure">3. The engineering board structure<a class="anchor" href="#3-the-engineering-board-structure" title="Permanent link">#</a></h2>
+<figure class="figure"><div class="canvas"><svg viewBox="0 0 1160 800" role="img" aria-label="The LIFT board: an executive sponsor over the board chair; business and governance members, conditional members and an engineering core vote; internal audit observes; specialists, project-specific roles and external advisors advise" xmlns="http://www.w3.org/2000/svg"><rect x="470" y="16" width="220" height="52" rx="10" style="fill:var(--sheet);stroke:var(--ink-2)" stroke-width="2"/><text x="580" y="49" font-size="20" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Executive sponsor</text><path d="M580 68 L580 104" style="stroke:var(--ink-2)" stroke-width="2.5" fill="none"/><path d="M580 104 L574.8 93.2 L585.2 93.2 Z" style="fill:var(--ink-2)"/><rect x="20" y="108" width="1120" height="400" rx="16" style="fill:var(--sheet);stroke:var(--acc)" stroke-width="2.5"/><text x="44" y="144" font-size="24" font-weight="700" text-anchor="start" style="fill:var(--acc);font-family:var(--f-serif)">AI Transformation Board</text><rect x="470" y="124" width="220" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="580.0" y="154" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Chair</text><text x="44" y="196" font-size="19" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">Business and governance · voting</text><rect x="44" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="90.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">CTO</text><rect x="148" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="194.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">QA</text><rect x="252" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="298.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">FIN</text><rect x="356" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="402.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">SEC</text><rect x="460" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="506.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">DG</text><rect x="564" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="610.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">OPS</text><rect x="668" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="714.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">BPO</text><rect x="772" y="208" width="92" height="46" rx="8" style="fill:var(--acc-soft);stroke:var(--acc)" stroke-width="2"/><text x="818.0" y="238" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">PPL</text><text x="44" y="296" font-size="19" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">Conditional · voting when affected</text><rect x="44" y="308" width="92" height="46" rx="8" style="fill:var(--plum-soft);stroke:var(--plum)" stroke-width="2"/><text x="90.0" y="338" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">SF</text><rect x="148" y="308" width="92" height="46" rx="8" style="fill:var(--plum-soft);stroke:var(--plum)" stroke-width="2"/><text x="194.0" y="338" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">SAL</text><rect x="252" y="308" width="92" height="46" rx="8" style="fill:var(--plum-soft);stroke:var(--plum)" stroke-width="2"/><text x="298.0" y="338" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">MKT</text><rect x="356" y="308" width="188" height="46" rx="8" style="fill:var(--plum-soft);stroke:var(--plum)" stroke-width="2"/><text x="450.0" y="338" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Platform owner</text><text x="44" y="396" font-size="19" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">Engineering core · voting</text><rect x="44" y="408" width="92" height="46" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="90.0" y="438" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">EA</text><rect x="148" y="408" width="92" height="46" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="194.0" y="438" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">DEV</text><rect x="252" y="408" width="116" height="46" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="310.0" y="438" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">AI arch.</text><rect x="380" y="408" width="152" height="46" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="456.0" y="438" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">AI platform</text><rect x="544" y="408" width="92" height="46" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="2"/><text x="590.0" y="438" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">AppSec</text><rect x="850" y="380" width="270" height="104" rx="10" style="fill:var(--sheet-2);stroke:var(--rule-2)" stroke-width="2" stroke-dasharray="7 6"/><text x="985" y="416" font-size="20" font-weight="650" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Internal Audit</text><text x="985" y="444" font-size="18" font-weight="400" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-sans)">observer, no vote</text><text x="985" y="468" font-size="17" font-weight="400" text-anchor="middle" style="fill:var(--ink-2);font-family:var(--f-sans)">audits what it didn&#x27;t decide</text><text x="20" y="560" font-size="19" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">Specialists · advise, mandatory by trigger</text><rect x="20" y="570" width="68" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="54.0" y="600" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Data</text><rect x="98" y="570" width="68" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="132.0" y="600" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Test</text><rect x="176" y="570" width="57" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="204.5" y="600" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">SRE</text><rect x="243" y="570" width="145" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="315.5" y="600" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Integration</text><rect x="398" y="570" width="167" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="481.5" y="600" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Human factors</text><rect x="575" y="570" width="90" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="620.0" y="600" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">FinOps</text><text x="20" y="644" font-size="19" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">Project-specific</text><rect x="20" y="654" width="167" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="103.5" y="684" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Salesforce TA</text><rect x="197" y="654" width="233" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="313.5" y="684" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Platform specialist</text><rect x="440" y="654" width="200" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="540.0" y="684" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Knowledge holder</text><text x="20" y="728" font-size="19" font-weight="600" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">External advisors</text><rect x="20" y="738" width="145" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="92.5" y="768" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">AI red team</text><rect x="175" y="738" width="167" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="258.5" y="768" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Legal counsel</text><rect x="352" y="738" width="255" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="479.5" y="768" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Independent evaluator</text><rect x="617" y="738" width="167" height="46" rx="8" style="fill:var(--sheet);stroke:var(--rule-2)" stroke-width="2"/><text x="700.5" y="768" font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--ink);font-family:var(--f-sans)">Accessibility</text><path d="M1100 560 L1100 512" style="stroke:var(--ink-2)" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/><path d="M1100 512 L1105.2 522.8 L1094.8 522.8 Z" style="fill:var(--ink-2)"/><text x="1090" y="548" font-size="18" font-weight="500" text-anchor="end" style="fill:var(--ink-2);font-family:var(--f-sans)">advise</text></svg></div><figcaption>The board after Sitting 3. Amber marks the engineering core added for AI work. Codes are explained in the member table.</figcaption></figure>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Members</th>
+<th>Votes</th>
+<th>When present</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Core permanent engineering</strong></td>
+<td>EA, DEV (standing lead + the lead for the affected application), AIA, PLAT, APPSEC</td>
+<td>Yes, on all items</td>
+<td>Every meeting</td>
+</tr>
+<tr>
+<td><strong>2. Specialist engineering</strong></td>
+<td>DATA, TEST, SRE, INT, HF, FinOps</td>
+<td>No; advise</td>
+<td>When their trigger applies (below)</td>
+</tr>
+<tr>
+<td><strong>3. Project-specific engineering</strong></td>
+<td>SFTA, Legacy Platform Specialist, Legacy Knowledge Holder</td>
+<td>SFTA and the platform specialist vote on their platform's items; the knowledge holder advises</td>
+<td>When their platform or system is affected</td>
+</tr>
+<tr>
+<td><strong>4. External advisors</strong></td>
+<td>AI red team, legal counsel, independent evaluator, accessibility auditor</td>
+<td>No</td>
+<td>When the skill is missing or independence is required</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="31-specialist-triggers">3.1 Specialist triggers<a class="anchor" href="#31-specialist-triggers" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Specialist</th>
+<th>Mandatory when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DATA</td>
+<td>Retrieval from organizational data, new pipelines, training or tuning</td>
+</tr>
+<tr>
+<td>TEST</td>
+<td>AI-generated tests are used as evidence at a gate</td>
+</tr>
+<tr>
+<td>SRE</td>
+<td>Any use case at stage 8 or later</td>
+</tr>
+<tr>
+<td>INT</td>
+<td>New integration to a legacy system, write-back to a system of record, or event/broker use</td>
+</tr>
+<tr>
+<td>HF</td>
+<td>A user-facing workflow changes, human review is a control, or the feature faces customers or the public</td>
+</tr>
+<tr>
+<td>FinOps</td>
+<td>Any use case from stage 7 (pilot) onward</td>
+</tr>
+<tr>
+<td>LLMOps (split from PLAT)</td>
+<td>A split trigger in §2.4 fires</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-technical-quorum">3.2 Technical quorum<a class="anchor" href="#32-technical-quorum" title="Permanent link">#</a></h3>
+<p>Business quorum (charter §4) still applies. For <strong>technical decisions</strong> (architecture approval, production readiness, deployment, CI/CD controls) the meeting also needs:
+- <strong>EA</strong> and <strong>APPSEC</strong>;
+- <strong>PLAT</strong> for anything reaching production;
+- <strong>AIA</strong> for anything that builds AI into an application or its operations;
+- every specialist whose trigger applies.</p>
+<p>A specialist who is required but absent blocks the decisions in their area, in the same way as charter §4.5.</p>
+<h2 id="4-is-this-enough">4. Is this enough?<a class="anchor" href="#4-is-this-enough" title="Permanent link">#</a></h2>
+<p>CH asked each member whether important expertise was still missing. The answers, kept as raised:</p>
+<ul>
+<li><strong>SEC:</strong> Identity and access management deserves its own voice once agents act with delegated permissions. <em>For now, APPSEC covers it; revisit at maturity Level 3.</em></li>
+<li><strong>DG:</strong> Privacy engineering, especially for logs, retention and deletion in AI stores. <em>DATA plus DG cover it; flagged as a likely future specialist.</em></li>
+<li><strong>OPS:</strong> Knowledge management. Runbooks and knowledge bases are what AI support tools read, and nobody owns them. <em>Assigned to OPS as an explicit duty, not a new role.</em></li>
+<li><strong>PPL:</strong> Learning design for upskilling. <em>Covered under the operating model (Part J), not the board.</em></li>
+<li><strong>QA:</strong> The dissent from §2.7 stands.</li>
+<li><strong>FIN:</strong> Procurement. AI contracts need exit and data terms. <em>Procurement is consulted at stage 5 for any new vendor, not seated.</em></li>
+</ul>
+<p><strong>Assessment, as recorded:</strong>
+- The structure is <strong>sufficient to write the standard and to govern Low to High risk use cases</strong>.
+- For <strong>Critical</strong> use cases it depends on external advisors, which is acceptable only if their findings are binding at the gate.
+- The board will <strong>revisit its composition</strong> at the first annual review, or when the organization reaches maturity Level 3, whichever is sooner.</p>
+<h2 id="5-decisions">5. Decisions<a class="anchor" href="#5-decisions" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Vote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>Seat EA, DEV, AIA, PLAT and APPSEC as core permanent voting members</td>
+<td>12–0</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Merge LLMOps into the AI Platform Engineer role until a split trigger fires (§2.4)</td>
+<td>10–2 (QA and DG deferred pending evidence on evaluation workload)</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>DATA, TEST, SRE, INT, HF and FinOps are specialists, mandatory by trigger (§3.1)</td>
+<td>9–3 for TEST's status (QA, SEC, DG dissent); the rest 12–0</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>Every major platform gets a project-specific technical role on SFTA's terms</td>
+<td>12–0</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>Add the Legacy Knowledge Holder role, with funded time</td>
+<td>12–0 (FIN approve with conditions: funded per use case, not as a standing cost)</td>
+</tr>
+<tr>
+<td>E6</td>
+<td>Technical quorum as in §3.2</td>
+<td>12–0</td>
+</tr>
+<tr>
+<td>E7</td>
+<td>External advisors may not approve their own firm's products</td>
+<td>12–0</td>
+</tr>
+<tr>
+<td>E8</td>
+<td>Any control that depends on a human reviewer must be tested with real reviewers</td>
+<td>12–0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The expanded board takes up the definition of AI adoption, the maturity model and the reference architecture in the next sittings.</p>
+    </div>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../board/first-deliberation/"><span class="k">&#8592; Previous</span>Sitting 2: the first deliberation</a><a class="next" href="../../board/what-adoption-means/"><span class="k">Next &#8594;</span>Sitting 4: what AI adoption means</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

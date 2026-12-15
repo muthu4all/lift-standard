@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/lift-standard/toolkit/08-poc-evaluation.schema.json",
+  "title": "Template 8: AI proof of concept evaluation",
+  "description": "The results of a proof of concept against acceptance criteria written before it started: quality on a held-out set with its uncertainty, cost per task, failure modes found, and a recommendation the gate can accept or reject.",
+  "type": "object",
+  "properties": {
+    "period": {
+      "title": "Proof period",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "criteria": {
+      "title": "Acceptance criteria and thresholds",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "As recorded before the proof, with the date recorded (Mandatory)"
+    },
+    "test_set": {
+      "title": "Held-out test set",
+      "type": "string",
+      "description": "Size, how sampled, who labeled, version (Mandatory)"
+    },
+    "results": {
+      "title": "Results per criterion",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Value, sample size and uncertainty for each (Mandatory)"
+    },
+    "repeat_runs": {
+      "title": "Variation across repeated runs",
+      "type": "string",
+      "description": "Mandatory for A2 and above (Conditional)"
+    },
+    "grader": {
+      "title": "Grading method",
+      "type": "string",
+      "description": "People, or an AI grader with its calibration against people (Mandatory)"
+    },
+    "adversarial": {
+      "title": "Adversarial findings",
+      "type": "string",
+      "description": "Mandatory for High and Critical (Conditional)"
+    },
+    "cost_per_task": {
+      "title": "Cost per successful task",
+      "type": "number",
+      "description": "Formula 4, Sitting 10 (Mandatory)"
+    },
+    "cost_ceiling": {
+      "title": "Within the cost ceiling set at G2",
+      "type": "boolean",
+      "description": "(Mandatory)"
+    },
+    "failure_modes": {
+      "title": "Failure modes found",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "With examples (Mandatory)"
+    },
+    "non_ai_compare": {
+      "title": "Comparison with the non-AI option",
+      "type": "string",
+      "description": "Mandatory when a non-AI option was plausible (Conditional)"
+    },
+    "recommendation": {
+      "title": "Recommendation",
+      "type": "string",
+      "enum": [
+        "pilot",
+        "modify and re-prove",
+        "stop"
+      ],
+      "description": "(Mandatory)"
+    },
+    "signed": {
+      "title": "Signed by",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "(Mandatory)"
+    }
+  },
+  "required": [
+    "period",
+    "criteria",
+    "test_set",
+    "results",
+    "grader",
+    "cost_per_task",
+    "cost_ceiling",
+    "failure_modes",
+    "recommendation",
+    "signed"
+  ],
+  "additionalProperties": false
+}

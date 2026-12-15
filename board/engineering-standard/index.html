@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sitting 7: AI in engineering · LIFT</title>
+<meta name="description" content="How engineers may use AI in requirements, code, review, bug fixing, testing and documentation: what it may do, how far it may go on its own, what a person must check, and what evidence must remain afterward.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/lift-standard/board/engineering-standard/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Sitting 7: AI in engineering · LIFT">
+<meta property="og:description" content="How engineers may use AI in requirements, code, review, bug fixing, testing and documentation: what it may do, how far it may go on its own, what a person must check, and what evidence must remain afterward.">
+<meta property="og:url" content="https://muthu4all.github.io/lift-standard/board/engineering-standard/">
+<meta property="og:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muthu4all.github.io/lift-standard/assets/og/board.png">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lift-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--ink)"/><path d="M7 24 H12 V19 H17 V14 H22 V9 H26" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="9" r="2.6" style="fill:var(--amber)"/></svg><span>LIFT</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../standard/">Standard</a></li>
+    <li><a class="link" href="../../board/" aria-current="page">Board record</a></li>
+    <li><a class="link" href="../../toolkit/">Toolkit</a></li>
+    <li><a class="link" href="../../calculator/">Calculator</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener" title="Star lift-standard on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="doc">
+  <aside class="doc-side" aria-label="Contents"><p class="k">Board record</p><ol><li><a href="../../board/board-and-charter/">Sitting 1: the board and its charter</a></li><li><a href="../../board/first-deliberation/">Sitting 2: the first deliberation</a></li><li><a href="../../board/engineering-board/">Sitting 3: choosing the engineers</a></li><li><a href="../../board/what-adoption-means/">Sitting 4: what AI adoption means</a></li><li><a href="../../board/reference-architecture/">Sitting 5: the reference architecture</a></li><li><a href="../../board/lifecycle/">Sitting 6: the lifecycle and its gates</a></li><li><a href="../../board/engineering-standard/" aria-current="page">Sitting 7: AI in engineering</a></li><li><a href="../../board/quality-and-security/">Sitting 8: quality, security and risk</a></li><li><a href="../../board/cicd-and-operations/">Sitting 9: AI-aware CI/CD and operations</a></li><li><a href="../../board/economics/">Sitting 10: what AI really costs and returns</a></li><li><a href="../../board/operating-model/">Sitting 11: who does what</a></li><li><a href="../../board/toolkit/">Sitting 12: one standard, many technologies</a></li><li><a href="../../board/red-team/">Sitting 13: the red team</a></li><li><a href="../../board/final-decision/">Sitting 14: the final decision</a></li></ol><p class="k">On this page</p><ol><li><a href="#1-the-line-the-board-drew-first">1. The line the board drew first</a></li><li><a href="#2-rules-for-every-activity">2. Rules for every activity</a></li><li><a href="#3-the-activities">3. The activities</a></li><li><a href="#4-technology-specific-notes">4. Technology-specific notes</a></li><li><a href="#5-decisions">5. Decisions</a></li></ol></aside>
+  <article class="doc-body">
+    <p class="crumbs"><a href="../../">LIFT</a> / <a href="../../board/">Board record</a> / Part F</p>
+    <h1>Sitting 7: AI in engineering</h1>
+    <p class="summary">How engineers may use AI in requirements, code, review, bug fixing, testing and documentation: what it may do, how far it may go on its own, what a person must check, and what evidence must remain afterward.</p>
+    <div class="md">
+<blockquote>
+<p><strong>About this record.</strong> The LIFT board is a <em>simulated</em> panel of constructed professional roles. This record is a structured argument, not the minutes of a real meeting.</p>
+</blockquote>
+<p><strong>Quorum check.</strong> All 17 voting members were present. The technical quorum was met. TEST and SFTA attended as advisors; SFTA because Salesforce rules are part of the item. AUD observed.</p>
+<h2 id="1-the-line-the-board-drew-first">1. The line the board drew first<a class="anchor" href="#1-the-line-the-board-drew-first" title="Permanent link">#</a></h2>
+<p><strong>DEV</strong> opened with the distinction that the rest of the sitting depends on:</p>
+<blockquote>
+<p><em>Assistance</em> is AI producing something a person then owns: a suggestion, a draft, an explanation. <em>Autonomous execution</em> is AI changing something by itself: merging code, closing a ticket, changing a configuration. In engineering, LIFT allows assistance at A0–A2. It doesn't allow autonomous execution on anything that reaches production.</p>
+</blockquote>
+<ul>
+<li><strong>AIA</strong> asked about coding agents that work through a task, edit many files and open a pull request on their own.</li>
+<li><strong>DEV:</strong> that's still A2. The agent drafts and a person merges. What matters is the <em>merge</em>, not how much work happened before it.</li>
+</ul>
+<p><strong>Decision F1</strong> <em>(17–0)</em>:
+- AI tools and agents may create branches and open pull requests.
+- They may <strong>never</strong> merge, approve their own changes, change branch protection, deploy, or change pipeline definitions without a person's approval.
+- Branch protection that enforces this is <span class="label l-mandatory">Mandatory</span> for every repository where AI agents can write.</p>
+<h2 id="2-rules-for-every-activity">2. Rules for every activity<a class="anchor" href="#2-rules-for-every-activity" title="Permanent link">#</a></h2>
+<p>These rules were adopted as a group (decision F2, 16–1; DEV approved with conditions, see §2.3).</p>
+<h3 id="21-tools">2.1 Tools<a class="anchor" href="#21-tools" title="Permanent link">#</a></h3>
+<ul>
+<li>Use only tools on the <strong>approved tools list</strong> (Sitting 4, Level 1). <span class="label l-mandatory">Mandatory</span></li>
+<li>The tool's terms must exclude training on the organization's code and data, and must state where data is processed and held. <span class="label l-mandatory">Mandatory</span> for D2 and above. Source code is D2.</li>
+<li>Each tool must be able to be switched off per team. <span class="label l-mandatory">Mandatory</span></li>
+</ul>
+<h3 id="22-context">2.2 Context<a class="anchor" href="#22-context" title="Permanent link">#</a></h3>
+<ul>
+<li>A repository may carry a short context file for AI tools. It covers how to build and test, what must not be changed, which secrets exist and where (never the secrets themselves), and the conventions to follow. <span class="label l-recommended">Recommended</span></li>
+<li>One way to write it: the AGENTS.md draft from the Atlas <a href="https://muthu4all.github.io/load-bearing/scanner/">Load-Bearing scanner</a> and its <a href="https://muthu4all.github.io/load-bearing/handover/">Handover Pack</a>.</li>
+</ul>
+<h3 id="23-disclosure">2.3 Disclosure<a class="anchor" href="#23-disclosure" title="Permanent link">#</a></h3>
+<ul>
+<li>A change that is substantially AI-generated carries a <strong>disclosure flag</strong>: a pull request label or commit trailer. <span class="label l-mandatory">Mandatory</span></li>
+<li><strong>The debate:</strong></li>
+<li><strong>DEV</strong> objected: "A flag becomes a blame label. When something breaks, people will look for the flag."</li>
+<li><strong>QA</strong> answered that without the flag, the board can't measure whether AI-assisted changes fail more or less often, which is open question U3 from Sitting 2.</li>
+<li><strong>PPL</strong> proposed the compromise, which the board adopted: the flag exists for measurement, and incident reviews are blameless toward the flag. A defect in a flagged change is analyzed like any other. <strong>AUD</strong> checks that this holds.</li>
+<li>DEV approved with that condition. SAL deferred, saying engineering rules should be judged by the engineers who follow them.</li>
+</ul>
+<h3 id="24-review">2.4 Review<a class="anchor" href="#24-review" title="Permanent link">#</a></h3>
+<ul>
+<li>AI-assisted changes go through <strong>the same review standard</strong> as any other change: same reviewers, same checklist, same tests. <span class="label l-mandatory">Mandatory</span></li>
+<li>An AI review tool can be a <strong>second reviewer, never the only one</strong>. <span class="label l-mandatory">Mandatory</span></li>
+<li><strong>Review sampling:</strong> each quarter, QA samples approved pull requests. It checks whether the review would have caught a seeded or later-found defect, and whether review time fell sharply after AI adoption. This catches rubber-stamping. <span class="label l-recommended">Recommended</span> for Medium risk, <span class="label l-mandatory">Mandatory</span> for High and above.</li>
+</ul>
+<h3 id="25-supply-chain">2.5 Supply chain<a class="anchor" href="#25-supply-chain" title="Permanent link">#</a></h3>
+<ul>
+<li>New dependencies proposed by AI are checked against an allow-list or a package review before use. Code assistants are known to suggest packages that don't exist or aren't vetted. <span class="label l-mandatory">Mandatory</span></li>
+<li>Static analysis, secret scanning and software composition analysis run on every change. <span class="label l-mandatory">Mandatory</span></li>
+</ul>
+<h3 id="26-secrets-and-data">2.6 Secrets and data<a class="anchor" href="#26-secrets-and-data" title="Permanent link">#</a></h3>
+<ul>
+<li>No secrets, credentials or production data are pasted into prompts.</li>
+<li>Secret scanning runs on prompts where the tool allows it. <span class="label l-mandatory">Mandatory</span></li>
+</ul>
+<h2 id="3-the-activities">3. The activities<a class="anchor" href="#3-the-activities" title="Permanent link">#</a></h2>
+<p>Each table gives, for each task:
+- what AI may appropriately do;
+- the highest <strong>autonomy</strong> it may have (A0–A4, Sitting 4);
+- the <strong>human verification</strong> that is mandatory;
+- the <strong>quality checks</strong> that are mandatory;
+- the main <strong>risks</strong>;
+- the <strong>audit evidence</strong> that must remain afterward.</p>
+<h3 id="31-requirements-and-analysis">3.1 Requirements and analysis<a class="anchor" href="#31-requirements-and-analysis" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Appropriate AI use</th>
+<th>Max</th>
+<th>Mandatory human check</th>
+<th>Quality checks</th>
+<th>Main risks</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clarifying requirements</td>
+<td>Ask questions, spot gaps and ambiguity</td>
+<td>A1</td>
+<td>UCO answers the questions</td>
+<td>n/a</td>
+<td>Invented requirements</td>
+<td>Questions and answers kept with the story</td>
+</tr>
+<tr>
+<td>Writing user stories</td>
+<td>Draft stories from notes or workshops</td>
+<td>A2</td>
+<td>UCO accepts each story</td>
+<td>Template completeness</td>
+<td>Plausible stories nobody asked for</td>
+<td>Story history shows the approver</td>
+</tr>
+<tr>
+<td>Traceability</td>
+<td>Suggest links from requirements to code and tests</td>
+<td>A2</td>
+<td>Reviewer confirms links for regulated items</td>
+<td>Coverage report of requirements to tests</td>
+<td>False links that hide gaps</td>
+<td>Traceability matrix with confirmations</td>
+</tr>
+<tr>
+<td>Acceptance criteria</td>
+<td>Draft testable criteria</td>
+<td>A2</td>
+<td>UCO and QA approve</td>
+<td>Each criterion testable</td>
+<td>Criteria that test the implementation rather than the need</td>
+<td>Approved criteria in the story</td>
+</tr>
+<tr>
+<td>Inconsistency detection</td>
+<td>Flag conflicting requirements</td>
+<td>A1</td>
+<td>Analyst resolves</td>
+<td>n/a</td>
+<td>Missed conflicts treated as "none found"</td>
+<td>List of flags and resolutions</td>
+</tr>
+<tr>
+<td>Impact analysis</td>
+<td>Suggest affected components</td>
+<td>A1</td>
+<td>Developer confirms</td>
+<td>Compared with dependency analysis tools</td>
+<td>Missed impacts on undocumented code</td>
+<td>Impact note in the change record</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-code-development">3.2 Code development<a class="anchor" href="#32-code-development" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Appropriate AI use</th>
+<th>Max</th>
+<th>Mandatory human check</th>
+<th>Quality checks</th>
+<th>Main risks</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generating code</td>
+<td>Draft code to a stated design</td>
+<td>A2</td>
+<td>Full review before merge</td>
+<td>Build, tests, static analysis, secret scan</td>
+<td>Plausible but wrong logic; insecure patterns</td>
+<td>PR with disclosure flag, reviewer, checks</td>
+</tr>
+<tr>
+<td>Completing code</td>
+<td>Inline suggestions</td>
+<td>A2</td>
+<td>The author owns every accepted line</td>
+<td>Same as above</td>
+<td>Accepting without reading</td>
+<td>Same as above</td>
+</tr>
+<tr>
+<td>Explaining code</td>
+<td>Explain what code does</td>
+<td>A0</td>
+<td>A knowledge holder confirms before it becomes documentation</td>
+<td>n/a</td>
+<td>Confident wrong explanations of legacy logic</td>
+<td>Confirmation recorded if published</td>
+</tr>
+<tr>
+<td>Analyzing legacy code</td>
+<td>Map call chains, data flows, business rules</td>
+<td>A0</td>
+<td>Knowledge holder samples and confirms</td>
+<td>Compared with static analysis where available</td>
+<td>Missing implicit behavior (batch timing, side effects)</td>
+<td>Analysis report with a confirmation note</td>
+</tr>
+<tr>
+<td>Refactoring</td>
+<td>Draft refactors</td>
+<td>A2</td>
+<td>Review; behavior preserved</td>
+<td>Characterization tests pass before and after</td>
+<td>Behavior change disguised as cleanup</td>
+<td>Before and after test results</td>
+</tr>
+<tr>
+<td>Design help</td>
+<td>Suggest options and trade-offs</td>
+<td>A1</td>
+<td>Architect decides</td>
+<td>n/a</td>
+<td>Fashionable designs that ignore constraints</td>
+<td>Architecture decision record names the decider</td>
+</tr>
+<tr>
+<td>Dependency analysis</td>
+<td>Explain dependencies and upgrade paths</td>
+<td>A1</td>
+<td>Developer decides</td>
+<td>Software composition analysis</td>
+<td>Wrong version or compatibility advice</td>
+<td>Upgrade decision in the change record</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="33-code-review">3.3 Code review<a class="anchor" href="#33-code-review" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Appropriate AI use</th>
+<th>Max</th>
+<th>Mandatory human check</th>
+<th>Quality checks</th>
+<th>Main risks</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code quality</td>
+<td>Comment on readability and structure</td>
+<td>A1</td>
+<td>Human reviewer decides</td>
+<td>Linters</td>
+<td>Noise that trains people to ignore comments</td>
+<td>Review comments</td>
+</tr>
+<tr>
+<td>Security issues</td>
+<td>Flag likely vulnerabilities</td>
+<td>A1</td>
+<td>Human reviewer; APPSEC for High</td>
+<td>SAST, SCA, secret scan remain the gate</td>
+<td>False sense of security; misses</td>
+<td>Scanner results plus review</td>
+</tr>
+<tr>
+<td>Performance problems</td>
+<td>Flag likely hot spots</td>
+<td>A1</td>
+<td>Reviewer</td>
+<td>Performance tests where they exist</td>
+<td>Guesses presented as findings</td>
+<td>Review comments</td>
+</tr>
+<tr>
+<td>Coding standards</td>
+<td>Check conventions</td>
+<td>A1</td>
+<td>Reviewer</td>
+<td>Linters are authoritative</td>
+<td>Inconsistent with the linter</td>
+<td>Linter results</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>Comment on complexity</td>
+<td>A1</td>
+<td>Reviewer</td>
+<td>Complexity metrics</td>
+<td>Subjective noise</td>
+<td>Review comments</td>
+</tr>
+<tr>
+<td>Regression risk</td>
+<td>Summarize what a change could affect</td>
+<td>A1</td>
+<td>Reviewer and QA</td>
+<td>Impacted tests run</td>
+<td>A missed impact becomes "reviewed"</td>
+<td>Summary kept with the PR</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="34-bug-fixing">3.4 Bug fixing<a class="anchor" href="#34-bug-fixing" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Appropriate AI use</th>
+<th>Max</th>
+<th>Mandatory human check</th>
+<th>Quality checks</th>
+<th>Main risks</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classifying errors</td>
+<td>Group and label errors</td>
+<td>A2</td>
+<td>Spot checks by the team</td>
+<td>Agreement rate with human labels</td>
+<td>Misrouted critical errors</td>
+<td>Labels with confidence; sample checks</td>
+</tr>
+<tr>
+<td>Log analysis</td>
+<td>Summarize and correlate logs</td>
+<td>A0</td>
+<td>Engineer confirms the finding</td>
+<td>n/a</td>
+<td>Sensitive data in prompts (D3)</td>
+<td>Log references, not copies (Sitting 5, D3)</td>
+</tr>
+<tr>
+<td>Root-cause investigation</td>
+<td>Suggest causes with evidence</td>
+<td>A1</td>
+<td>Engineer confirms the cause</td>
+<td>Reproduced where possible</td>
+<td>Plausible wrong cause ends the investigation early</td>
+<td>Confirmed cause in the incident or defect record</td>
+</tr>
+<tr>
+<td>Fix suggestions</td>
+<td>Propose fixes</td>
+<td>A1</td>
+<td>Engineer decides</td>
+<td>n/a</td>
+<td>Fixing the symptom</td>
+<td>Decision in the defect record</td>
+</tr>
+<tr>
+<td>Generating patches</td>
+<td>Draft the patch</td>
+<td>A2</td>
+<td>Full review</td>
+<td>Regression test that fails before and passes after</td>
+<td>Patch passes a test written to fit it</td>
+<td>Failing-then-passing test in the PR</td>
+</tr>
+<tr>
+<td>Generating regression tests</td>
+<td>Draft a test for the bug</td>
+<td>A2</td>
+<td>Reviewer checks the test against the bug report</td>
+<td>The test fails on the unfixed code</td>
+<td>A test that can't fail</td>
+<td>Test run on old and new code</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="35-testing">3.5 Testing<a class="anchor" href="#35-testing" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Appropriate AI use</th>
+<th>Max</th>
+<th>Mandatory human check</th>
+<th>Quality checks</th>
+<th>Main risks</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit tests</td>
+<td>Draft tests</td>
+<td>A2</td>
+<td>Reviewer checks against requirements, not just code (Sitting 4, §5.B)</td>
+<td>Mutation score or seeded defects where feasible</td>
+<td>Tests that mirror the code's mistakes</td>
+<td>Coverage plus mutation or seeded-defect results</td>
+</tr>
+<tr>
+<td>Integration tests</td>
+<td>Draft scenarios and stubs</td>
+<td>A2</td>
+<td>QA approves scenarios</td>
+<td>Run in CI</td>
+<td>Stubs that hide real behavior</td>
+<td>Scenario approval</td>
+</tr>
+<tr>
+<td>API tests</td>
+<td>Draft from specifications</td>
+<td>A2</td>
+<td>QA</td>
+<td>Contract tests</td>
+<td>Specs that differ from reality</td>
+<td>Spec version recorded</td>
+</tr>
+<tr>
+<td>Regression tests</td>
+<td>Prioritize and draft</td>
+<td>A2</td>
+<td>QA owns the suite</td>
+<td>Suite runtime and flakiness tracked</td>
+<td>Bloat; flaky tests</td>
+<td>Suite change history</td>
+</tr>
+<tr>
+<td>Performance tests</td>
+<td>Draft scripts and load profiles</td>
+<td>A2</td>
+<td>SRE approves profiles</td>
+<td>Baseline comparison</td>
+<td>Unrealistic load</td>
+<td>Profile and baseline kept</td>
+</tr>
+<tr>
+<td>Security tests</td>
+<td>Draft abuse cases</td>
+<td>A2</td>
+<td>APPSEC</td>
+<td>Run with security tools</td>
+<td>Missed classes of attack</td>
+<td>Test catalog</td>
+</tr>
+<tr>
+<td>Test data</td>
+<td>Generate synthetic data</td>
+<td>A2</td>
+<td>DG confirms no real personal data</td>
+<td>Schema and rule validation</td>
+<td>Synthetic data copied from real records</td>
+<td>Generation method recorded</td>
+</tr>
+<tr>
+<td>Coverage analysis</td>
+<td>Explain gaps and suggest tests</td>
+<td>A1</td>
+<td>QA decides priorities</td>
+<td>Coverage tools are authoritative</td>
+<td>Chasing numbers over risk</td>
+<td>Coverage report</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>TEST's rule, adopted (F3, 17–0):</strong> an AI-generated test counts as <strong>release evidence</strong> only if one of three things is true:
+1. it was reviewed against the requirement;
+2. it was derived from the requirement separately from the code;
+3. it has been shown to fail on a seeded defect.</p>
+<p>Until then it runs, but it doesn't count toward a gate.</p>
+<h3 id="36-documentation">3.6 Documentation<a class="anchor" href="#36-documentation" title="Permanent link">#</a></h3>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Appropriate AI use</th>
+<th>Max</th>
+<th>Mandatory human check</th>
+<th>Quality checks</th>
+<th>Main risks</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code documentation</td>
+<td>Draft comments and docs</td>
+<td>A2</td>
+<td>Author or reviewer</td>
+<td>Docs build</td>
+<td>Comments that restate code or are wrong</td>
+<td>PR review</td>
+</tr>
+<tr>
+<td>API documentation</td>
+<td>Draft from code and specs</td>
+<td>A2</td>
+<td>API owner</td>
+<td>Generated reference matches the spec</td>
+<td>Docs drift from behavior</td>
+<td>Spec version</td>
+</tr>
+<tr>
+<td>Architecture documentation</td>
+<td>Draft from code and decision records</td>
+<td>A2</td>
+<td>EA confirms</td>
+<td>n/a</td>
+<td>Diagrams that show the intended, not the actual, system</td>
+<td>Confirmation note</td>
+</tr>
+<tr>
+<td>Release notes</td>
+<td>Draft from merged changes</td>
+<td>A2</td>
+<td>Release owner</td>
+<td>Every change listed</td>
+<td>Omissions; overclaiming</td>
+<td>Release record</td>
+</tr>
+<tr>
+<td>Knowledge base articles</td>
+<td>Draft from resolved incidents</td>
+<td>A2</td>
+<td>Knowledge owner (OPS duty, Sitting 3 §4)</td>
+<td>Article reviewed before AI support tools may read it</td>
+<td>Wrong articles poisoning later AI answers</td>
+<td>Article review status</td>
+</tr>
+<tr>
+<td>Operational runbooks</td>
+<td>Draft from incidents and procedures</td>
+<td>A2</td>
+<td>OPS approves; R2 runbooks also go through change management</td>
+<td>Tested in a non-production environment</td>
+<td>An untested runbook executed in production</td>
+<td>Runbook approval and test record</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>OPS insisted on a rule now kept in the standard (F4, 17–0):</strong> a document that AI support tools will read becomes an <em>input</em> to later AI decisions. Knowledge base articles and runbooks are therefore reviewed <strong>before</strong> they're indexed, not after. An unreviewed draft stays out of the index.</p>
+<h2 id="4-technology-specific-notes">4. Technology-specific notes<a class="anchor" href="#4-technology-specific-notes" title="Permanent link">#</a></h2>
+<p>The universal rules above hold everywhere. The board recorded the first platform notes for the technology-specific layer; each platform's project-specific member keeps them current.</p>
+<h3 id="41-salesforce-sfta">4.1 Salesforce <em>(SFTA)</em><a class="anchor" href="#41-salesforce-sfta" title="Permanent link">#</a></h3>
+<ul>
+<li>AI-generated Apex is subject to the platform's own deployment rules, including its minimum test coverage for production deployment. Coverage alone isn't evidence (F3 applies).</li>
+<li>Generated code must respect governor limits. Bulk-safe patterns are reviewed explicitly, because generated code that works for one record can fail for many.</li>
+<li>Changes to Flows and to metadata generally go through the same source-controlled pipeline as code. Direct changes in production orgs are not allowed for AI tools.</li>
+<li>AI integration users get least-privilege permission sets. Widening one is a permission change (Part H).</li>
+<li>Platform-native AI features are configured under the same register and risk class as any other use case. Their trust controls can count as the control plane where they meet its functions (Sitting 5, D2).</li>
+</ul>
+<h3 id="42-mainframe-and-other-legacy-languages-legacy-platform-specialist">4.2 Mainframe and other legacy languages <em>(Legacy Platform Specialist)</em><a class="anchor" href="#42-mainframe-and-other-legacy-languages-legacy-platform-specialist" title="Permanent link">#</a></h3>
+<ul>
+<li>Explanation and characterization tests come first. Translation needs behavior-equivalence tests run against the original (Sitting 4, §5.D).</li>
+<li>The knowledge holder confirms explanations of batch timing, file handling and side effects. AI tools tend to miss what isn't in the code.</li>
+</ul>
+<h3 id="43-erp-platforms-legacy-platform-specialist">4.3 ERP platforms <em>(Legacy Platform Specialist)</em><a class="anchor" href="#43-erp-platforms-legacy-platform-specialist" title="Permanent link">#</a></h3>
+<ul>
+<li>Prefer the vendor's extension points. AI-drafted modifications to the vendor's core objects are treated as High risk, because upgrades will collide with them.</li>
+</ul>
+<h2 id="5-decisions">5. Decisions<a class="anchor" href="#5-decisions" title="Permanent link">#</a></h2>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Vote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>AI may open pull requests but never merge, approve, deploy or change pipelines or protection; branch protection mandatory</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Rules for every activity: approved tools, context files, disclosure flag (blameless), same review standard, review sampling, supply-chain checks, no secrets in prompts</td>
+<td>16–1 (SAL deferred)</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>AI-generated tests count as release evidence only when reviewed against the requirement, derived independently, or shown to catch a seeded defect</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Documents that AI tools will read are reviewed before indexing</td>
+<td>17–0</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>The activity tables above, with the technology notes, as the engineering implementation standard (E)</td>
+<td>17–0</td>
+</tr>
+</tbody>
+</table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../board/lifecycle/"><span class="k">&#8592; Previous</span>Sitting 6: the lifecycle and its gates</a><a class="next" href="../../board/quality-and-security/"><span class="k">Next &#8594;</span>Sitting 8: quality, security and risk</a></nav>
+  </article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>LIFT is an open standard by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and templates: MIT · <a href="https://github.com/muthu4all/lift-standard" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>The board in this standard is a simulated panel of constructed roles; no real person or organization took part or endorses it. Following LIFT doesn't certify an organization against any external standard. Every company and number in the examples is illustrative. Nothing here is legal advice. Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>.</div>
+</footer>
+</div>
+</body>
+</html>

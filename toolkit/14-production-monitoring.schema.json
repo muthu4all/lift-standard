@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/lift-standard/toolkit/14-production-monitoring.schema.json",
+  "title": "Template 14: AI production monitoring checklist",
+  "description": "What to watch once an AI feature is live: quality from a human sample, drift, overrides, cost, latency, incidents and complaints, each with an owner, a threshold and what happens when it's crossed.",
+  "type": "object",
+  "properties": {
+    "quality_sample": {
+      "title": "Human quality sample",
+      "type": "string",
+      "description": "Size, frequency, who reviews (Mandatory)"
+    },
+    "quality_threshold": {
+      "title": "Quality thresholds",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The same dimensions as at release (Mandatory)"
+    },
+    "drift": {
+      "title": "Drift signals",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Input mix, output length, refusal rate, retrieval hit rate (Mandatory)"
+    },
+    "overrides": {
+      "title": "Override and edit rates",
+      "type": "string",
+      "description": "Mandatory for A1 and above (Conditional)"
+    },
+    "cost": {
+      "title": "Cost per task and total, against budget",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "latency": {
+      "title": "Latency and error rates",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "model_version": {
+      "title": "Model version check",
+      "type": "boolean",
+      "description": "Mismatch with the pinned version alerts (Mandatory)"
+    },
+    "incidents": {
+      "title": "Incident and complaint feeds",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "(Mandatory)"
+    },
+    "fairness": {
+      "title": "Outcome comparison across groups",
+      "type": "string",
+      "description": "Mandatory for N1 and N2, where lawful (Conditional)"
+    },
+    "circuit_breaker": {
+      "title": "Circuit breakers for R2 automation",
+      "type": "boolean",
+      "description": "Mandatory if the use case runs R2 actions (Conditional)"
+    },
+    "alerts": {
+      "title": "Alerts, owners and responses",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "For each signal: threshold, owner, first action (Mandatory)"
+    },
+    "review_cadence": {
+      "title": "Review cadence",
+      "type": "string",
+      "description": "Feeds G6 (Template 16) (Mandatory)"
+    },
+    "dashboards": {
+      "title": "Dashboards",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "(Mandatory)"
+    }
+  },
+  "required": [
+    "quality_sample",
+    "quality_threshold",
+    "drift",
+    "cost",
+    "latency",
+    "model_version",
+    "incidents",
+    "alerts",
+    "review_cadence",
+    "dashboards"
+  ],
+  "additionalProperties": false
+}

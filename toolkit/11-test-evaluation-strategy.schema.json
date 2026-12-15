@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/lift-standard/toolkit/11-test-evaluation-strategy.schema.json",
+  "title": "Template 11: AI test and evaluation strategy",
+  "description": "How an AI use case will be tested at every level, which evaluation dimensions apply, where the test data comes from, what thresholds were set before testing and what will stay with people.",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "title": "What is tested",
+      "type": "string",
+      "description": "The AI component, the code around it, the legacy integration (Mandatory)"
+    },
+    "dimensions": {
+      "title": "Evaluation dimensions that apply",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "From the twelve in Sitting 8, with why (Mandatory)"
+    },
+    "thresholds": {
+      "title": "Thresholds and the baseline they came from",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Recorded before testing, with the date (Mandatory)"
+    },
+    "levels": {
+      "title": "Plan per testing level",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Component, integration, system, acceptance, AI evaluation, security, performance, production monitoring (Mandatory)"
+    },
+    "test_data": {
+      "title": "Test data sources",
+      "type": "string",
+      "description": "Held-out set, labeling, versioning (Mandatory)"
+    },
+    "graders": {
+      "title": "Who or what grades",
+      "type": "string",
+      "description": "Calibration plan if an AI grader is used (Mandatory)"
+    },
+    "adversarial": {
+      "title": "Adversarial testing plan",
+      "type": "string",
+      "description": "Mandatory for Medium and above (Conditional)"
+    },
+    "regression": {
+      "title": "Regression on change",
+      "type": "string",
+      "description": "Which suites run on prompt, model, tool and data changes (Mandatory)"
+    },
+    "human_only": {
+      "title": "Checks that stay with people",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Sitting 8, Q2 (Mandatory)"
+    },
+    "ai_tests_evidence": {
+      "title": "How AI-written tests become evidence",
+      "type": "string",
+      "description": "Mandatory if AI writes tests (Sitting 7, F3) (Conditional)"
+    },
+    "environments": {
+      "title": "Test environments",
+      "type": "string",
+      "description": "(Mandatory)"
+    },
+    "owner": {
+      "title": "Owner",
+      "type": "string",
+      "description": "(Mandatory)"
+    }
+  },
+  "required": [
+    "scope",
+    "dimensions",
+    "thresholds",
+    "levels",
+    "test_data",
+    "graders",
+    "regression",
+    "human_only",
+    "environments",
+    "owner"
+  ],
+  "additionalProperties": false
+}
