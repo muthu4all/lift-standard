@@ -16,6 +16,8 @@ summary: "The words LIFT uses and the four questions that describe any AI use ca
 - **[Conditional]** is mandatory when its stated condition holds.
 
 ### 6.2 Definitions
+All terms across the Atlas now live in [one glossary](https://muthu4all.github.io/legend/glossary/).
+
 | Term | Meaning in LIFT |
 |---|---|
 | **AI adoption** | Deliberate use of AI in an existing application or its lifecycle, with a named owner, a measured baseline, a risk class, a cost ceiling and an off switch that leaves the application working. Use without these is *unmanaged use*. |
